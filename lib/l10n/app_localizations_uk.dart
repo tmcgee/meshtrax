@@ -6895,6 +6895,9 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get mecp_reply => 'Відповідь MECP';
+
+  @override
   String get tray_noRadioPosition =>
       'Ваше радіо ще не має розташування. Виберіть його на карті.';
 

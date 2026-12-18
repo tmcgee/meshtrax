@@ -6847,6 +6847,9 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get mecp_reply => 'MECP-válasz';
+
+  @override
   String get tray_noRadioPosition =>
       'A rádiójának még nincs pozíciója. Válasszon egyet a térképen.';
 

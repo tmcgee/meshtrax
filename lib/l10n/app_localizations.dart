@@ -11350,6 +11350,12 @@ abstract class AppLocalizations {
   /// **'{used} of {limit} bytes'**
   String mecp_bytes(int used, int limit);
 
+  /// No description provided for @mecp_reply.
+  ///
+  /// In en, this message translates to:
+  /// **'MECP reply'**
+  String get mecp_reply;
+
   /// No description provided for @tray_noRadioPosition.
   ///
   /// In en, this message translates to:

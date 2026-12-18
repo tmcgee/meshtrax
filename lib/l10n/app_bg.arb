@@ -2435,6 +2435,7 @@
   "mecp_textInvalid": "Този текст не може да влезе в MECP съобщение.",
   "mecp_preview": "Преглед",
   "mecp_bytes": "{used} от {limit} байта",
+  "mecp_reply": "MECP отговор",
   "tray_noRadioPosition": "Радиото ви още няма местоположение. Изберете го на картата.",
   "dialog_insert": "Вмъкни",
   "dialog_eventTitle": "Заглавие",

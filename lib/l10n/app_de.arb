@@ -2463,6 +2463,7 @@
   "mecp_textInvalid": "Dieser Text kann nicht in eine MECP-Nachricht.",
   "mecp_preview": "Vorschau",
   "mecp_bytes": "{used} von {limit} Bytes",
+  "mecp_reply": "MECP-Antwort",
   "tray_noRadioPosition": "Ihr Funkgerät hat noch keine Position. Wählen Sie eine auf der Karte.",
   "dialog_insert": "Einfügen",
   "dialog_eventTitle": "Titel",

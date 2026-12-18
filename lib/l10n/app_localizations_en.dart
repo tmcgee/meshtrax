@@ -6744,6 +6744,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get mecp_reply => 'MECP reply';
+
+  @override
   String get tray_noRadioPosition =>
       'Your radio has no location yet. Pick one on the map.';
 

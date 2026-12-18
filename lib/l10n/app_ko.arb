@@ -2473,6 +2473,7 @@
   "mecp_textInvalid": "이 텍스트는 MECP 메시지에 넣을 수 없습니다.",
   "mecp_preview": "미리보기",
   "mecp_bytes": "{used} / {limit}바이트",
+  "mecp_reply": "MECP 답장",
   "tray_noRadioPosition": "무전기에 아직 위치가 없습니다. 지도에서 선택하세요.",
   "dialog_insert": "삽입",
   "dialog_eventTitle": "제목",

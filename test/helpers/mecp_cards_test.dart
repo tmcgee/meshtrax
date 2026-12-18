@@ -54,6 +54,26 @@ void main() {
       }
     });
 
+    test('an ACK repeats the codes it answers and stays a reply', () {
+      // mesh-client's ACK: MECP/<sev>/R01 <their codes> ~CALLSIGN
+      for (final line in ['MECP/0/R01 M01 M07', 'MECP/0/R01 M01 ~KD6ABC']) {
+        final n = notice(line);
+        expect(n.isAlert, isFalse, reason: line);
+        expect(n.mecp!.pins, isFalse, reason: line);
+      }
+      // Led by another code, an R code is part of the line, not a reply.
+      expect(notice('MECP/1/C01 R03 45min').mecp!.pins, isTrue);
+    });
+
+    test('a reply is offered to a line, never to a reply or a cancel', () {
+      MecpInfo info(String line) => notice(line).mecp!;
+      expect(MecpCards.replyTarget(info('MECP/0/M01'))!.codes, ['M01']);
+      expect(MecpCards.replyTarget(info('MECP/2/W01 C01')), isNotNull);
+      for (final line in ['MECP/0/R01 M01', 'MECP/1/R03 45min', 'MECP/0/B03']) {
+        expect(MecpCards.replyTarget(info(line)), isNull, reason: line);
+      }
+    });
+
     test('a drill is never an SOS, and only D01 and D02 notify', () {
       for (final code in ['D01', 'D02', 'D03', 'D05']) {
         final card = StructuredMessage.parse('MECP/0/M01 $code 39.1,-104.5');

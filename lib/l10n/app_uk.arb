@@ -2435,6 +2435,7 @@
   "mecp_textInvalid": "Цей текст не можна додати до повідомлення MECP.",
   "mecp_preview": "Попередній перегляд",
   "mecp_bytes": "{used} з {limit} байтів",
+  "mecp_reply": "Відповідь MECP",
   "tray_noRadioPosition": "Ваше радіо ще не має розташування. Виберіть його на карті.",
   "dialog_insert": "Вставити",
   "dialog_eventTitle": "Назва",

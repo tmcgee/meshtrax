@@ -6849,6 +6849,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get mecp_reply => 'MECP-Antwort';
+
+  @override
   String get tray_noRadioPosition =>
       'Ihr Funkgerät hat noch keine Position. Wählen Sie eine auf der Karte.';
 

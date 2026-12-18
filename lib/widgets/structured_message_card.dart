@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:mecp/mecp.dart' as mecp;
 import 'package:provider/provider.dart';
 
 import '../connector/meshcore_connector.dart';
@@ -190,6 +191,14 @@ class SosCardState {
   });
 }
 
+/// Reply on an MECP card: the chat opens the MECP composer for [line] and
+/// puts what it gives in the message box.
+class MecpReplyNotification extends Notification {
+  final mecp.Decoded line;
+
+  const MecpReplyNotification(this.line);
+}
+
 class _Action {
   final IconData icon;
   final String label;
@@ -335,6 +344,19 @@ class StructuredMessageCard extends StatelessWidget {
 
   /// An MECP alert's or notice's icon, by its category letter; null for a
   /// letter MECP doesn't have. An SOS keeps its own.
+  /// Reply, on someone else's MECP card that isn't a reply or a cancel.
+  _Action? _mecpReply(BuildContext context, MecpInfo? info) {
+    if (info == null || isOutgoing) return null;
+    final line = MecpCards.replyTarget(info);
+    if (line == null) return null;
+    return _Action(
+      Icons.reply,
+      context.l10n.mecp_reply,
+      () => MecpReplyNotification(line).dispatch(context),
+      primary: false,
+    );
+  }
+
   static IconData? mecpIcon(String category) => switch (category) {
         'M' => Icons.medical_services,
         'T' => Icons.landslide,
@@ -803,6 +825,7 @@ class StructuredMessageCard extends StatelessWidget {
         ),
         if (cancelled == null && state?.onGotIt != null)
           _Action(Icons.check, l10n.sos_gotIt, state!.onGotIt, primary: false),
+        if (cancelled == null) ?_mecpReply(context, m.mecp),
         if (cancelled == null && state?.onCancel != null)
           _Action(
             Icons.close,
@@ -955,6 +978,7 @@ class StructuredMessageCard extends StatelessWidget {
             () => LinkHandler.openMapAt(context, m.position!, label: m.headline),
             primary: false,
           ),
+        if (cancelled == null) ?_mecpReply(context, m.mecp),
       ],
     );
     final grey = state?.greyAt(clock) ?? (expired || test);

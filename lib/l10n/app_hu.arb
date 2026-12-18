@@ -2473,6 +2473,7 @@
   "mecp_textInvalid": "Ez a szöveg nem kerülhet MECP-üzenetbe.",
   "mecp_preview": "Előnézet",
   "mecp_bytes": "{used} / {limit} bájt",
+  "mecp_reply": "MECP-válasz",
   "tray_noRadioPosition": "A rádiójának még nincs pozíciója. Válasszon egyet a térképen.",
   "dialog_insert": "Beszúrás",
   "dialog_eventTitle": "Cím",

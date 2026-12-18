@@ -6812,6 +6812,9 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get mecp_reply => 'MECP-antwoord';
+
+  @override
   String get tray_noRadioPosition =>
       'Je radio heeft nog geen positie. Kies er een op de kaart.';
 

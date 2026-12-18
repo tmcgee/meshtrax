@@ -6529,6 +6529,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get mecp_reply => 'MECP返信';
+
+  @override
   String get tray_noRadioPosition => '無線機の位置がまだわかりません。地図上で選んでください。';
 
   @override

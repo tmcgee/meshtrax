@@ -2435,6 +2435,7 @@
   "mecp_textInvalid": "To besedilo ne more biti v sporočilu MECP.",
   "mecp_preview": "Predogled",
   "mecp_bytes": "{used} od {limit} bajtov",
+  "mecp_reply": "Odgovor MECP",
   "tray_noRadioPosition": "Vaš radio še nima položaja. Izberite ga na zemljevidu.",
   "dialog_insert": "Vstavi",
   "dialog_eventTitle": "Naslov",

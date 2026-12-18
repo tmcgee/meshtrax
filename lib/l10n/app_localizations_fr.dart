@@ -6872,6 +6872,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get mecp_reply => 'Réponse MECP';
+
+  @override
   String get tray_noRadioPosition =>
       'Votre radio n\'a pas encore de position. Choisissez-en une sur la carte.';
 

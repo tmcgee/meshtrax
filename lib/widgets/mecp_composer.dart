@@ -9,7 +9,15 @@ class _MecpComposer extends StatefulWidget {
   /// What the message box takes; never more than MECP's 200 bytes.
   final int maxBytes;
 
-  const _MecpComposer({required this.connector, required this.maxBytes});
+  /// The line replied to: the sheet starts at its severity with R01 and its
+  /// codes, as an ACK repeats them.
+  final mecp.Decoded? replyTo;
+
+  const _MecpComposer({
+    required this.connector,
+    required this.maxBytes,
+    this.replyTo,
+  });
 
   @override
   State<_MecpComposer> createState() => _MecpComposerState();
@@ -28,6 +36,25 @@ class _MecpComposerState extends State<_MecpComposer> {
   late LatLng? _position = StructuredMessageDialogs._radioPosition(
     widget.connector,
   );
+
+  @override
+  void initState() {
+    super.initState();
+    final reply = widget.replyTo;
+    if (reply == null) return;
+    _severity = reply.severity;
+    _category = 'R';
+    // My position is no part of an ACK unless asked for.
+    _attachSet = false;
+    _codes.add('R01');
+    for (final c in reply.codes) {
+      if (!_codes.contains(c) && c != 'B02' && c != 'B03') _codes.add(c);
+    }
+    // Over the limit, the last repeated codes go first.
+    while (_codes.length > 1 && (_encoded()?.byteLength ?? 0) > _limit) {
+      _codes.removeLast();
+    }
+  }
 
   @override
   void dispose() {
@@ -91,7 +118,12 @@ class _MecpComposerState extends State<_MecpComposer> {
                   const Icon(Icons.emergency_outlined),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(l10n.mecp_title, style: textTheme.titleLarge),
+                    child: Text(
+                      widget.replyTo == null
+                          ? l10n.mecp_title
+                          : l10n.mecp_reply,
+                      style: textTheme.titleLarge,
+                    ),
                   ),
                   IconButton(
                     icon: const Icon(Icons.close),

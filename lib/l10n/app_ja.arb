@@ -2473,6 +2473,7 @@
   "mecp_textInvalid": "このテキストはMECPメッセージに入れられません。",
   "mecp_preview": "プレビュー",
   "mecp_bytes": "{used} / {limit} バイト",
+  "mecp_reply": "MECP返信",
   "tray_noRadioPosition": "無線機の位置がまだわかりません。地図上で選んでください。",
   "dialog_insert": "挿入",
   "dialog_eventTitle": "タイトル",

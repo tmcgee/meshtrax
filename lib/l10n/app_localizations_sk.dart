@@ -6838,6 +6838,9 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
+  String get mecp_reply => 'Odpoveď MECP';
+
+  @override
   String get tray_noRadioPosition =>
       'Vaše rádio zatiaľ nemá polohu. Vyberte ju na mape.';
 

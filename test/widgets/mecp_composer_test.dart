@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:traxmap/traxmap.dart';
 
 import 'package:meshtrax/connector/meshcore_connector.dart';
+import 'package:meshtrax/helpers/structured_message.dart';
 import 'package:meshtrax/l10n/app_localizations.dart';
 import 'package:meshtrax/services/app_settings_service.dart';
 import 'package:meshtrax/services/map_packs_service.dart';
@@ -64,6 +65,7 @@ void main() {
     WidgetTester tester,
     _Radio radio, {
     int maxBytes = 150,
+    String? replyTo,
   }) async {
     String? result;
     tester.view.physicalSize = const Size(1080, 2400);
@@ -97,6 +99,9 @@ void main() {
                       context,
                       radio,
                       maxBytes: maxBytes,
+                      replyTo: replyTo == null
+                          ? null
+                          : MecpCards.decode(replyTo),
                     );
                   },
                   child: const Text('open'),
@@ -191,5 +196,33 @@ void main() {
     await tap(tester, find.textContaining(RegExp(r'^M02 ')));
     expect(find.text('14 of 12 bytes'), findsOneWidget);
     expect(insert(tester).onPressed, isNull);
+  });
+
+  testWidgets('a reply starts as an ACK of the line, without my position', (
+    tester,
+  ) async {
+    final result = await open(
+      tester,
+      _Radio(lat: 38.29, lon: -122.45),
+      replyTo: 'MECP/0/M01 M07 B02 39.1234,-104.5678',
+    );
+    expect(find.text('MECP reply'), findsOneWidget);
+    final attach = tester.widget<SwitchListTile>(
+      find.widgetWithText(SwitchListTile, 'Attach location'),
+    );
+    expect(attach.value, isFalse);
+    await tap(tester, find.widgetWithText(FilledButton, 'Insert'));
+    expect(result(), 'MECP/0/R01 M01 M07');
+  });
+
+  testWidgets('a reply drops the last repeated codes to fit', (tester) async {
+    final result = await open(
+      tester,
+      _Radio(),
+      maxBytes: 16,
+      replyTo: 'MECP/0/M01 M07',
+    );
+    await tap(tester, find.widgetWithText(FilledButton, 'Insert'));
+    expect(result(), 'MECP/0/R01 M01');
   });
 }

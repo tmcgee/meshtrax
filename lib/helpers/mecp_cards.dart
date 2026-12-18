@@ -28,12 +28,12 @@ class MecpInfo {
 }
 
 /// Reads MECP (Mesh Emergency Communication Protocol) lines into the cards
-/// MeshTrax already has. Reading only: nothing here sends MECP.
+/// MeshTrax already has. Nothing here sends MECP.
 ///
 /// - A MAYDAY with a position is an SOS.
 /// - A MAYDAY without one, or an URGENT, is an alert.
 /// - A SAFETY is a notice.
-/// - A ROUTINE, or a reply (R codes, B02), is a notice that never pins.
+/// - A ROUTINE, or a reply ([isReply]), is a notice that never pins.
 /// - A drill or test (any D code) is never an SOS, whatever its severity: it
 ///   is a test card. D01 and D02 notify; D03 and D05 don't.
 /// - D04 (sent in error) and B03 (I am OK) cancel the sender's earlier MECP
@@ -69,6 +69,21 @@ abstract final class MecpCards {
 
   static bool _cancels(List<String> codes) =>
       codes.contains('B03') || codes.contains('D04');
+
+  /// A reply: led by an R code, or with R01 (an ACK, which repeats the
+  /// codes it acknowledges), or only R codes and B02.
+  static bool isReply(List<String> codes) =>
+      codes.first.startsWith('R') ||
+      codes.contains('R01') ||
+      codes.every((c) => c.startsWith('R') || c == 'B02');
+
+  /// The line an MECP card offers a reply to, or null: never to a reply or
+  /// a cancel.
+  static mecp.Decoded? replyTarget(MecpInfo info) {
+    final d = decode(info.raw);
+    if (d == null || _cancels(d.codes) || isReply(d.codes)) return null;
+    return d;
+  }
 
   /// The meaning of [code] in English.
   static String meaning(String code) =>
@@ -126,7 +141,7 @@ abstract final class MecpCards {
         act: AlertAct.test,
       );
     }
-    if (codes.every((c) => c.startsWith('R') || c == 'B02')) {
+    if (isReply(codes)) {
       return notice(alert: false, notifies: true, pins: false, id: null);
     }
     if (severity == 0 && position != null) {

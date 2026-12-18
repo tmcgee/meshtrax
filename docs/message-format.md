@@ -615,13 +615,19 @@ text, and previews the card. Insert waits for a severity, a code, and a
 position while one is asked for, and holds back a line longer than MECP's 200
 bytes or what the message box has left. Drills are the D category's codes.
 
+MECP reply on someone else's MECP card opens the same sheet as an
+acknowledgement, as mesh-client composes one: the line's severity, R01, then
+the line's codes (less R01, B02 and B03), with the location off. The last
+repeated codes drop out if the line won't fit. A reply or a cancel has no
+MECP reply.
+
 | MECP line | Card |
 | --- | --- |
 | MAYDAY (0) with a position | An SOS, as above |
 | MAYDAY (0) without one, or URGENT (1) | An alert, pinned as a warning |
 | SAFETY (2) | A notice, pinned |
 | ROUTINE (3) | A notice that never pins |
-| Only replies (R codes, B02) | A notice that never pins, whatever the severity |
+| A reply: led by an R code, with R01 (an acknowledgement), or only R codes and B02 | A notice that never pins, whatever the severity |
 | Any D code (a drill or test) | A test card, never an SOS; D01 and D02 notify, D03 and D05 don't |
 | D04 (sent in error) or B03 (I am OK) | Cancels the sender's SOS and MECP alert or notice; B03 notifies, D04 doesn't |
 

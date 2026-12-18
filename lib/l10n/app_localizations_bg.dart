@@ -6850,6 +6850,9 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
+  String get mecp_reply => 'MECP отговор';
+
+  @override
   String get tray_noRadioPosition =>
       'Радиото ви още няма местоположение. Изберете го на картата.';
 

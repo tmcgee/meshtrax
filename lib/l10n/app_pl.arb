@@ -2473,6 +2473,7 @@
   "mecp_textInvalid": "Tego tekstu nie można umieścić w wiadomości MECP.",
   "mecp_preview": "Podgląd",
   "mecp_bytes": "{used} z {limit} bajtów",
+  "mecp_reply": "Odpowiedź MECP",
   "tray_noRadioPosition": "Twoje radio nie ma jeszcze pozycji. Wybierz ją na mapie.",
   "dialog_insert": "Wstaw",
   "dialog_eventTitle": "Tytuł",

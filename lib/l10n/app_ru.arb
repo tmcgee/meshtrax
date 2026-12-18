@@ -1827,6 +1827,7 @@
   "mecp_textInvalid": "Этот текст нельзя поместить в сообщение MECP.",
   "mecp_preview": "Предпросмотр",
   "mecp_bytes": "{used} из {limit} байт",
+  "mecp_reply": "Ответ MECP",
   "tray_noRadioPosition": "У вашего радио пока нет местоположения. Выберите его на карте.",
   "dialog_insert": "Вставить",
   "dialog_eventTitle": "Название",

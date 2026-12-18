@@ -2435,6 +2435,7 @@
   "mecp_textInvalid": "Den här texten kan inte ingå i ett MECP-meddelande.",
   "mecp_preview": "Förhandsgranskning",
   "mecp_bytes": "{used} av {limit} byte",
+  "mecp_reply": "MECP-svar",
   "tray_noRadioPosition": "Din radio har ingen position än. Välj en på kartan.",
   "dialog_insert": "Infoga",
   "dialog_eventTitle": "Titel",

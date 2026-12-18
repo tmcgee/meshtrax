@@ -1090,7 +1090,9 @@ class _ChannelChatScreenState extends State<ChannelChatScreen> with RouteAware {
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
+    return NotificationListener<MecpReplyNotification>(
+      onNotification: _onMecpReply,
+      child: PopScope(
       canPop: !_searchActive,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _closeSearch();
@@ -1369,6 +1371,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen> with RouteAware {
         ),
       ),
       ),
+    ),
     );
   }
 
@@ -2540,6 +2543,20 @@ class _ChannelChatScreenState extends State<ChannelChatScreen> with RouteAware {
       offset: composed.length,
     );
     setState(() => _trayOpen = false);
+  }
+
+  /// Reply on an MECP card: the MECP composer, starting from that line.
+  bool _onMecpReply(MecpReplyNotification reply) {
+    final connector = context.read<MeshCoreConnector>();
+    _runTile(
+      () => StructuredMessageDialogs.mecpMessage(
+        context,
+        connector,
+        maxBytes: connector.channelMessageMaxBytes(widget.channel),
+        replyTo: reply.line,
+      ),
+    );
+    return true;
   }
 
   Future<void> _runTile(Future<String?> Function() build) async {

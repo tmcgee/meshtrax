@@ -2435,6 +2435,7 @@
   "mecp_textInvalid": "Deze tekst kan niet in een MECP-bericht.",
   "mecp_preview": "Voorbeeld",
   "mecp_bytes": "{used} van {limit} bytes",
+  "mecp_reply": "MECP-antwoord",
   "tray_noRadioPosition": "Je radio heeft nog geen positie. Kies er een op de kaart.",
   "dialog_insert": "Invoegen",
   "dialog_eventTitle": "Titel",

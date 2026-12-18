@@ -161,18 +161,24 @@ class StructuredMessageDialogs {
   }
 
   /// An MECP line (docs/message-format.md, "MECP") for the message box.
-  /// [maxBytes]: what the message box has left.
+  /// [maxBytes]: what the message box has left. [replyTo]: the MECP line
+  /// replied to, from its card.
   static Future<String?> mecpMessage(
     BuildContext context,
     MeshCoreConnector connector, {
     required int maxBytes,
+    mecp.Decoded? replyTo,
   }) {
     return showModalBottomSheet<String>(
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (_) => _MecpComposer(connector: connector, maxBytes: maxBytes),
+      builder: (_) => _MecpComposer(
+        connector: connector,
+        maxBytes: maxBytes,
+        replyTo: replyTo,
+      ),
     );
   }
 

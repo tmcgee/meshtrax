@@ -3434,7 +3434,8 @@
       }
     }
   },
-  "mecp_reply": "MECP reply",
+  "mecp_reply": "Acknowledge",
+  "mecp_ackNote": "Tells them their message was heard. It doesn't promise help.",
   "tray_noRadioPosition": "Your radio has no location yet. Pick one on the map.",
   "location_sendPositionOnly": "Only the position",
   "location_sendWithMotion": "Position, heading, speed and altitude",

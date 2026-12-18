@@ -6812,7 +6812,11 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get mecp_reply => 'MECP-antwoord';
+  String get mecp_reply => 'Bevestigen';
+
+  @override
+  String get mecp_ackNote =>
+      'Laat weten dat hun bericht is gehoord. Het belooft geen hulp.';
 
   @override
   String get tray_noRadioPosition =>

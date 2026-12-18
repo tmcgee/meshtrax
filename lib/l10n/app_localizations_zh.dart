@@ -6396,7 +6396,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get mecp_reply => 'MECP 回复';
+  String get mecp_reply => '确认收到';
+
+  @override
+  String get mecp_ackNote => '告诉对方其消息已被收到。这并不承诺提供帮助。';
 
   @override
   String get tray_noRadioPosition => '您的电台还没有位置。请在地图上选择一个。';

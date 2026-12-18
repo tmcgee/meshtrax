@@ -139,6 +139,16 @@ class _MecpComposerState extends State<_MecpComposer> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    if (widget.replyTo != null)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: Text(
+                          l10n.mecp_ackNote,
+                          style: textTheme.bodyMedium?.copyWith(
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
                     SegmentedButton<int>(
                       segments: [
                         for (final s in mecp_book.severityWords.entries)

@@ -6550,7 +6550,10 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get mecp_reply => 'MECP 답장';
+  String get mecp_reply => '수신 확인';
+
+  @override
+  String get mecp_ackNote => '메시지를 들었다는 것을 알립니다. 도움을 약속하지는 않습니다.';
 
   @override
   String get tray_noRadioPosition => '무전기에 아직 위치가 없습니다. 지도에서 선택하세요.';

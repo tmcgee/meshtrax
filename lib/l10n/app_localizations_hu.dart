@@ -6847,7 +6847,11 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get mecp_reply => 'MECP-válasz';
+  String get mecp_reply => 'Nyugtázás';
+
+  @override
+  String get mecp_ackNote =>
+      'Jelzi, hogy az üzenetüket hallották. Segítséget nem ígér.';
 
   @override
   String get tray_noRadioPosition =>

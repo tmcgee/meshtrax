@@ -6838,7 +6838,11 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get mecp_reply => 'Odpoveď MECP';
+  String get mecp_reply => 'Potvrdiť príjem';
+
+  @override
+  String get mecp_ackNote =>
+      'Oznámi im, že ich správu niekto počul. Nesľubuje pomoc.';
 
   @override
   String get tray_noRadioPosition =>

@@ -6788,7 +6788,11 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get mecp_reply => 'MECP-svar';
+  String get mecp_reply => 'Kvittera';
+
+  @override
+  String get mecp_ackNote =>
+      'Talar om att deras meddelande har hörts. Det lovar ingen hjälp.';
 
   @override
   String get tray_noRadioPosition =>

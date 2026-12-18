@@ -615,11 +615,12 @@ text, and previews the card. Insert waits for a severity, a code, and a
 position while one is asked for, and holds back a line longer than MECP's 200
 bytes or what the message box has left. Drills are the D category's codes.
 
-MECP reply on someone else's MECP card opens the same sheet as an
+Acknowledge on someone else's MECP card opens the same sheet as an
 acknowledgement, as mesh-client composes one: the line's severity, R01, then
 the line's codes (less R01, B02 and B03), with the location off. The last
-repeated codes drop out if the line won't fit. A reply or a cancel has no
-MECP reply.
+repeated codes drop out if the line won't fit. The sheet notes that it tells
+the sender their message was heard and doesn't promise help: anyone on the
+channel can send one. A reply or a cancel has no Acknowledge.
 
 | MECP line | Card |
 | --- | --- |

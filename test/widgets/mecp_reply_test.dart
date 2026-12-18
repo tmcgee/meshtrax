@@ -55,7 +55,7 @@ void main() {
     return replies;
   }
 
-  final reply = find.text('MECP reply');
+  final reply = find.text('Acknowledge');
 
   testWidgets('Reply on an alert asks for a reply to its line', (
     tester,

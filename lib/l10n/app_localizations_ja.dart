@@ -6529,7 +6529,10 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get mecp_reply => 'MECP返信';
+  String get mecp_reply => '受信確認';
+
+  @override
+  String get mecp_ackNote => 'メッセージを受信したことを伝えます。救助を約束するものではありません。';
 
   @override
   String get tray_noRadioPosition => '無線機の位置がまだわかりません。地図上で選んでください。';

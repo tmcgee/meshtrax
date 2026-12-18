@@ -6849,7 +6849,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get mecp_reply => 'MECP-Antwort';
+  String get mecp_reply => 'Bestätigen';
+
+  @override
+  String get mecp_ackNote =>
+      'Sagt ihnen, dass ihre Nachricht gehört wurde. Hilfe wird damit nicht zugesagt.';
 
   @override
   String get tray_noRadioPosition =>

@@ -6744,7 +6744,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get mecp_reply => 'MECP reply';
+  String get mecp_reply => 'Acknowledge';
+
+  @override
+  String get mecp_ackNote =>
+      'Tells them their message was heard. It doesn\'t promise help.';
 
   @override
   String get tray_noRadioPosition =>

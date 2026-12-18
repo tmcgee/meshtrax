@@ -6850,7 +6850,11 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String get mecp_reply => 'MECP отговор';
+  String get mecp_reply => 'Потвърди';
+
+  @override
+  String get mecp_ackNote =>
+      'Казва им, че съобщението им е чуто. Не обещава помощ.';
 
   @override
   String get tray_noRadioPosition =>

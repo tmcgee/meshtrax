@@ -206,7 +206,8 @@ void main() {
       _Radio(lat: 38.29, lon: -122.45),
       replyTo: 'MECP/0/M01 M07 B02 39.1234,-104.5678',
     );
-    expect(find.text('MECP reply'), findsOneWidget);
+    expect(find.text('Acknowledge'), findsOneWidget);
+    expect(find.textContaining("doesn't promise help"), findsOneWidget);
     final attach = tester.widget<SwitchListTile>(
       find.widgetWithText(SwitchListTile, 'Attach location'),
     );

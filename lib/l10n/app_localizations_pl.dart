@@ -6887,7 +6887,11 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get mecp_reply => 'Odpowiedź MECP';
+  String get mecp_reply => 'Potwierdź odbiór';
+
+  @override
+  String get mecp_ackNote =>
+      'Informuje, że ich wiadomość została odebrana. Nie obiecuje pomocy.';
 
   @override
   String get tray_noRadioPosition =>

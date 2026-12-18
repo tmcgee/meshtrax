@@ -11353,8 +11353,14 @@ abstract class AppLocalizations {
   /// No description provided for @mecp_reply.
   ///
   /// In en, this message translates to:
-  /// **'MECP reply'**
+  /// **'Acknowledge'**
   String get mecp_reply;
+
+  /// No description provided for @mecp_ackNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tells them their message was heard. It doesn\'t promise help.'**
+  String get mecp_ackNote;
 
   /// No description provided for @tray_noRadioPosition.
   ///

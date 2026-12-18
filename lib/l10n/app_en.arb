@@ -856,6 +856,11 @@
   "appSettings_languageUk": "Українська",
   "appSettings_enableMessageTracing": "Enable Message Tracing",
   "appSettings_enableMessageTracingSubtitle": "Show detailed routing and timing metadata for messages",
+  "appSettings_mecpCards": "Read MECP messages",
+  "@appSettings_mecpCards": {
+    "description": "Switch: show MECP (Mesh Emergency Communication Protocol) lines as SOS, alert and notice cards. MECP is a name; don't translate it."
+  },
+  "appSettings_mecpCardsSubtitle": "Show MECP emergency lines from other apps as SOS, alert and notice cards. Drills never show as SOS.",
   "appSettings_senderNameColors": "Colorful sender names",
   "appSettings_senderNameColorsSubtitle": "Give each channel sender their own name color. Off uses the theme color for everyone.",
   "appSettings_mutedCount": "Unread count on muted chats",

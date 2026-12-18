@@ -62,6 +62,9 @@ class MessageFacts {
   static const _cap = 800;
   static var _day = 0;
 
+  /// Forgets every message read, as when MECP cards are turned on or off.
+  static void clear() => _cache.clear();
+
   static MessageFacts of(String text, {bool announcement = false}) {
     final now = DateTime.now();
     final day = now.year * 10000 + now.month * 100 + now.day;

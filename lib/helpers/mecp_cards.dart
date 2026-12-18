@@ -1,0 +1,130 @@
+import 'package:latlong2/latlong.dart';
+import 'package:mecp/codebook_en.dart' as book;
+import 'package:mecp/mecp.dart' as mecp;
+
+import 'structured_message.dart';
+
+/// What an MECP card keeps of the line it came from.
+class MecpInfo {
+  /// The line as sent, `MECP/...`. Shown on the card and sent on as is.
+  final String raw;
+
+  /// Whether the card notifies like an ordinary message.
+  final bool notifies;
+
+  /// Whether the card pins.
+  final bool pins;
+
+  const MecpInfo({required this.raw, required this.notifies, required this.pins});
+}
+
+/// Reads MECP (Mesh Emergency Communication Protocol) lines into the cards
+/// MeshTrax already has. Reading only: nothing here sends MECP.
+///
+/// - A MAYDAY with a position is an SOS.
+/// - A MAYDAY without one, or an URGENT, is an alert.
+/// - A SAFETY is a notice.
+/// - A ROUTINE, or a reply (R codes, B02), is a notice that never pins.
+/// - A drill or test (any D code) is never an SOS, whatever its severity: it
+///   is a test card. D01 and D02 notify; D03 and D05 don't.
+/// - D04 (sent in error) and B03 (I am OK) cancel the sender's earlier MECP
+///   card, an SOS or an alert. B03 notifies, D04 doesn't.
+///
+/// Alerts and notices pin for [life] at most. All of a sender's MECP alerts
+/// and notices share [alertId], so the newest replaces the older ones.
+abstract final class MecpCards {
+  /// Off in the settings: MECP lines stay plain text.
+  static bool enabled = true;
+
+  /// The `id=` all MECP alerts and notices share.
+  static const alertId = 'MECP';
+
+  /// How long an MECP alert or notice pins.
+  static const life = Duration(hours: 24);
+
+  /// [body] decoded, or null when it is no valid MECP line or MECP cards are
+  /// off.
+  static mecp.Decoded? decode(String body) {
+    if (!enabled) return null;
+    final line = body.trim();
+    if (!line.startsWith(mecp.prefix)) return null;
+    final decoded = mecp.decode(line);
+    return decoded.valid && decoded.severity != null ? decoded : null;
+  }
+
+  /// Whether [text] cancels its sender's MECP cards: B03 or D04.
+  static bool isCancel(String text) {
+    final d = decode(StructuredMessage.stripMarkup(text));
+    return d != null && _cancels(d.codes);
+  }
+
+  static bool _cancels(List<String> codes) =>
+      codes.contains('B03') || codes.contains('D04');
+
+  /// The meaning of [code] in English.
+  static String meaning(String code) =>
+      book.codeMeanings[code] ?? '${book.unknownCode} $code';
+
+  /// [body] as a card, or null when it is no MECP line.
+  static StructuredMessage? parse(String body) {
+    final d = decode(body);
+    if (d == null) return null;
+    final raw = body.trim();
+    final severity = d.severity!;
+    final codes = d.codes;
+    final word = book.severityWords[severity] ?? 'MECP';
+    final headline = '$word: ${codes.map(meaning).join(', ')}';
+    final gps = d.extracted.gps;
+    final position = gps == null ? null : LatLng(gps.lat, gps.lon);
+    final lines = [headline, raw];
+
+    NoticeMessage notice({
+      required bool alert,
+      required bool notifies,
+      required bool pins,
+      String? id = alertId,
+      AlertAct act = AlertAct.issue,
+    }) =>
+        NoticeMessage(
+          lines: lines,
+          position: position,
+          alert: alert,
+          alertId: id,
+          act: act,
+          mecp: MecpInfo(raw: raw, notifies: notifies, pins: pins),
+        );
+
+    if (codes.contains('D04')) {
+      return notice(alert: false, notifies: false, pins: false, act: AlertAct.cancel);
+    }
+    if (codes.contains('B03')) {
+      return notice(alert: false, notifies: true, pins: false, act: AlertAct.cancel);
+    }
+    if (codes.any((c) => c.startsWith('D'))) {
+      return notice(
+        alert: severity <= 1,
+        notifies: codes.contains('D01') || codes.contains('D02'),
+        pins: false,
+        // Alone, so a drill never replaces or ends a real alert.
+        id: null,
+        act: AlertAct.test,
+      );
+    }
+    if (codes.every((c) => c.startsWith('R') || c == 'B02')) {
+      return notice(alert: false, notifies: true, pins: false, id: null);
+    }
+    if (severity == 0 && position != null) {
+      return SosMessage(
+        position: position,
+        text: codes.map(meaning).join(', '),
+        note: raw,
+        mecp: MecpInfo(raw: raw, notifies: true, pins: true),
+      );
+    }
+    return switch (severity) {
+      0 || 1 => notice(alert: true, notifies: true, pins: true),
+      2 => notice(alert: false, notifies: true, pins: true),
+      _ => notice(alert: false, notifies: true, pins: false, id: null),
+    };
+  }
+}

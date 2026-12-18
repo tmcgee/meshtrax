@@ -1838,6 +1838,13 @@ class AppLocalizationsKo extends AppLocalizations {
       '메시지에 대한 상세한 경로 및 시간 정보를 표시';
 
   @override
+  String get appSettings_mecpCards => 'Read MECP messages';
+
+  @override
+  String get appSettings_mecpCardsSubtitle =>
+      'Show MECP emergency lines from other apps as SOS, alert and notice cards. Drills never show as SOS.';
+
+  @override
   String get appSettings_senderNameColors => '보낸 사람 이름 색상';
 
   @override

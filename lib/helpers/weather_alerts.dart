@@ -113,7 +113,7 @@ abstract final class WeatherAlerts {
   static const window = Duration(hours: 48);
 
   static final _maybe = RegExp(
-    r'id=|act=|alert|weather|wx',
+    r'id=|act=|alert|weather|wx|MECP/',
     caseSensitive: false,
   );
 

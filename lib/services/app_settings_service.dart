@@ -5,7 +5,9 @@ import 'package:flutter/foundation.dart';
 import 'package:traxroute/traxroute.dart' show PathType, RouteOptions;
 import 'package:traxwater/traxwater.dart' show WaterRouteOptions;
 
+import '../helpers/message_facts.dart';
 import '../helpers/quick_reactions.dart';
+import '../helpers/structured_message.dart' show MecpCards;
 import '../helpers/terms_gate.dart';
 import '../models/app_settings.dart';
 import '../models/chat_icon.dart';
@@ -41,6 +43,7 @@ class AppSettingsService extends ChangeNotifier {
       try {
         final json = jsonDecode(jsonStr) as Map<String, dynamic>;
         _settings = AppSettings.fromJson(json);
+        _applyMecpCards();
         notifyListeners();
       } catch (e) {
         // If parsing fails, keep what an older install was running on.
@@ -60,8 +63,17 @@ class AppSettingsService extends ChangeNotifier {
     );
   }
 
+  /// MECP cards are read where no settings reach, so the switch is kept
+  /// where they are read.
+  void _applyMecpCards() {
+    if (MecpCards.enabled == _settings.mecpCards) return;
+    MecpCards.enabled = _settings.mecpCards;
+    MessageFacts.clear();
+  }
+
   Future<void> updateSettings(AppSettings newSettings) async {
     _settings = newSettings;
+    _applyMecpCards();
     notifyListeners();
 
     final prefs = PrefsManager.instance;
@@ -103,6 +115,10 @@ class AppSettingsService extends ChangeNotifier {
 
   Future<void> setMapShowGuessedLocations(bool value) async {
     await updateSettings(_settings.copyWith(mapShowGuessedLocations: value));
+  }
+
+  Future<void> setMecpCards(bool value) async {
+    await updateSettings(_settings.copyWith(mecpCards: value));
   }
 
   Future<void> setEnableMessageTracing(bool value) async {

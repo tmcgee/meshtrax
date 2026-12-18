@@ -5,8 +5,11 @@ import 'calendar_share.dart';
 import 'date_time_helper.dart';
 import 'geo_format.dart';
 import 'maps_link.dart';
+import 'mecp_cards.dart';
 import 'meshcore_qr.dart';
 import 'svg_drawing.dart';
+
+export 'mecp_cards.dart' show MecpCards, MecpInfo;
 
 /// The MeshTrax structured message format, documented in
 /// docs/message-format.md.
@@ -184,6 +187,11 @@ sealed class StructuredMessage {
         label: label.isEmpty ? null : label,
       );
     }
+
+    // MECP (docs/message-format.md, "MECP"): read into an SOS, alert or
+    // notice.
+    final mecp = MecpCards.parse(body);
+    if (mecp != null) return mecp;
 
     final header = _header.firstMatch(body);
     if (header == null) return _parseLoose(body, now);
@@ -771,20 +779,27 @@ class SosMessage extends StructuredMessage {
   final String text;
   final String? note;
 
+  /// Read from an MECP MAYDAY (docs/message-format.md, "MECP").
+  final MecpInfo? mecp;
+
   const SosMessage({
     required this.position,
     required this.text,
     this.note,
+    this.mecp,
     super.link,
     super.extraText,
     super.extensions,
   });
 
   /// Whether [text] cancels its sender's SOS: a first line of
-  /// [cancelText], in any case, `canceled` too, as anyone can type it.
-  static bool isCancel(String text) => _cancel.hasMatch(
+  /// [cancelText], in any case, `canceled` too, as anyone can type it, or
+  /// an MECP B03 or D04.
+  static bool isCancel(String text) =>
+      _cancel.hasMatch(
         StructuredMessage.stripMarkup(text).split('\n').first.trim(),
-      );
+      ) ||
+      MecpCards.isCancel(text);
 
   @override
   String get keyword => 'SOS';
@@ -794,6 +809,7 @@ class SosMessage extends StructuredMessage {
 
   @override
   String toWire() {
+    if (mecp case final m?) return m.raw;
     final lines = <String>[
       'SOS: ${StructuredMessage.sanitizeField(text)}'.trimRight(),
       StructuredMessage.formatCoordinates(position),
@@ -949,6 +965,9 @@ class NoticeMessage extends StructuredMessage {
   /// `src=`: who issued the alert.
   final String? source;
 
+  /// Read from an MECP line (docs/message-format.md, "MECP").
+  final MecpInfo? mecp;
+
   const NoticeMessage({
     required this.lines,
     this.position,
@@ -964,6 +983,7 @@ class NoticeMessage extends StructuredMessage {
     this.alertId,
     this.act = AlertAct.issue,
     this.source,
+    this.mecp,
   });
 
   String get headline => lines.first;
@@ -979,8 +999,13 @@ class NoticeMessage extends StructuredMessage {
   /// When a copy sent at [sentAt] stops applying: [expires], else the
   /// first [expiryClock] time after it was sent. A time alone with no
   /// [sentAt] is no expiry.
+  /// An MECP card that pins stops [MecpCards.life] after it was sent.
   DateTime? expiresFor(DateTime? sentAt) =>
-      expires ?? (sentAt == null ? null : expiryClock?.after(sentAt));
+      expires ??
+      (sentAt == null
+          ? null
+          : expiryClock?.after(sentAt) ??
+              (mecp?.pins == true ? sentAt.add(MecpCards.life) : null));
 
   bool isExpired(DateTime now, DateTime? sentAt) {
     final end = expiresFor(sentAt);
@@ -1007,7 +1032,8 @@ class NoticeMessage extends StructuredMessage {
   }
 
   @override
-  bool get notifies => act != AlertAct.cancel && act != AlertAct.test;
+  bool get notifies =>
+      mecp?.notifies ?? (act != AlertAct.cancel && act != AlertAct.test);
 
   @override
   String get keyword => alert ? 'Alert' : 'Notice';
@@ -1017,6 +1043,7 @@ class NoticeMessage extends StructuredMessage {
 
   @override
   String toWire() {
+    if (mecp case final m?) return m.raw;
     final out = <String>['$keyword: ${StructuredMessage.sanitizeField(lines.first)}'];
     for (final line in lines.skip(1)) {
       final s = StructuredMessage.sanitizeField(line);

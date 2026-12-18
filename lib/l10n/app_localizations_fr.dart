@@ -1931,6 +1931,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Afficher les métadonnées détaillées de routage et de synchronisation des messages';
 
   @override
+  String get appSettings_mecpCards => 'Read MECP messages';
+
+  @override
+  String get appSettings_mecpCardsSubtitle =>
+      'Show MECP emergency lines from other apps as SOS, alert and notice cards. Drills never show as SOS.';
+
+  @override
   String get appSettings_senderNameColors => 'Noms d\'expéditeurs en couleur';
 
   @override

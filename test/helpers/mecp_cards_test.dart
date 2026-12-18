@@ -1,0 +1,144 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:meshtrax/helpers/structured_message.dart';
+import 'package:meshtrax/helpers/weather_alerts.dart';
+
+void main() {
+  tearDown(() => MecpCards.enabled = true);
+
+  NoticeMessage notice(String text) =>
+      StructuredMessage.parse(text)! as NoticeMessage;
+
+  group('MECP lines read as cards', () {
+    test('a MAYDAY with a position is an SOS', () {
+      const line = 'MECP/0/M01 M07 39.1234,-104.5678 2pax';
+      final sos = StructuredMessage.parse(line)! as SosMessage;
+      expect(sos.text, 'Injury, Fracture / immobile');
+      expect(sos.position.latitude, 39.1234);
+      expect(sos.position.longitude, -104.5678);
+      expect(sos.note, line);
+      expect(sos.notifies, isTrue);
+      expect(sos.toWire(), line);
+    });
+
+    test('a MAYDAY without a position is an alert that pins 24 hours', () {
+      final n = notice('MECP/0/M01');
+      expect(n.isAlert, isTrue);
+      expect(n.level, WxLevel.warning);
+      expect(n.alertId, MecpCards.alertId);
+      expect(n.headline, 'MAYDAY: Injury');
+      expect(n.lines.last, 'MECP/0/M01');
+      final sent = DateTime(2026, 12, 18, 9);
+      expect(n.expiresFor(sent), DateTime(2026, 12, 19, 9));
+      expect(n.notifies, isTrue);
+    });
+
+    test('URGENT is an alert, SAFETY a notice, ROUTINE never pins', () {
+      expect(notice('MECP/1/T01').isAlert, isTrue);
+      final safety = notice('MECP/2/W01');
+      expect(safety.isAlert, isFalse);
+      expect(safety.mecp!.pins, isTrue);
+      final routine = notice('MECP/3/C01');
+      expect(routine.mecp!.pins, isFalse);
+      expect(routine.alertId, isNull);
+      expect(routine.expiresFor(DateTime(2026, 12, 18)), isNull);
+    });
+
+    test('a reply is never an SOS or an alert, whatever the severity', () {
+      for (final line in ['MECP/0/R01', 'MECP/0/R02 39.1,-104.5', 'MECP/0/B02']) {
+        final n = notice(line);
+        expect(n.isAlert, isFalse, reason: line);
+        expect(n.mecp!.pins, isFalse, reason: line);
+        expect(n.act, AlertAct.issue, reason: line);
+      }
+    });
+
+    test('a drill is never an SOS, and only D01 and D02 notify', () {
+      for (final code in ['D01', 'D02', 'D03', 'D05']) {
+        final card = StructuredMessage.parse('MECP/0/M01 $code 39.1,-104.5');
+        expect(card, isA<NoticeMessage>(), reason: code);
+        final n = card! as NoticeMessage;
+        expect(n.act, AlertAct.test, reason: code);
+        expect(n.alertId, isNull, reason: code);
+        expect(n.notifies, code == 'D01' || code == 'D02', reason: code);
+        expect(n.mecp!.pins, isFalse, reason: code);
+      }
+    });
+
+    test('D04 and B03 cancel; B03 notifies, D04 does not', () {
+      final d04 = notice('MECP/3/D04');
+      expect(d04.act, AlertAct.cancel);
+      expect(d04.notifies, isFalse);
+      final b03 = notice('MECP/3/B03');
+      expect(b03.act, AlertAct.cancel);
+      expect(b03.notifies, isTrue);
+      expect(SosMessage.isCancel('MECP/3/D04'), isTrue);
+      expect(SosMessage.isCancel('MECP/3/B03'), isTrue);
+      expect(SosMessage.isCancel('MECP/0/M01'), isFalse);
+      expect(SosMessage.isCancel('SOS cancelled'), isTrue);
+    });
+
+    test('an unknown code still reads', () {
+      expect(notice('MECP/1/T99').headline, 'URGENT: Unknown code T99');
+    });
+
+    test('invalid MECP stays plain text', () {
+      expect(StructuredMessage.parse('MECP/4/M01'), isNull);
+      expect(StructuredMessage.parse('MECP/0/m01'), isNull);
+      expect(StructuredMessage.parse('see MECP/0/M01'), isNull);
+    });
+
+    test('off in the settings, MECP stays plain text', () {
+      MecpCards.enabled = false;
+      expect(StructuredMessage.parse('MECP/0/M01 39.1,-104.5'), isNull);
+      expect(SosMessage.isCancel('MECP/3/B03'), isFalse);
+    });
+  });
+
+  group('MECP alerts in a channel', () {
+    final t0 = DateTime(2026, 12, 18, 9);
+
+    AlertCopy copy(String id, String text, Duration after, {String from = 'Ann'}) =>
+        AlertCopy(
+          messageId: id,
+          text: text,
+          timestamp: t0.add(after),
+          senderName: from,
+        );
+
+    test('an alert pins for 24 hours', () {
+      final out = WeatherAlerts.resolve(AlertChat.channel, [
+        copy('a', 'MECP/1/T01', Duration.zero),
+      ]);
+      expect(out['a']!.pins, isTrue);
+      expect(out['a']!.until, t0.add(const Duration(hours: 24)));
+    });
+
+    test("a newer one from the same sender replaces the older", () {
+      final out = WeatherAlerts.resolve(AlertChat.channel, [
+        copy('a', 'MECP/1/T01', Duration.zero),
+        copy('b', 'MECP/0/M01', const Duration(minutes: 5)),
+      ]);
+      expect(out['a']!.pins, isFalse);
+      expect(out['b']!.pins, isTrue);
+    });
+
+    test("a drill never replaces a real alert", () {
+      final out = WeatherAlerts.resolve(AlertChat.channel, [
+        copy('a', 'MECP/1/T01', Duration.zero),
+        copy('b', 'MECP/1/T01 D01', const Duration(minutes: 5)),
+      ]);
+      expect(out['a']!.pins, isTrue);
+      expect(out['b']!.test, isTrue);
+      expect(out['b']!.pins, isFalse);
+    });
+
+    test("another sender's alert stands alone", () {
+      final out = WeatherAlerts.resolve(AlertChat.channel, [
+        copy('a', 'MECP/1/T01', Duration.zero),
+        copy('b', 'MECP/1/T02', const Duration(minutes: 5), from: 'Bob'),
+      ]);
+      expect(out['a']!.pins, isTrue);
+      expect(out['b']!.pins, isTrue);
+    });
+  });
+}

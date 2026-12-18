@@ -248,6 +248,16 @@ class AppSettingsScreen extends StatelessWidget {
           ),
           const Divider(height: 1),
           SwitchListTile(
+            secondary: const Icon(Icons.emergency_outlined),
+            title: Text(context.l10n.appSettings_mecpCards),
+            subtitle: Text(context.l10n.appSettings_mecpCardsSubtitle),
+            value: settingsService.settings.mecpCards,
+            onChanged: (value) {
+              settingsService.setMecpCards(value);
+            },
+          ),
+          const Divider(height: 1),
+          SwitchListTile(
             secondary: const Icon(Icons.palette_outlined),
             title: Text(context.l10n.appSettings_senderNameColors),
             subtitle: Text(context.l10n.appSettings_senderNameColorsSubtitle),

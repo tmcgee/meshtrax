@@ -598,6 +598,33 @@ SOS cancelled
   SOS is a red pin that moves with the repeats until you remove it; a
   cancelled one turns grey.
 
+## MECP
+
+MeshTrax reads MECP, the Mesh Emergency Communication Protocol
+(https://github.com/mecp-org/MECP, v1.5.0), sent by other apps: a line such
+as `MECP/0/M01 M07 39.1234,-104.5678 2pax`. It never sends MECP. Settings,
+Read MECP messages (on by default) turns it off, and the lines are then
+plain text. Every card shows the line as sent, under the codes' English
+meanings.
+
+| MECP line | Card |
+| --- | --- |
+| MAYDAY (0) with a position | An SOS, as above |
+| MAYDAY (0) without one, or URGENT (1) | An alert, pinned as a warning |
+| SAFETY (2) | A notice, pinned |
+| ROUTINE (3) | A notice that never pins |
+| Only replies (R codes, B02) | A notice that never pins, whatever the severity |
+| Any D code (a drill or test) | A test card, never an SOS; D01 and D02 notify, D03 and D05 don't |
+| D04 (sent in error) or B03 (I am OK) | Cancels the sender's SOS and MECP alert or notice; B03 notifies, D04 doesn't |
+
+An MECP alert or notice pins for 24 hours after it was sent. A sender's MECP
+alerts and notices are one alert, as if all sent with `id=MECP`: the newest
+replaces the older ones, and in a channel a cancel by name counts as
+unverified (see "Updates and cancels"). A drill stands alone, so it never
+replaces or ends a real alert. Repeats of an MECP SOS group like any SOS.
+Got it on an MECP card sends MeshTrax's own reply, which MECP apps show as
+text.
+
 ## Repeater status
 
 How a group of repeaters stands, for example their batteries, from

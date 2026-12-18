@@ -1924,6 +1924,13 @@ class AppLocalizationsSl extends AppLocalizations {
       'Prikaži podrobne metapodatke o usmerjanju in časovnem usklajevanju sporočil';
 
   @override
+  String get appSettings_mecpCards => 'Read MECP messages';
+
+  @override
+  String get appSettings_mecpCardsSubtitle =>
+      'Show MECP emergency lines from other apps as SOS, alert and notice cards. Drills never show as SOS.';
+
+  @override
   String get appSettings_senderNameColors => 'Barvna imena pošiljateljev';
 
   @override

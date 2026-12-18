@@ -31,6 +31,9 @@ class AppSettings {
   final bool mapShowGuessedLocations;
   final bool enableMessageTracing;
 
+  /// Read MECP emergency lines into SOS, alert and notice cards.
+  final bool mecpCards;
+
   /// Hold offline map downloads until the phone is on Wi-Fi.
   final bool mapDownloadsWifiOnly;
 
@@ -191,6 +194,7 @@ class AppSettings {
     this.mapShowMarkers = false,
     this.mapShowGuessedLocations = false,
     this.enableMessageTracing = true,
+    this.mecpCards = true,
     this.mapDownloadsWifiOnly = true,
     this.mapType = 'osm',
     this.mapContours = false,
@@ -287,6 +291,7 @@ class AppSettings {
       'map_show_markers': mapShowMarkers,
       'map_show_guessed_locations': mapShowGuessedLocations,
       'enable_message_tracing': enableMessageTracing,
+      'mecp_cards': mecpCards,
       'map_downloads_wifi_only': mapDownloadsWifiOnly,
       'map_type': mapType,
       'map_contours': mapContours,
@@ -372,6 +377,7 @@ class AppSettings {
       mapShowGuessedLocations:
           json['map_show_guessed_locations'] as bool? ?? true,
       enableMessageTracing: json['enable_message_tracing'] as bool? ?? false,
+      mecpCards: json['mecp_cards'] as bool? ?? true,
       mapDownloadsWifiOnly: json['map_downloads_wifi_only'] as bool? ?? true,
       mapType: json['map_type'] as String? ?? 'osm',
       mapContours: json['map_contours'] as bool? ?? true,
@@ -500,6 +506,7 @@ class AppSettings {
     bool? mapShowMarkers,
     bool? mapShowGuessedLocations,
     bool? enableMessageTracing,
+    bool? mecpCards,
     bool? mapDownloadsWifiOnly,
     String? mapType,
     bool? mapContours,
@@ -572,6 +579,7 @@ class AppSettings {
       mapShowGuessedLocations:
           mapShowGuessedLocations ?? this.mapShowGuessedLocations,
       enableMessageTracing: enableMessageTracing ?? this.enableMessageTracing,
+      mecpCards: mecpCards ?? this.mecpCards,
       mapDownloadsWifiOnly: mapDownloadsWifiOnly ?? this.mapDownloadsWifiOnly,
       mapType: mapType ?? this.mapType,
       mapContours: mapContours ?? this.mapContours,

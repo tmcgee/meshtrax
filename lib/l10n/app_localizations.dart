@@ -3311,6 +3311,18 @@ abstract class AppLocalizations {
   /// **'Show detailed routing and timing metadata for messages'**
   String get appSettings_enableMessageTracingSubtitle;
 
+  /// Switch: show MECP (Mesh Emergency Communication Protocol) lines as SOS, alert and notice cards. MECP is a name; don't translate it.
+  ///
+  /// In en, this message translates to:
+  /// **'Read MECP messages'**
+  String get appSettings_mecpCards;
+
+  /// No description provided for @appSettings_mecpCardsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show MECP emergency lines from other apps as SOS, alert and notice cards. Drills never show as SOS.'**
+  String get appSettings_mecpCardsSubtitle;
+
   /// No description provided for @appSettings_senderNameColors.
   ///
   /// In en, this message translates to:

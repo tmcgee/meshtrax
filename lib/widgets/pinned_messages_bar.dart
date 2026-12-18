@@ -158,6 +158,9 @@ class PinnedMessagesBar extends StatefulWidget {
         // An older copy of a notice with id=.
         case NoticeMessage() when alert != null && !alert.pins:
           break;
+        // An MECP reply or ROUTINE line.
+        case NoticeMessage(mecp: MecpInfo(pins: false)):
+          break;
         // In a room a member's notice is just a post, and the server's
         // without an expiry is its announcement.
         case NoticeMessage notice

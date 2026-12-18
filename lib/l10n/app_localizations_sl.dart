@@ -1924,7 +1924,7 @@ class AppLocalizationsSl extends AppLocalizations {
       'Prikaži podrobne metapodatke o usmerjanju in časovnem usklajevanju sporočil';
 
   @override
-  String get appSettings_mecpCards => 'Read MECP messages';
+  String get appSettings_mecpCards => 'Expand MECP messages';
 
   @override
   String get appSettings_mecpCardsSubtitle =>

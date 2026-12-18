@@ -856,9 +856,9 @@
   "appSettings_languageUk": "Українська",
   "appSettings_enableMessageTracing": "Enable Message Tracing",
   "appSettings_enableMessageTracingSubtitle": "Show detailed routing and timing metadata for messages",
-  "appSettings_mecpCards": "Read MECP messages",
+  "appSettings_mecpCards": "Expand MECP messages",
   "@appSettings_mecpCards": {
-    "description": "Switch: show MECP (Mesh Emergency Communication Protocol) lines as SOS, alert and notice cards. MECP is a name; don't translate it."
+    "description": "Switch: expand MECP (Mesh Emergency Communication Protocol) lines as SOS, alert and notice cards. MECP is a name; don't translate it."
   },
   "appSettings_mecpCardsSubtitle": "Show MECP emergency lines from other apps as SOS, alert and notice cards. Drills never show as SOS.",
   "appSettings_senderNameColors": "Colorful sender names",

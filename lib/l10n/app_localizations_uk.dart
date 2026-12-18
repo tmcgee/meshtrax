@@ -1945,7 +1945,7 @@ class AppLocalizationsUk extends AppLocalizations {
       'Показувати детальні метадані про маршрутизацію та час для повідомлень';
 
   @override
-  String get appSettings_mecpCards => 'Read MECP messages';
+  String get appSettings_mecpCards => 'Expand MECP messages';
 
   @override
   String get appSettings_mecpCardsSubtitle =>

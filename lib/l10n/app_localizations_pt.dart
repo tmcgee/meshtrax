@@ -1921,7 +1921,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Mostrar metadados detalhados de roteamento e tempo para as mensagens';
 
   @override
-  String get appSettings_mecpCards => 'Read MECP messages';
+  String get appSettings_mecpCards => 'Expand MECP messages';
 
   @override
   String get appSettings_mecpCardsSubtitle =>

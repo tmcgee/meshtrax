@@ -1931,7 +1931,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Afficher les métadonnées détaillées de routage et de synchronisation des messages';
 
   @override
-  String get appSettings_mecpCards => 'Read MECP messages';
+  String get appSettings_mecpCards => 'Expand MECP messages';
 
   @override
   String get appSettings_mecpCardsSubtitle =>

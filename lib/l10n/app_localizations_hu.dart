@@ -1918,7 +1918,7 @@ class AppLocalizationsHu extends AppLocalizations {
       'Adja meg a üzenetek részletes útvonal- és időzítési adatokat.';
 
   @override
-  String get appSettings_mecpCards => 'Read MECP messages';
+  String get appSettings_mecpCards => 'Expand MECP messages';
 
   @override
   String get appSettings_mecpCardsSubtitle =>

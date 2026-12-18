@@ -603,7 +603,7 @@ SOS cancelled
 MeshTrax reads MECP, the Mesh Emergency Communication Protocol
 (https://github.com/mecp-org/MECP, v1.5.0), sent by other apps: a line such
 as `MECP/0/M01 M07 39.1234,-104.5678 2pax`. It never sends MECP. Settings,
-Read MECP messages (on by default) turns it off, and the lines are then
+Messaging, Expand MECP messages (on by default) turns it off, and the lines are then
 plain text. Every card shows the line as sent, under the codes' English
 meanings.
 

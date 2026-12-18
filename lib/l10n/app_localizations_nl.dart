@@ -1909,11 +1909,11 @@ class AppLocalizationsNl extends AppLocalizations {
       'Gedetailleerde routerings- en timing-metadata voor berichten weergeven';
 
   @override
-  String get appSettings_mecpCards => 'MECP-berichten uitklappen';
+  String get appSettings_mecpCards => 'MECP-berichten opstellen/uitklappen';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      'Toont MECP-noodberichten van andere apps als SOS-, waarschuwings- en mededelingskaarten. Oefeningen verschijnen nooit als SOS.';
+      'Voegt MECP toe aan het +-menu en toont MECP-noodberichten als SOS-, waarschuwings- en mededelingskaarten. Oefeningen verschijnen nooit als SOS.';
 
   @override
   String get appSettings_senderNameColors => 'Kleurrijke afzendernamen';
@@ -6783,6 +6783,33 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get tray_notice => 'Mededeling';
+
+  @override
+  String get tray_mecp => 'MECP';
+
+  @override
+  String get mecp_title => 'MECP-bericht';
+
+  @override
+  String get mecp_pickCodes =>
+      'Kies een ernst en een categorie, en daarna een of meer codes.';
+
+  @override
+  String get mecp_attachPosition => 'Positie toevoegen';
+
+  @override
+  String get mecp_text => 'Extra tekst (optioneel)';
+
+  @override
+  String get mecp_textInvalid => 'Deze tekst kan niet in een MECP-bericht.';
+
+  @override
+  String get mecp_preview => 'Voorbeeld';
+
+  @override
+  String mecp_bytes(int used, int limit) {
+    return '$used van $limit bytes';
+  }
 
   @override
   String get tray_noRadioPosition =>

@@ -1811,11 +1811,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appSettings_enableMessageTracingSubtitle => '显示消息的详细路由和时间元数据';
 
   @override
-  String get appSettings_mecpCards => '展开 MECP 消息';
+  String get appSettings_mecpCards => '撰写/展开 MECP 消息';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      '将其他应用发来的 MECP 紧急消息显示为 SOS、警报和公告卡片。演练绝不会显示为 SOS。';
+      '在 + 菜单中添加 MECP，并将 MECP 紧急消息显示为 SOS、警报和公告卡片。演练绝不会显示为 SOS。';
 
   @override
   String get appSettings_senderNameColors => '彩色发送者名称';
@@ -6368,6 +6368,32 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tray_notice => '公告';
+
+  @override
+  String get tray_mecp => 'MECP';
+
+  @override
+  String get mecp_title => 'MECP 消息';
+
+  @override
+  String get mecp_pickCodes => '选择严重程度和类别，然后选择一个或多个代码。';
+
+  @override
+  String get mecp_attachPosition => '附加位置';
+
+  @override
+  String get mecp_text => '附加文字（可选）';
+
+  @override
+  String get mecp_textInvalid => '此文字无法放入 MECP 消息。';
+
+  @override
+  String get mecp_preview => '预览';
+
+  @override
+  String mecp_bytes(int used, int limit) {
+    return '$used/$limit 字节';
+  }
 
   @override
   String get tray_noRadioPosition => '您的电台还没有位置。请在地图上选择一个。';

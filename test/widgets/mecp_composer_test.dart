@@ -1,0 +1,195 @@
+import 'dart:io';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:traxmap/traxmap.dart';
+
+import 'package:meshtrax/connector/meshcore_connector.dart';
+import 'package:meshtrax/l10n/app_localizations.dart';
+import 'package:meshtrax/services/app_settings_service.dart';
+import 'package:meshtrax/services/map_packs_service.dart';
+import 'package:meshtrax/storage/app_database.dart';
+import 'package:meshtrax/storage/prefs_manager.dart';
+import 'package:meshtrax/widgets/structured_message_dialogs.dart';
+
+import '../helpers/map_fakes.dart';
+
+// The MECP composer (docs/message-format.md, "MECP"): severity, category,
+// codes, position and text give one MECP line for the message box.
+class _Radio extends MeshCoreConnector {
+  _Radio({this.lat, this.lon});
+
+  final double? lat, lon;
+
+  @override
+  bool get canAskSelfPosition => false;
+  @override
+  double? get selfLatitude => lat;
+  @override
+  double? get selfLongitude => lon;
+}
+
+class _NoDownloads implements PackDownloader {
+  @override
+  Stream<PackDownload> get updates => const Stream.empty();
+  @override
+  List<PackDownload> get downloads => const [];
+  @override
+  Future<void> start(DownloadItem item) async {}
+  @override
+  Future<void> pause(String packId) async {}
+  @override
+  Future<void> resume(String packId) async {}
+  @override
+  Future<void> cancel(String packId) async {}
+  @override
+  Future<void> finish(String id, {String? error}) async {}
+}
+
+void main() {
+  late Directory tmp;
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    PrefsManager.reset();
+    await PrefsManager.initialize();
+    AppDatabase.useInMemoryForTesting();
+    tmp = await Directory.systemTemp.createTemp('mecp');
+  });
+  tearDown(() => tmp.delete(recursive: true));
+
+  /// Opens the composer; the function returned gives what it closed with.
+  Future<String? Function()> open(
+    WidgetTester tester,
+    _Radio radio, {
+    int maxBytes = 150,
+  }) async {
+    String? result;
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider<MeshCoreConnector>.value(value: radio),
+          ChangeNotifierProvider(create: (_) => AppSettingsService()),
+          // The preview card maps a position.
+          ChangeNotifierProvider(
+            create: (_) => MapPacksService(
+              manager: PackManager(Directory('${tmp.path}/packs')),
+              downloader: _NoDownloads(),
+              cacheDir: tmp,
+              styles: StyleRegistry(MemoryStyles()),
+            ),
+          ),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('en'),
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: Center(
+                child: ElevatedButton(
+                  onPressed: () async {
+                    result = await StructuredMessageDialogs.mecpMessage(
+                      context,
+                      radio,
+                      maxBytes: maxBytes,
+                    );
+                  },
+                  child: const Text('open'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    return () => result;
+  }
+
+  FilledButton insert(WidgetTester tester) =>
+      tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Insert'));
+
+  Future<void> tap(WidgetTester tester, Finder finder) async {
+    await tester.ensureVisible(finder);
+    await tester.pumpAndSettle();
+    await tester.tap(finder);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('URGENT medical attaches the radio position by default', (
+    tester,
+  ) async {
+    final result = await open(tester, _Radio(lat: 38.291234, lon: -122.4581));
+    expect(insert(tester).onPressed, isNull, reason: 'nothing chosen yet');
+
+    await tap(tester, find.text('URGENT'));
+    await tap(tester, find.text('Medical'));
+    await tap(tester, find.textContaining(RegExp(r'^M01 ')));
+    expect(find.text('MECP/1/M01 38.29123,-122.45810'), findsOneWidget);
+    expect(find.text('30 of 150 bytes'), findsOneWidget);
+
+    await tap(tester, find.widgetWithText(FilledButton, 'Insert'));
+    expect(result(), 'MECP/1/M01 38.29123,-122.45810');
+  });
+
+  testWidgets('ROUTINE leaves the position off and adds the text', (
+    tester,
+  ) async {
+    final result = await open(tester, _Radio(lat: 38.29, lon: -122.45));
+    await tap(tester, find.text('ROUTINE'));
+    await tap(tester, find.text('Supplies'));
+    await tap(tester, find.textContaining(RegExp(r'^S01 ')));
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Extra text (optional)'),
+      '  at the firehouse ',
+    );
+    await tester.pumpAndSettle();
+    await tap(tester, find.widgetWithText(FilledButton, 'Insert'));
+    expect(result(), 'MECP/3/S01 at the firehouse');
+  });
+
+  testWidgets('codes keep the order they were picked in, across categories', (
+    tester,
+  ) async {
+    final result = await open(tester, _Radio());
+    await tap(tester, find.text('SAFETY'));
+    await tap(tester, find.text('Medical'));
+    await tap(tester, find.textContaining(RegExp(r'^M02 ')));
+    await tap(tester, find.text('Drill / Test'));
+    await tap(tester, find.textContaining(RegExp(r'^D01 ')));
+    await tap(tester, find.widgetWithText(FilledButton, 'Insert'));
+    expect(result(), 'MECP/2/M02 D01');
+  });
+
+  testWidgets('MAYDAY with no position waits for one', (tester) async {
+    await open(tester, _Radio());
+    await tap(tester, find.text('MAYDAY'));
+    await tap(tester, find.text('Medical'));
+    await tap(tester, find.textContaining(RegExp(r'^M01 ')));
+    expect(insert(tester).onPressed, isNull);
+
+    await tap(tester, find.widgetWithText(SwitchListTile, 'Attach location'));
+    expect(insert(tester).onPressed, isNotNull);
+  });
+
+  testWidgets('a line longer than the message box takes is held back', (
+    tester,
+  ) async {
+    await open(tester, _Radio(), maxBytes: 12);
+    await tap(tester, find.text('ROUTINE'));
+    await tap(tester, find.text('Medical'));
+    await tap(tester, find.textContaining(RegExp(r'^M01 ')));
+    expect(find.text('10 of 12 bytes'), findsOneWidget);
+    expect(insert(tester).onPressed, isNotNull);
+
+    await tap(tester, find.textContaining(RegExp(r'^M02 ')));
+    expect(find.text('14 of 12 bytes'), findsOneWidget);
+    expect(insert(tester).onPressed, isNull);
+  });
+}

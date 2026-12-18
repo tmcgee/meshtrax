@@ -2743,6 +2743,19 @@ class _ChannelChatScreenState extends State<ChannelChatScreen> with RouteAware {
           color: scheme.errorContainer,
           onTap: () => _startSos(connector),
         ),
+        // MECP (docs/message-format.md, "MECP"), while its setting is on.
+        if (MecpCards.enabled)
+          AttachTile(
+            icon: Icons.emergency_outlined,
+            label: l10n.tray_mecp,
+            onTap: () => _runTile(
+              () => StructuredMessageDialogs.mecpMessage(
+                context,
+                connector,
+                maxBytes: maxBytes,
+              ),
+            ),
+          ),
         AttachTile(
           icon: Icons.event,
           label: l10n.tray_event,

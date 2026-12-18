@@ -1832,11 +1832,11 @@ class AppLocalizationsJa extends AppLocalizations {
       'メッセージに関する詳細な経路およびタイミングに関するメタデータを表示する';
 
   @override
-  String get appSettings_mecpCards => 'MECPメッセージを展開';
+  String get appSettings_mecpCards => 'MECPメッセージの作成/展開';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      '他のアプリからのMECP緊急メッセージを、SOS・アラート・お知らせのカードとして表示します。訓練がSOSとして表示されることはありません。';
+      '+メニューにMECPを追加し、MECP緊急メッセージをSOS・アラート・お知らせのカードとして表示します。訓練がSOSとして表示されることはありません。';
 
   @override
   String get appSettings_senderNameColors => '送信者名を色分け';
@@ -6501,6 +6501,32 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tray_notice => 'お知らせ';
+
+  @override
+  String get tray_mecp => 'MECP';
+
+  @override
+  String get mecp_title => 'MECPメッセージ';
+
+  @override
+  String get mecp_pickCodes => '重要度とカテゴリを選び、コードを1つ以上選んでください。';
+
+  @override
+  String get mecp_attachPosition => '位置を添付';
+
+  @override
+  String get mecp_text => '追加テキスト（任意）';
+
+  @override
+  String get mecp_textInvalid => 'このテキストはMECPメッセージに入れられません。';
+
+  @override
+  String get mecp_preview => 'プレビュー';
+
+  @override
+  String mecp_bytes(int used, int limit) {
+    return '$used / $limit バイト';
+  }
 
   @override
   String get tray_noRadioPosition => '無線機の位置がまだわかりません。地図上で選んでください。';

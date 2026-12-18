@@ -1945,11 +1945,11 @@ class AppLocalizationsUk extends AppLocalizations {
       'Показувати детальні метадані про маршрутизацію та час для повідомлень';
 
   @override
-  String get appSettings_mecpCards => 'Розгортати повідомлення MECP';
+  String get appSettings_mecpCards => 'Створювати/розгортати повідомлення MECP';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      'Показує екстрені повідомлення MECP з інших застосунків як картки SOS, попереджень і оповіщень. Навчання ніколи не показуються як SOS.';
+      'Додає MECP до меню + і показує екстрені повідомлення MECP як картки SOS, попереджень і оповіщень. Навчання ніколи не показуються як SOS.';
 
   @override
   String get appSettings_senderNameColors => 'Кольорові імена відправників';
@@ -6865,6 +6865,34 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get tray_notice => 'Оповіщення';
+
+  @override
+  String get tray_mecp => 'MECP';
+
+  @override
+  String get mecp_title => 'Повідомлення MECP';
+
+  @override
+  String get mecp_pickCodes =>
+      'Виберіть терміновість і категорію, потім один або кілька кодів.';
+
+  @override
+  String get mecp_attachPosition => 'Додати розташування';
+
+  @override
+  String get mecp_text => 'Додатковий текст (необов’язково)';
+
+  @override
+  String get mecp_textInvalid =>
+      'Цей текст не можна додати до повідомлення MECP.';
+
+  @override
+  String get mecp_preview => 'Попередній перегляд';
+
+  @override
+  String mecp_bytes(int used, int limit) {
+    return '$used з $limit байтів';
+  }
 
   @override
   String get tray_noRadioPosition =>

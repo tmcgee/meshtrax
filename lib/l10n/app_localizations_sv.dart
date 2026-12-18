@@ -1902,11 +1902,11 @@ class AppLocalizationsSv extends AppLocalizations {
       'Visa detaljerade metadata om dirigering och tidsinställningar för meddelanden';
 
   @override
-  String get appSettings_mecpCards => 'Expandera MECP-meddelanden';
+  String get appSettings_mecpCards => 'Skriv/expandera MECP-meddelanden';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      'Visar MECP-nödmeddelanden från andra appar som SOS-, varnings- och notiskort. Övningar visas aldrig som SOS.';
+      'Lägger till MECP i +-menyn och visar MECP-nödmeddelanden som SOS-, varnings- och notiskort. Övningar visas aldrig som SOS.';
 
   @override
   String get appSettings_senderNameColors => 'Färgglada avsändarnamn';
@@ -6758,6 +6758,34 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get tray_notice => 'Notis';
+
+  @override
+  String get tray_mecp => 'MECP';
+
+  @override
+  String get mecp_title => 'MECP-meddelande';
+
+  @override
+  String get mecp_pickCodes =>
+      'Välj en allvarlighetsgrad och en kategori, sedan en eller flera koder.';
+
+  @override
+  String get mecp_attachPosition => 'Bifoga position';
+
+  @override
+  String get mecp_text => 'Extra text (valfritt)';
+
+  @override
+  String get mecp_textInvalid =>
+      'Den här texten kan inte ingå i ett MECP-meddelande.';
+
+  @override
+  String get mecp_preview => 'Förhandsgranskning';
+
+  @override
+  String mecp_bytes(int used, int limit) {
+    return '$used av $limit byte';
+  }
 
   @override
   String get tray_noRadioPosition =>

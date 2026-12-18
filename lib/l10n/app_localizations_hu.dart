@@ -1918,11 +1918,11 @@ class AppLocalizationsHu extends AppLocalizations {
       'Adja meg a üzenetek részletes útvonal- és időzítési adatokat.';
 
   @override
-  String get appSettings_mecpCards => 'MECP-üzenetek kibontása';
+  String get appSettings_mecpCards => 'MECP-üzenetek írása/kibontása';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      'A más alkalmazásokból érkező MECP vészüzeneteket SOS-, riasztás- és közleménykártyaként jeleníti meg. A gyakorlatok soha nem jelennek meg SOS-ként.';
+      'Hozzáadja a MECP-t a + menühöz, és a MECP vészüzeneteket SOS-, riasztás- és közleménykártyaként jeleníti meg. A gyakorlatok soha nem jelennek meg SOS-ként.';
 
   @override
   String get appSettings_senderNameColors => 'Színes feladónevek';
@@ -6818,6 +6818,33 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get tray_notice => 'Közlemény';
+
+  @override
+  String get tray_mecp => 'MECP';
+
+  @override
+  String get mecp_title => 'MECP-üzenet';
+
+  @override
+  String get mecp_pickCodes =>
+      'Válasszon súlyosságot és kategóriát, majd egy vagy több kódot.';
+
+  @override
+  String get mecp_attachPosition => 'Pozíció csatolása';
+
+  @override
+  String get mecp_text => 'További szöveg (nem kötelező)';
+
+  @override
+  String get mecp_textInvalid => 'Ez a szöveg nem kerülhet MECP-üzenetbe.';
+
+  @override
+  String get mecp_preview => 'Előnézet';
+
+  @override
+  String mecp_bytes(int used, int limit) {
+    return '$used / $limit bájt';
+  }
 
   @override
   String get tray_noRadioPosition =>

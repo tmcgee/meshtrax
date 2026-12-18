@@ -1894,11 +1894,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Show detailed routing and timing metadata for messages';
 
   @override
-  String get appSettings_mecpCards => 'Expand MECP messages';
+  String get appSettings_mecpCards => 'Compose/expand MECP messages';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      'Show MECP emergency lines from other apps as SOS, alert and notice cards. Drills never show as SOS.';
+      'Add MECP to the + menu, and show MECP emergency lines as SOS, alert and notice cards. Drills never show as SOS.';
 
   @override
   String get appSettings_senderNameColors => 'Colorful sender names';
@@ -6715,6 +6715,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tray_notice => 'Notice';
+
+  @override
+  String get tray_mecp => 'MECP';
+
+  @override
+  String get mecp_title => 'MECP message';
+
+  @override
+  String get mecp_pickCodes =>
+      'Pick a severity and a category, then one or more codes.';
+
+  @override
+  String get mecp_attachPosition => 'Attach location';
+
+  @override
+  String get mecp_text => 'Extra text (optional)';
+
+  @override
+  String get mecp_textInvalid => 'This text can\'t go in an MECP message.';
+
+  @override
+  String get mecp_preview => 'Preview';
+
+  @override
+  String mecp_bytes(int used, int limit) {
+    return '$used of $limit bytes';
+  }
 
   @override
   String get tray_noRadioPosition =>

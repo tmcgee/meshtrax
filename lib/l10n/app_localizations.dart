@@ -3311,16 +3311,16 @@ abstract class AppLocalizations {
   /// **'Show detailed routing and timing metadata for messages'**
   String get appSettings_enableMessageTracingSubtitle;
 
-  /// Switch: expand MECP (Mesh Emergency Communication Protocol) lines as SOS, alert and notice cards. MECP is a name; don't translate it.
+  /// Switch: offer the MECP (Mesh Emergency Communication Protocol) composer in the + menu and expand MECP lines as SOS, alert and notice cards. MECP is a name; don't translate it.
   ///
   /// In en, this message translates to:
-  /// **'Expand MECP messages'**
+  /// **'Compose/expand MECP messages'**
   String get appSettings_mecpCards;
 
   /// No description provided for @appSettings_mecpCardsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Show MECP emergency lines from other apps as SOS, alert and notice cards. Drills never show as SOS.'**
+  /// **'Add MECP to the + menu, and show MECP emergency lines as SOS, alert and notice cards. Drills never show as SOS.'**
   String get appSettings_mecpCardsSubtitle;
 
   /// No description provided for @appSettings_senderNameColors.
@@ -11301,6 +11301,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notice'**
   String get tray_notice;
+
+  /// + menu tile that opens the MECP composer. MECP is a name; don't translate it.
+  ///
+  /// In en, this message translates to:
+  /// **'MECP'**
+  String get tray_mecp;
+
+  /// No description provided for @mecp_title.
+  ///
+  /// In en, this message translates to:
+  /// **'MECP message'**
+  String get mecp_title;
+
+  /// No description provided for @mecp_pickCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a severity and a category, then one or more codes.'**
+  String get mecp_pickCodes;
+
+  /// No description provided for @mecp_attachPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach location'**
+  String get mecp_attachPosition;
+
+  /// No description provided for @mecp_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra text (optional)'**
+  String get mecp_text;
+
+  /// No description provided for @mecp_textInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This text can\'t go in an MECP message.'**
+  String get mecp_textInvalid;
+
+  /// No description provided for @mecp_preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get mecp_preview;
+
+  /// No description provided for @mecp_bytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {limit} bytes'**
+  String mecp_bytes(int used, int limit);
 
   /// No description provided for @tray_noRadioPosition.
   ///

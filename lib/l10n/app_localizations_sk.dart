@@ -1923,11 +1923,11 @@ class AppLocalizationsSk extends AppLocalizations {
       'Zobraziť podrobné metadáta o smerovaní a časovaní správ';
 
   @override
-  String get appSettings_mecpCards => 'Rozbaliť správy MECP';
+  String get appSettings_mecpCards => 'Písať/rozbaliť správy MECP';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      'Zobrazí núdzové správy MECP z iných aplikácií ako karty SOS, výstrahy a oznamu. Cvičenia sa nikdy nezobrazia ako SOS.';
+      'Pridá MECP do ponuky + a zobrazí núdzové správy MECP ako karty SOS, výstrahy a oznamu. Cvičenia sa nikdy nezobrazia ako SOS.';
 
   @override
   String get appSettings_senderNameColors => 'Farebné mená odosielateľov';
@@ -6809,6 +6809,33 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get tray_notice => 'Oznam';
+
+  @override
+  String get tray_mecp => 'MECP';
+
+  @override
+  String get mecp_title => 'Správa MECP';
+
+  @override
+  String get mecp_pickCodes =>
+      'Vyberte závažnosť a kategóriu, potom jeden alebo viac kódov.';
+
+  @override
+  String get mecp_attachPosition => 'Priložiť polohu';
+
+  @override
+  String get mecp_text => 'Doplňujúci text (voliteľné)';
+
+  @override
+  String get mecp_textInvalid => 'Tento text nemôže byť v správe MECP.';
+
+  @override
+  String get mecp_preview => 'Náhľad';
+
+  @override
+  String mecp_bytes(int used, int limit) {
+    return '$used z $limit bajtov';
+  }
 
   @override
   String get tray_noRadioPosition =>

@@ -1925,11 +1925,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Mostra metadati dettagliati su instradamento e tempi per i messaggi';
 
   @override
-  String get appSettings_mecpCards => 'Espandi i messaggi MECP';
+  String get appSettings_mecpCards => 'Scrivi/espandi i messaggi MECP';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      'Mostra i messaggi di emergenza MECP di altre app come schede SOS, allerta e avviso. Le esercitazioni non appaiono mai come SOS.';
+      'Aggiunge MECP al menu + e mostra i messaggi di emergenza MECP come schede SOS, allerta e avviso. Le esercitazioni non appaiono mai come SOS.';
 
   @override
   String get appSettings_senderNameColors => 'Nomi mittente colorati';
@@ -6826,6 +6826,34 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tray_notice => 'Avviso';
+
+  @override
+  String get tray_mecp => 'MECP';
+
+  @override
+  String get mecp_title => 'Messaggio MECP';
+
+  @override
+  String get mecp_pickCodes =>
+      'Scegli una gravità e una categoria, poi uno o più codici.';
+
+  @override
+  String get mecp_attachPosition => 'Allega posizione';
+
+  @override
+  String get mecp_text => 'Testo aggiuntivo (facoltativo)';
+
+  @override
+  String get mecp_textInvalid =>
+      'Questo testo non può stare in un messaggio MECP.';
+
+  @override
+  String get mecp_preview => 'Anteprima';
+
+  @override
+  String mecp_bytes(int used, int limit) {
+    return '$used di $limit byte';
+  }
 
   @override
   String get tray_noRadioPosition =>

@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:mecp/codebook_en.dart' as mecp_book;
+import 'package:mecp/mecp.dart' as mecp;
 import 'package:provider/provider.dart';
 
 import '../connector/meshcore_connector.dart';
@@ -22,6 +24,9 @@ import '../services/sos_service.dart';
 import '../storage/prefs_manager.dart';
 import 'drawing_canvas.dart';
 import 'drawing_map_view.dart';
+import 'structured_message_card.dart';
+
+part 'mecp_composer.dart';
 
 /// The dialogs behind the composer tray tiles. Each returns the wire text to
 /// insert into the composer, or null when cancelled.
@@ -152,6 +157,22 @@ class StructuredMessageDialogs {
         repeats: repeats,
         traxOnly: traxOnly,
       ),
+    );
+  }
+
+  /// An MECP line (docs/message-format.md, "MECP") for the message box.
+  /// [maxBytes]: what the message box has left.
+  static Future<String?> mecpMessage(
+    BuildContext context,
+    MeshCoreConnector connector, {
+    required int maxBytes,
+  }) {
+    return showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => _MecpComposer(connector: connector, maxBytes: maxBytes),
     );
   }
 

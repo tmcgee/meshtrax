@@ -1838,11 +1838,11 @@ class AppLocalizationsKo extends AppLocalizations {
       '메시지에 대한 상세한 경로 및 시간 정보를 표시';
 
   @override
-  String get appSettings_mecpCards => 'MECP 메시지 펼치기';
+  String get appSettings_mecpCards => 'MECP 메시지 작성/펼치기';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      '다른 앱에서 보낸 MECP 긴급 메시지를 SOS, 경보, 공지 카드로 표시합니다. 훈련은 SOS로 표시되지 않습니다.';
+      '+ 메뉴에 MECP를 추가하고, MECP 긴급 메시지를 SOS, 경보, 공지 카드로 표시합니다. 훈련은 SOS로 표시되지 않습니다.';
 
   @override
   String get appSettings_senderNameColors => '보낸 사람 이름 색상';
@@ -6522,6 +6522,32 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tray_notice => '공지';
+
+  @override
+  String get tray_mecp => 'MECP';
+
+  @override
+  String get mecp_title => 'MECP 메시지';
+
+  @override
+  String get mecp_pickCodes => '심각도와 카테고리를 고른 다음 코드를 하나 이상 고르세요.';
+
+  @override
+  String get mecp_attachPosition => '위치 첨부';
+
+  @override
+  String get mecp_text => '추가 텍스트(선택)';
+
+  @override
+  String get mecp_textInvalid => '이 텍스트는 MECP 메시지에 넣을 수 없습니다.';
+
+  @override
+  String get mecp_preview => '미리보기';
+
+  @override
+  String mecp_bytes(int used, int limit) {
+    return '$used / $limit바이트';
+  }
 
   @override
   String get tray_noRadioPosition => '무전기에 아직 위치가 없습니다. 지도에서 선택하세요.';

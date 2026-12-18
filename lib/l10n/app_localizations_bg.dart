@@ -1940,11 +1940,11 @@ class AppLocalizationsBg extends AppLocalizations {
       'Показване на подробни метаданни за маршрутизация и синхронизация за съобщения';
 
   @override
-  String get appSettings_mecpCards => 'Разгръщай MECP съобщенията';
+  String get appSettings_mecpCards => 'Съставяй/разгръщай MECP съобщения';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      'Показва аварийните MECP съобщения от други приложения като карти за SOS, предупреждение и обявление. Ученията никога не се показват като SOS.';
+      'Добавя MECP в менюто +, и показва аварийните MECP съобщения като карти за SOS, предупреждение и обявление. Ученията никога не се показват като SOS.';
 
   @override
   String get appSettings_senderNameColors => 'Цветни имена на подателите';
@@ -6820,6 +6820,34 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get tray_notice => 'Обявление';
+
+  @override
+  String get tray_mecp => 'MECP';
+
+  @override
+  String get mecp_title => 'MECP съобщение';
+
+  @override
+  String get mecp_pickCodes =>
+      'Изберете спешност и категория, после един или повече кода.';
+
+  @override
+  String get mecp_attachPosition => 'Прикачи местоположение';
+
+  @override
+  String get mecp_text => 'Допълнителен текст (по избор)';
+
+  @override
+  String get mecp_textInvalid =>
+      'Този текст не може да влезе в MECP съобщение.';
+
+  @override
+  String get mecp_preview => 'Преглед';
+
+  @override
+  String mecp_bytes(int used, int limit) {
+    return '$used от $limit байта';
+  }
 
   @override
   String get tray_noRadioPosition =>

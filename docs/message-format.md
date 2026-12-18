@@ -601,11 +601,19 @@ SOS cancelled
 ## MECP
 
 MeshTrax reads MECP, the Mesh Emergency Communication Protocol
-(https://github.com/mecp-org/MECP, v1.5.0), sent by other apps: a line such
-as `MECP/0/M01 M07 39.1234,-104.5678 2pax`. It never sends MECP. Settings,
-Messaging, Expand MECP messages (on by default) turns it off, and the lines are then
-plain text. Every card shows the line as sent, under the codes' English
-meanings.
+(https://github.com/mecp-org/MECP, v1.5.0): a line such as
+`MECP/0/M01 M07 39.1234,-104.5678 2pax`. Settings, Messaging,
+Compose/expand MECP messages (on by default) turns it off: the lines are then
+plain text, and the + menu has no MECP tile. Every card shows the line as
+sent, under the codes' English meanings.
+
+The MECP tile in the + menu writes a line into the message box, sent like
+any message: once, never repeated. Its sheet takes a severity, one or more
+codes picked by category (in the order picked), the radio's position when
+asked for (on by default for MAYDAY and URGENT, five decimals) and any other
+text, and previews the card. Insert waits for a severity, a code, and a
+position while one is asked for, and holds back a line longer than MECP's 200
+bytes or what the message box has left. Drills are the D category's codes.
 
 | MECP line | Card |
 | --- | --- |

@@ -1924,11 +1924,11 @@ class AppLocalizationsSl extends AppLocalizations {
       'Prikaži podrobne metapodatke o usmerjanju in časovnem usklajevanju sporočil';
 
   @override
-  String get appSettings_mecpCards => 'Razširi sporočila MECP';
+  String get appSettings_mecpCards => 'Sestavi/razširi sporočila MECP';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      'Prikaže nujna sporočila MECP iz drugih aplikacij kot kartice SOS, opozorila in obvestila. Vaje se nikoli ne prikažejo kot SOS.';
+      'Doda MECP v meni + in prikaže nujna sporočila MECP kot kartice SOS, opozorila in obvestila. Vaje se nikoli ne prikažejo kot SOS.';
 
   @override
   String get appSettings_senderNameColors => 'Barvna imena pošiljateljev';
@@ -6816,6 +6816,33 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get tray_notice => 'Obvestilo';
+
+  @override
+  String get tray_mecp => 'MECP';
+
+  @override
+  String get mecp_title => 'Sporočilo MECP';
+
+  @override
+  String get mecp_pickCodes =>
+      'Izberite resnost in kategorijo, nato eno ali več kod.';
+
+  @override
+  String get mecp_attachPosition => 'Priloži položaj';
+
+  @override
+  String get mecp_text => 'Dodatno besedilo (neobvezno)';
+
+  @override
+  String get mecp_textInvalid => 'To besedilo ne more biti v sporočilu MECP.';
+
+  @override
+  String get mecp_preview => 'Predogled';
+
+  @override
+  String mecp_bytes(int used, int limit) {
+    return '$used od $limit bajtov';
+  }
 
   @override
   String get tray_noRadioPosition =>

@@ -47,12 +47,11 @@ jobs:
         run: |
           if [ -n "$KEYSTORE" ]; then
             echo "$KEYSTORE" | base64 -d > android/app/mecp.p12
-            cat > android/key.properties <<EOF
-          storeFile=mecp.p12
-          storePassword=$KEYSTORE_PASSWORD
-          keyAlias=mecp
-          keyPassword=$KEYSTORE_PASSWORD
-          EOF
+            printf '%s\n' \
+              'storeFile=mecp.p12' \
+              "storePassword=$KEYSTORE_PASSWORD" \
+              'keyAlias=mecp' \
+              "keyPassword=$KEYSTORE_PASSWORD" > android/key.properties
           fi
 
       - name: Install dependencies
@@ -62,7 +61,9 @@ jobs:
         run: flutter test test/helpers/mecp_cards_test.dart
 
       - name: Build the APK
-        run: flutter build apk --release --build-name "$(grep '^version:' pubspec.yaml | sed 's/version: //; s/+.*//')-mecp"
+        run: |
+          version=$(grep '^version:' pubspec.yaml | sed 's/version: //; s/+.*//')
+          flutter build apk --release --build-name "$version-mecp"
 
       - name: Name the APK
         run: |

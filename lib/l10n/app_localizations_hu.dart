@@ -1918,11 +1918,11 @@ class AppLocalizationsHu extends AppLocalizations {
       'Adja meg a üzenetek részletes útvonal- és időzítési adatokat.';
 
   @override
-  String get appSettings_mecpCards => 'Expand MECP messages';
+  String get appSettings_mecpCards => 'MECP-üzenetek kibontása';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      'Show MECP emergency lines from other apps as SOS, alert and notice cards. Drills never show as SOS.';
+      'A más alkalmazásokból érkező MECP vészüzeneteket SOS-, riasztás- és közleménykártyaként jeleníti meg. A gyakorlatok soha nem jelennek meg SOS-ként.';
 
   @override
   String get appSettings_senderNameColors => 'Színes feladónevek';

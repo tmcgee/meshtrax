@@ -1940,11 +1940,11 @@ class AppLocalizationsBg extends AppLocalizations {
       'Показване на подробни метаданни за маршрутизация и синхронизация за съобщения';
 
   @override
-  String get appSettings_mecpCards => 'Expand MECP messages';
+  String get appSettings_mecpCards => 'Разгръщай MECP съобщенията';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      'Show MECP emergency lines from other apps as SOS, alert and notice cards. Drills never show as SOS.';
+      'Показва аварийните MECP съобщения от други приложения като карти за SOS, предупреждение и обявление. Ученията никога не се показват като SOS.';
 
   @override
   String get appSettings_senderNameColors => 'Цветни имена на подателите';

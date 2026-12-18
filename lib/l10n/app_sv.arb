@@ -1640,6 +1640,8 @@
   "appSettings_languageUk": "Ukrainska",
   "appSettings_enableMessageTracing": "Aktivera meddelandespårning",
   "appSettings_enableMessageTracingSubtitle": "Visa detaljerade metadata om dirigering och tidsinställningar för meddelanden",
+  "appSettings_mecpCards": "Expandera MECP-meddelanden",
+  "appSettings_mecpCardsSubtitle": "Visar MECP-nödmeddelanden från andra appar som SOS-, varnings- och notiskort. Övningar visas aldrig som SOS.",
   "contacts_addContactFromClipboard": "Lägg till kontakt från urklipp",
   "contacts_contactImported": "Kontakt har importerats.",
   "contacts_zeroHopContactAdvertSent": "Skickat kontakt via annons.",

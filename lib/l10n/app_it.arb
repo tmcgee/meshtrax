@@ -1634,6 +1634,8 @@
   "appSettings_languageUk": "Ucraino",
   "appSettings_enableMessageTracing": "Abilita tracciamento messaggi",
   "appSettings_enableMessageTracingSubtitle": "Mostra metadati dettagliati su instradamento e tempi per i messaggi",
+  "appSettings_mecpCards": "Espandi i messaggi MECP",
+  "appSettings_mecpCardsSubtitle": "Mostra i messaggi di emergenza MECP di altre app come schede SOS, allerta e avviso. Le esercitazioni non appaiono mai come SOS.",
   "contacts_zeroHopAdvert": "Annuncio Zero Hop",
   "contacts_floodAdvert": "Annuncio alluvionale",
   "contacts_copyAdvertToClipboard": "Copia Annuncio negli Appunti",

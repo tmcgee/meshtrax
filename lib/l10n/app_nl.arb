@@ -1639,6 +1639,8 @@
   "appSettings_languageRu": "Russisch",
   "appSettings_enableMessageTracing": "Berichttracking inschakelen",
   "appSettings_enableMessageTracingSubtitle": "Gedetailleerde routerings- en timing-metadata voor berichten weergeven",
+  "appSettings_mecpCards": "MECP-berichten uitklappen",
+  "appSettings_mecpCardsSubtitle": "Toont MECP-noodberichten van andere apps als SOS-, waarschuwings- en mededelingskaarten. Oefeningen verschijnen nooit als SOS.",
   "contacts_clipboardEmpty": "Knipbord is leeg.",
   "contacts_addContactFromClipboard": "Contact uit klembord toevoegen",
   "contacts_contactImported": "Contact is geïmporteerd.",

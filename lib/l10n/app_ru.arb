@@ -1030,6 +1030,8 @@
   "appSettings_languageUk": "Українська",
   "appSettings_enableMessageTracing": "Включить трассировку сообщений",
   "appSettings_enableMessageTracingSubtitle": "Показывать подробные метаданные о маршрутизации и времени для сообщений",
+  "appSettings_mecpCards": "Разворачивать сообщения MECP",
+  "appSettings_mecpCardsSubtitle": "Показывает экстренные сообщения MECP из других приложений как карточки SOS, предупреждений и объявлений. Учения никогда не показываются как SOS.",
   "contacts_floodAdvert": "Рекламный поток",
   "contacts_clipboardEmpty": "Буфер обмена пуст.",
   "contacts_copyAdvertToClipboard": "Копировать рекламу в буфер обмена",

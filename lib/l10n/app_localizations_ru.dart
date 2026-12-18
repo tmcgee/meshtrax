@@ -1946,11 +1946,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Показывать подробные метаданные о маршрутизации и времени для сообщений';
 
   @override
-  String get appSettings_mecpCards => 'Expand MECP messages';
+  String get appSettings_mecpCards => 'Разворачивать сообщения MECP';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      'Show MECP emergency lines from other apps as SOS, alert and notice cards. Drills never show as SOS.';
+      'Показывает экстренные сообщения MECP из других приложений как карточки SOS, предупреждений и объявлений. Учения никогда не показываются как SOS.';
 
   @override
   String get appSettings_senderNameColors => 'Цветные имена отправителей';

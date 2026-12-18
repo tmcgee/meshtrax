@@ -1634,6 +1634,8 @@
   "appSettings_languageRu": "Ruso",
   "appSettings_enableMessageTracing": "Habilitar seguimiento de mensajes",
   "appSettings_enableMessageTracingSubtitle": "Mostrar metadatos detallados de enrutamiento y tiempo para los mensajes",
+  "appSettings_mecpCards": "Expandir mensajes MECP",
+  "appSettings_mecpCardsSubtitle": "Muestra los mensajes de emergencia MECP de otras apps como tarjetas de SOS, alerta y aviso. Los simulacros nunca se muestran como SOS.",
   "contacts_invalidAdvertFormat": "Datos de contacto no válidos",
   "contacts_floodAdvert": "Anuncio de inundación",
   "contacts_contactImported": "El contacto ha sido importado.",

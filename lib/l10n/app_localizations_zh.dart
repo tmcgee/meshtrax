@@ -1811,11 +1811,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appSettings_enableMessageTracingSubtitle => '显示消息的详细路由和时间元数据';
 
   @override
-  String get appSettings_mecpCards => 'Expand MECP messages';
+  String get appSettings_mecpCards => '展开 MECP 消息';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      'Show MECP emergency lines from other apps as SOS, alert and notice cards. Drills never show as SOS.';
+      '将其他应用发来的 MECP 紧急消息显示为 SOS、警报和公告卡片。演练绝不会显示为 SOS。';
 
   @override
   String get appSettings_senderNameColors => '彩色发送者名称';

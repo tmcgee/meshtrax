@@ -1832,11 +1832,11 @@ class AppLocalizationsJa extends AppLocalizations {
       'メッセージに関する詳細な経路およびタイミングに関するメタデータを表示する';
 
   @override
-  String get appSettings_mecpCards => 'Expand MECP messages';
+  String get appSettings_mecpCards => 'MECPメッセージを展開';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      'Show MECP emergency lines from other apps as SOS, alert and notice cards. Drills never show as SOS.';
+      '他のアプリからのMECP緊急メッセージを、SOS・アラート・お知らせのカードとして表示します。訓練がSOSとして表示されることはありません。';
 
   @override
   String get appSettings_senderNameColors => '送信者名を色分け';

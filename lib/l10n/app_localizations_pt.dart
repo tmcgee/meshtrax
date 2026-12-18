@@ -1921,11 +1921,11 @@ class AppLocalizationsPt extends AppLocalizations {
       'Mostrar metadados detalhados de roteamento e tempo para as mensagens';
 
   @override
-  String get appSettings_mecpCards => 'Expand MECP messages';
+  String get appSettings_mecpCards => 'Expandir mensagens MECP';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      'Show MECP emergency lines from other apps as SOS, alert and notice cards. Drills never show as SOS.';
+      'Mostra as mensagens de emergência MECP de outras apps como cartões de SOS, alerta e aviso. Simulacros nunca aparecem como SOS.';
 
   @override
   String get appSettings_senderNameColors => 'Nomes de remetentes coloridos';

@@ -1638,6 +1638,8 @@
   "appSettings_languageUk": "Ukrainisch",
   "appSettings_enableMessageTracing": "Nachrichtenverfolgung aktivieren",
   "appSettings_enableMessageTracingSubtitle": "Detaillierte Routing- und Timing-Metadaten für Nachrichten anzeigen",
+  "appSettings_mecpCards": "MECP-Nachrichten aufklappen",
+  "appSettings_mecpCardsSubtitle": "Zeigt MECP-Notrufnachrichten anderer Apps als SOS-, Warnmeldungs- und Hinweiskarten. Übungen erscheinen nie als SOS.",
   "contacts_contactImported": "Kontakt wurde importiert.",
   "contacts_contactImportFailed": "Kontakt konnte nicht importiert werden",
   "contacts_alreadyInContacts": "{name} ist bereits in Ihren Kontakten.",

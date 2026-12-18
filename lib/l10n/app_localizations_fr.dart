@@ -1931,11 +1931,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Afficher les métadonnées détaillées de routage et de synchronisation des messages';
 
   @override
-  String get appSettings_mecpCards => 'Expand MECP messages';
+  String get appSettings_mecpCards => 'Développer les messages MECP';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      'Show MECP emergency lines from other apps as SOS, alert and notice cards. Drills never show as SOS.';
+      'Affiche les messages d’urgence MECP d’autres applis sous forme de cartes SOS, alerte et avis. Les exercices ne s’affichent jamais comme SOS.';
 
   @override
   String get appSettings_senderNameColors => 'Noms d\'expéditeurs en couleur';

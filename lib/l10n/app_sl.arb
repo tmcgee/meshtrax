@@ -1633,6 +1633,8 @@
   "appSettings_languageUk": "Ukrajinsko",
   "appSettings_enableMessageTracing": "Omogoči sledenje sporočilom",
   "appSettings_enableMessageTracingSubtitle": "Prikaži podrobne metapodatke o usmerjanju in časovnem usklajevanju sporočil",
+  "appSettings_mecpCards": "Razširi sporočila MECP",
+  "appSettings_mecpCardsSubtitle": "Prikaže nujna sporočila MECP iz drugih aplikacij kot kartice SOS, opozorila in obvestila. Vaje se nikoli ne prikažejo kot SOS.",
   "contacts_contactImported": "Kontakt je bil uvožen.",
   "contacts_contactImportFailed": "Kontakt ni bil uspešno uvožen.",
   "contacts_alreadyInContacts": "{name} je že med vašimi stiki.",

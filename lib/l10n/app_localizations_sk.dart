@@ -1923,11 +1923,11 @@ class AppLocalizationsSk extends AppLocalizations {
       'Zobraziť podrobné metadáta o smerovaní a časovaní správ';
 
   @override
-  String get appSettings_mecpCards => 'Expand MECP messages';
+  String get appSettings_mecpCards => 'Rozbaliť správy MECP';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      'Show MECP emergency lines from other apps as SOS, alert and notice cards. Drills never show as SOS.';
+      'Zobrazí núdzové správy MECP z iných aplikácií ako karty SOS, výstrahy a oznamu. Cvičenia sa nikdy nezobrazia ako SOS.';
 
   @override
   String get appSettings_senderNameColors => 'Farebné mená odosielateľov';

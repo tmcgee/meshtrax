@@ -543,6 +543,8 @@
   "appSettings_languageUk": "ウクライナ語",
   "appSettings_enableMessageTracing": "メッセージ追跡機能を有効にする",
   "appSettings_enableMessageTracingSubtitle": "メッセージに関する詳細な経路およびタイミングに関するメタデータを表示する",
+  "appSettings_mecpCards": "MECPメッセージを展開",
+  "appSettings_mecpCardsSubtitle": "他のアプリからのMECP緊急メッセージを、SOS・アラート・お知らせのカードとして表示します。訓練がSOSとして表示されることはありません。",
   "appSettings_notifications": "通知",
   "appSettings_enableNotifications": "通知を有効にする",
   "appSettings_enableNotificationsSubtitle": "メッセージや広告に関する通知を受け取る",

@@ -1641,6 +1641,8 @@
   "appSettings_languageRu": "Російська",
   "appSettings_enableMessageTracing": "Увімкнути відстеження повідомлень",
   "appSettings_enableMessageTracingSubtitle": "Показувати детальні метадані про маршрутизацію та час для повідомлень",
+  "appSettings_mecpCards": "Розгортати повідомлення MECP",
+  "appSettings_mecpCardsSubtitle": "Показує екстрені повідомлення MECP з інших застосунків як картки SOS, попереджень і оповіщень. Навчання ніколи не показуються як SOS.",
   "contacts_zeroHopContactAdvertFailed": "Не вдалося надіслати контакт.",
   "contacts_contactAdvertCopyFailed": "Копіювання оголошення в буфер обміну завершилося невдало",
   "contacts_zeroHopContactAdvertSent": "Відправлено контакт за оголошенням",

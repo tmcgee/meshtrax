@@ -1902,11 +1902,11 @@ class AppLocalizationsSv extends AppLocalizations {
       'Visa detaljerade metadata om dirigering och tidsinställningar för meddelanden';
 
   @override
-  String get appSettings_mecpCards => 'Expand MECP messages';
+  String get appSettings_mecpCards => 'Expandera MECP-meddelanden';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      'Show MECP emergency lines from other apps as SOS, alert and notice cards. Drills never show as SOS.';
+      'Visar MECP-nödmeddelanden från andra appar som SOS-, varnings- och notiskort. Övningar visas aldrig som SOS.';
 
   @override
   String get appSettings_senderNameColors => 'Färgglada avsändarnamn';

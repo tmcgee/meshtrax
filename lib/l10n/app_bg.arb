@@ -1635,6 +1635,8 @@
   "appSettings_languageRu": "Руски",
   "appSettings_enableMessageTracing": "Разрешаване на проследяване на съобщения",
   "appSettings_enableMessageTracingSubtitle": "Показване на подробни метаданни за маршрутизация и синхронизация за съобщения",
+  "appSettings_mecpCards": "Разгръщай MECP съобщенията",
+  "appSettings_mecpCardsSubtitle": "Показва аварийните MECP съобщения от други приложения като карти за SOS, предупреждение и обявление. Ученията никога не се показват като SOS.",
   "contacts_contactImported": "Контактът е импортиран.",
   "contacts_zeroHopAdvert": "Реклама без скок",
   "contacts_contactImportFailed": "Контактът не е успешно импортиран.",

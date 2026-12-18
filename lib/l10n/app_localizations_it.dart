@@ -1925,11 +1925,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Mostra metadati dettagliati su instradamento e tempi per i messaggi';
 
   @override
-  String get appSettings_mecpCards => 'Expand MECP messages';
+  String get appSettings_mecpCards => 'Espandi i messaggi MECP';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      'Show MECP emergency lines from other apps as SOS, alert and notice cards. Drills never show as SOS.';
+      'Mostra i messaggi di emergenza MECP di altre app come schede SOS, allerta e avviso. Le esercitazioni non appaiono mai come SOS.';
 
   @override
   String get appSettings_senderNameColors => 'Nomi mittente colorati';

@@ -543,6 +543,8 @@
   "appSettings_languageUk": "Украинский",
   "appSettings_enableMessageTracing": "Engedje meg a üzenetek nyomon követését",
   "appSettings_enableMessageTracingSubtitle": "Adja meg a üzenetek részletes útvonal- és időzítési adatokat.",
+  "appSettings_mecpCards": "MECP-üzenetek kibontása",
+  "appSettings_mecpCardsSubtitle": "A más alkalmazásokból érkező MECP vészüzeneteket SOS-, riasztás- és közleménykártyaként jeleníti meg. A gyakorlatok soha nem jelennek meg SOS-ként.",
   "appSettings_notifications": "Értesítések",
   "appSettings_enableNotifications": "Engedélyezze az értesítéseket",
   "appSettings_enableNotificationsSubtitle": "Kapjon értesítéseket üzenetekről és hirdetésekről.",

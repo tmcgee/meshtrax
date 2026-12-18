@@ -1643,6 +1643,8 @@
   "appSettings_languageUk": "Ukraińska",
   "appSettings_enableMessageTracing": "Włącz śledzenie wiadomości",
   "appSettings_enableMessageTracingSubtitle": "Pokaż szczegółowe metadane trasowania i czasu dla wiadomości",
+  "appSettings_mecpCards": "Rozwijaj wiadomości MECP",
+  "appSettings_mecpCardsSubtitle": "Pokazuje wiadomości alarmowe MECP z innych aplikacji jako karty SOS, ostrzeżenia i ogłoszenia. Ćwiczenia nigdy nie są pokazywane jako SOS.",
   "contacts_contactImportFailed": "Kontakt nie został zaimportowany.",
   "contacts_alreadyInContacts": "{name} jest już w Twoich kontaktach.",
   "contacts_zeroHopAdvert": "Rozgłoszenie zero-hop",

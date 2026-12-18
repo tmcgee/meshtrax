@@ -1909,11 +1909,11 @@ class AppLocalizationsNl extends AppLocalizations {
       'Gedetailleerde routerings- en timing-metadata voor berichten weergeven';
 
   @override
-  String get appSettings_mecpCards => 'Expand MECP messages';
+  String get appSettings_mecpCards => 'MECP-berichten uitklappen';
 
   @override
   String get appSettings_mecpCardsSubtitle =>
-      'Show MECP emergency lines from other apps as SOS, alert and notice cards. Drills never show as SOS.';
+      'Toont MECP-noodberichten van andere apps als SOS-, waarschuwings- en mededelingskaarten. Oefeningen verschijnen nooit als SOS.';
 
   @override
   String get appSettings_senderNameColors => 'Kleurrijke afzendernamen';

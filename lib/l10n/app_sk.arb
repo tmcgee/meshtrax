@@ -1640,6 +1640,8 @@
   "appSettings_languageRu": "Ruština",
   "appSettings_enableMessageTracing": "Povoliť sledovanie správ",
   "appSettings_enableMessageTracingSubtitle": "Zobraziť podrobné metadáta o smerovaní a časovaní správ",
+  "appSettings_mecpCards": "Rozbaliť správy MECP",
+  "appSettings_mecpCardsSubtitle": "Zobrazí núdzové správy MECP z iných aplikácií ako karty SOS, výstrahy a oznamu. Cvičenia sa nikdy nezobrazia ako SOS.",
   "contacts_addContactFromClipboard": "Pridať kontakt z schránky",
   "contacts_contactImported": "Kontakt bol importovaný.",
   "contacts_zeroHopContactAdvertSent": "Poslal kontakt cez inzerát.",

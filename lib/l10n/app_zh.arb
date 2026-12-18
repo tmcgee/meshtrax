@@ -485,6 +485,8 @@
   "appSettings_languageUk": "乌克兰语",
   "appSettings_enableMessageTracing": "启用消息追踪",
   "appSettings_enableMessageTracingSubtitle": "显示消息的详细路由和时间元数据",
+  "appSettings_mecpCards": "展开 MECP 消息",
+  "appSettings_mecpCardsSubtitle": "将其他应用发来的 MECP 紧急消息显示为 SOS、警报和公告卡片。演练绝不会显示为 SOS。",
   "appSettings_notifications": "通知",
   "appSettings_enableNotifications": "启用通知",
   "appSettings_enableNotificationsSubtitle": "接收消息和广播的通知",

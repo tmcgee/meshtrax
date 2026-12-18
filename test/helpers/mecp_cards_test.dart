@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meshtrax/helpers/structured_message.dart';
 import 'package:meshtrax/helpers/weather_alerts.dart';
+import 'package:meshtrax/widgets/structured_message_card.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   tearDown(() => MecpCards.enabled = true);
@@ -139,6 +141,36 @@ void main() {
       ]);
       expect(out['a']!.pins, isTrue);
       expect(out['b']!.pins, isTrue);
+    });
+  });
+
+  group('MECP card icons', () {
+    IconData icon(String line) =>
+        StructuredMessageCard.iconFor(StructuredMessage.parse(line)!);
+
+    test('alerts and notices show their category', () {
+      expect(icon('MECP/1/T01'), Icons.landslide);
+      expect(icon('MECP/2/W01'), Icons.thunderstorm);
+      expect(icon('MECP/3/L02'), Icons.local_cafe);
+      expect(icon('MECP/0/M01'), Icons.medical_services);
+      expect(icon('MECP/0/R01'), Icons.check_circle);
+      expect(icon('MECP/3/B03'), Icons.sensors);
+    });
+
+    test('the first code picks it, and a drill shows what it drills', () {
+      expect(icon('MECP/1/P01 M01'), Icons.location_on);
+      expect(icon('MECP/1/D01 M01'), Icons.medical_services);
+      expect(icon('MECP/3/D04'), Icons.construction);
+    });
+
+    test('an SOS keeps its triangle', () {
+      expect(icon('MECP/0/M01 38.29,-122.46'), Icons.warning_rounded);
+    });
+
+    test('every MECP category has an icon', () {
+      for (final c in 'MTWSPCRDLXHB'.split('')) {
+        expect(StructuredMessageCard.mecpIcon(c), isNotNull, reason: c);
+      }
     });
   });
 }

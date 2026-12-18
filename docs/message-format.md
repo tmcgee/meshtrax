@@ -617,6 +617,10 @@ meanings.
 | Any D code (a drill or test) | A test card, never an SOS; D01 and D02 notify, D03 and D05 don't |
 | D04 (sent in error) or B03 (I am OK) | Cancels the sender's SOS and MECP alert or notice; B03 notifies, D04 doesn't |
 
+An MECP alert or notice shows its category's icon, on the card and when
+pinned: the first code's category, or for a drill the category of what it
+drills. An MECP SOS keeps the SOS triangle.
+
 An MECP alert or notice pins for 24 hours after it was sent. A sender's MECP
 alerts and notices are one alert, as if all sent with `id=MECP`: the newest
 replaces the older ones, and in a channel a cancel by name counts as

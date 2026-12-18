@@ -15,7 +15,16 @@ class MecpInfo {
   /// Whether the card pins.
   final bool pins;
 
-  const MecpInfo({required this.raw, required this.notifies, required this.pins});
+  /// The category letter its icon goes by: the first code's that isn't a
+  /// drill code, so a drill shows what it is a drill of.
+  final String? category;
+
+  const MecpInfo({
+    required this.raw,
+    required this.notifies,
+    required this.pins,
+    this.category,
+  });
 }
 
 /// Reads MECP (Mesh Emergency Communication Protocol) lines into the cards
@@ -77,6 +86,8 @@ abstract final class MecpCards {
     final gps = d.extracted.gps;
     final position = gps == null ? null : LatLng(gps.lat, gps.lon);
     final lines = [headline, raw];
+    final category =
+        (codes.where((c) => !c.startsWith('D')).firstOrNull ?? codes.first)[0];
 
     NoticeMessage notice({
       required bool alert,
@@ -91,7 +102,12 @@ abstract final class MecpCards {
           alert: alert,
           alertId: id,
           act: act,
-          mecp: MecpInfo(raw: raw, notifies: notifies, pins: pins),
+          mecp: MecpInfo(
+            raw: raw,
+            notifies: notifies,
+            pins: pins,
+            category: category,
+          ),
         );
 
     if (codes.contains('D04')) {
@@ -118,7 +134,7 @@ abstract final class MecpCards {
         position: position,
         text: codes.map(meaning).join(', '),
         note: raw,
-        mecp: MecpInfo(raw: raw, notifies: true, pins: true),
+        mecp: MecpInfo(raw: raw, notifies: true, pins: true, category: category),
       );
     }
     return switch (severity) {

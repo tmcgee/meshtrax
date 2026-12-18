@@ -315,6 +315,9 @@ class StructuredMessageCard extends StatelessWidget {
         SosMessage() => Icons.warning_rounded,
         EventMessage() => Icons.event,
         NoticeMessage(:final wx?) => _eventIcon(wx.event),
+        NoticeMessage(mecp: MecpInfo(:final category?))
+            when mecpIcon(category) != null =>
+          mecpIcon(category)!,
         NoticeMessage(alert: true) => Icons.warning_amber_rounded,
         NoticeMessage() => Icons.campaign,
         WeatherMessage(:final values) => skyIcon(values['sky']),
@@ -328,6 +331,24 @@ class StructuredMessageCard extends StatelessWidget {
         SvgMessage() => Icons.draw,
         TraxMessage() => Icons.hiking,
         RepeaterStatusMessage() => Icons.battery_charging_full,
+      };
+
+  /// An MECP alert's or notice's icon, by its category letter; null for a
+  /// letter MECP doesn't have. An SOS keeps its own.
+  static IconData? mecpIcon(String category) => switch (category) {
+        'M' => Icons.medical_services,
+        'T' => Icons.landslide,
+        'W' => Icons.thunderstorm,
+        'S' => Icons.inventory_2,
+        'P' => Icons.location_on,
+        'C' => Icons.cell_tower,
+        'R' => Icons.check_circle,
+        'D' => Icons.construction,
+        'L' => Icons.local_cafe,
+        'X' => Icons.report,
+        'H' => Icons.handshake,
+        'B' => Icons.sensors,
+        _ => null,
       };
 
   /// A weather alert's event group, by its VTEC code

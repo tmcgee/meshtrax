@@ -605,7 +605,10 @@ MeshTrax reads MECP, the Mesh Emergency Communication Protocol
 `MECP/0/M01 M07 39.1234,-104.5678 2pax`. Settings, Messaging,
 Compose/expand MECP messages (on by default) turns it off: the lines are then
 plain text, and the + menu has no MECP tile. Every card shows the line as
-sent, under the codes' English meanings.
+sent, under the codes' meanings in the app's language: MECP's own language
+packs (CC BY 4.0) for de, es, fr, it, ja, nl, pl, pt, ru, sk, sv, uk and zh
+(zh-cn), English for the rest. The composer's severities, categories and
+codes read the same way; the line it writes is the same in every language.
 
 The MECP tile in the + menu writes a line into the message box, sent like
 any message: once, never repeated. Its sheet takes a severity, one or more
@@ -634,8 +637,7 @@ channel can send one. A reply or a cancel has no Acknowledge.
 | Any D code (a drill or test) | A test card, never an SOS; D01 and D02 notify, D03 and D05 don't |
 | D04 (sent in error) or B03 (I am OK) | Cancels the sender's SOS and MECP alert or notice; B03 notifies, D04 doesn't |
 
-A card puts the line's freetext conventions in words, in English like the
-code meanings: people, ETA, time, callsign, `#reference`, language and app,
+A card puts the line's freetext conventions in words, in English for now: people, ETA, time, callsign, `#reference`, language and app,
 for example `3 people · ETA 45 min · at 14:30`. A position is mapped
 instead.
 

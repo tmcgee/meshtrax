@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:mecp/codebook_en.dart' as mecp_book;
 import 'package:mecp/mecp.dart' as mecp;
 import 'package:provider/provider.dart';
 

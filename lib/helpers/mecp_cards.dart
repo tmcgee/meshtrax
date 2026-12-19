@@ -1,7 +1,8 @@
 import 'package:latlong2/latlong.dart';
-import 'package:mecp/codebook_en.dart' as book;
+import 'package:mecp/codebooks.dart';
 import 'package:mecp/mecp.dart' as mecp;
 
+import 'message_facts.dart';
 import 'structured_message.dart';
 
 /// What an MECP card keeps of the line it came from.
@@ -45,6 +46,18 @@ abstract final class MecpCards {
   /// Off in the settings: MECP lines stay plain text.
   static bool enabled = true;
 
+  /// The MECP language pack cards and the composer read in: the app's
+  /// language, or English when MECP has no pack for it.
+  static Codebook book = Codebook.english;
+
+  /// Follows the app's language, [tag] such as `de` or `zh`.
+  static void setLanguage(String tag) {
+    final next = Codebook.forLanguage(tag);
+    if (identical(next, book)) return;
+    book = next;
+    MessageFacts.clear();
+  }
+
   /// The `id=` all MECP alerts and notices share.
   static const alertId = 'MECP';
 
@@ -85,8 +98,7 @@ abstract final class MecpCards {
     return d;
   }
 
-  /// The line's freetext conventions in words, in English like the code
-  /// meanings, or null when it has none but a position (which the card maps).
+  /// The line's freetext conventions in words, in English, or null when it has none but a position (which the card maps).
   static String? conventions(mecp.Decoded d) {
     final e = d.extracted;
     final pax = e.pax;
@@ -111,7 +123,7 @@ abstract final class MecpCards {
     return '$minutes min';
   }
 
-  /// The meaning of [code] in English.
+  /// The meaning of [code] in [book]'s language.
   static String meaning(String code) =>
       book.codeMeanings[code] ?? '${book.unknownCode} $code';
 

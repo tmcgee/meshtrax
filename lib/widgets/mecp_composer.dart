@@ -25,7 +25,7 @@ class _MecpComposer extends StatefulWidget {
 }
 
 class _MecpComposerState extends State<_MecpComposer> {
-  static final _categories = mecp_book.categoryNames.keys.toList();
+  static final _categories = MecpCards.book.categoryNames.keys.toList();
 
   final _text = TextEditingController();
   int? _severity;
@@ -71,7 +71,7 @@ class _MecpComposerState extends State<_MecpComposer> {
   int get _limit => math.min(mecp.maxMessageBytes, widget.maxBytes);
 
   static List<String> _codesIn(String category) =>
-      mecp_book.codeMeanings.keys.where((c) => c.startsWith(category)).toList();
+      MecpCards.book.codeMeanings.keys.where((c) => c.startsWith(category)).toList();
 
   static String _coordinate(double v) => v.toStringAsFixed(5);
 
@@ -202,7 +202,7 @@ class _MecpComposerState extends State<_MecpComposer> {
                       ),
                     SegmentedButton<int>(
                       segments: [
-                        for (final s in mecp_book.severityWords.entries)
+                        for (final s in MecpCards.book.severityWords.entries)
                           ButtonSegment(
                             value: s.key,
                             label: FittedBox(child: Text(s.value)),
@@ -236,7 +236,7 @@ class _MecpComposerState extends State<_MecpComposer> {
                           controlAffinity: ListTileControlAffinity.leading,
                           value: _codes.contains(code),
                           onChanged: (_) => _toggle(code),
-                          title: Text('$code  ${mecp_book.codeMeanings[code]}'),
+                          title: Text('$code  ${MecpCards.book.codeMeanings[code]}'),
                         ),
                     ],
                     const SizedBox(height: 12),
@@ -259,7 +259,7 @@ class _MecpComposerState extends State<_MecpComposer> {
                                 size: 18,
                               ),
                               label: Text(code),
-                              tooltip: mecp_book.codeMeanings[code],
+                              tooltip: MecpCards.book.codeMeanings[code],
                               onDeleted: () => _toggle(code),
                             ),
                         ],
@@ -376,7 +376,7 @@ class _MecpComposerState extends State<_MecpComposer> {
     final scheme = Theme.of(context).colorScheme;
     final selected = _category == category;
     final chosen = _codes.where((c) => c.startsWith(category)).length;
-    final name = mecp_book.categoryNames[category]!;
+    final name = MecpCards.book.categoryNames[category]!;
     return Material(
       color: selected
           ? scheme.primaryContainer

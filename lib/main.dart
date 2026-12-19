@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
+import 'helpers/mecp_cards.dart';
 import 'helpers/snack_bar_builder.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/l10n.dart';
@@ -342,6 +343,16 @@ Public domain.
       <String>['Interactive Segmenter (MediaPipe)'],
       await rootBundle.loadString('assets/licenses/MagicTouch-NOTICE.txt'),
     );
+    yield const LicenseEntryWithLineBreaks(
+      <String>['MECP language packs'],
+      '''
+The MECP code meanings, severity words and category names are from the MECP
+language packs, (c) the MECP contributors: https://github.com/mecp-org/MECP
+
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+''',
+    );
   });
 }
 
@@ -629,6 +640,7 @@ class _MeshTraxAppState extends State<MeshTraxApp> {
               // Update notification service with resolved locale
               final locale = Localizations.localeOf(context);
               NotificationService().setLocale(locale);
+              MecpCards.setLanguage(locale.toLanguageTag());
               final l10n = AppLocalizations.of(context);
               widget.traxService.setNotificationTexts(
                 title: l10n.trax_isOn,

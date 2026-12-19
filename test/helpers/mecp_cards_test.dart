@@ -5,7 +5,10 @@ import 'package:meshtrax/widgets/structured_message_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  tearDown(() => MecpCards.enabled = true);
+  tearDown(() {
+    MecpCards.enabled = true;
+    MecpCards.setLanguage('en');
+  });
 
   NoticeMessage notice(String text) =>
       StructuredMessage.parse(text)! as NoticeMessage;
@@ -203,6 +206,29 @@ void main() {
       for (final c in 'MTWSPCRDLXHB'.split('')) {
         expect(StructuredMessageCard.mecpIcon(c), isNotNull, reason: c);
       }
+    });
+  });
+
+  group('MECP cards follow the app language', () {
+    test('German reads the codes and severity in German', () {
+      MecpCards.setLanguage('de');
+      final card = notice('MECP/3/C08 L02 @1000');
+      final de = MecpCards.book;
+      expect(de.language, 'de');
+      expect(card.lines.first,
+          '${de.severityWords[3]}: ${de.codeMeanings['C08']}, ${de.codeMeanings['L02']}');
+      expect(card.lines.last, 'MECP/3/C08 L02 @1000');
+    });
+
+    test('a language without a pack reads in English', () {
+      MecpCards.setLanguage('ko');
+      expect(notice('MECP/3/C08 L02').lines.first,
+          'ROUTINE: Rendezvous at, Coffee');
+    });
+
+    test('an unknown code reads as unknown in the language', () {
+      MecpCards.setLanguage('de');
+      expect(MecpCards.meaning('Q99'), 'Unbekannter Code Q99');
     });
   });
 }

@@ -9,6 +9,9 @@ messages, such as `MECP/0/M01 P04 39.1234,-104.5678 2pax`.
   see LICENSE).
 - `lib/codebook_en.dart`: the English codebook, from MECP's
   `languages/en.json` (CC BY 4.0, see LICENSE-LANGUAGES).
+- `lib/codebooks.dart`: `Codebook`, English and 13 more of MECP's language
+  packs (CC BY 4.0, see LICENSE-LANGUAGES). Generated; to refresh it from
+  an MECP checkout: `python3 tool/gen_codebooks.py <MECP>/languages v1.5.0`.
 - `test/mecp-v1.5.0/`: the v1.5.0 conformance vectors (CC0, see
   test/mecp-v1.5.0/LICENSE-PROTOCOL).
 

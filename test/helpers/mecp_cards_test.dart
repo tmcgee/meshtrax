@@ -222,6 +222,17 @@ void main() {
       expect(card.lines.last, 'MECP/3/C08 L02 @1000');
     });
 
+    test('Spanish reads the people, ETA, time and callsign in Spanish', () {
+      MecpCards.setLanguage('es-419');
+      final n = notice('MECP/2/C01 R03 1h30min ~kd6abc @1430 3pax');
+      expect(
+        n.lines[1],
+        '3 personas · llegada en 1 h 30 min · a las 14:30 · '
+        'indicativo KD6ABC',
+      );
+      expect(notice('MECP/1/M01 1pax').lines[1], '1 persona');
+    });
+
     test('a language without a pack reads in English', () {
       MecpCards.setLanguage('ko');
       expect(notice('MECP/3/C08 L02').lines.first,

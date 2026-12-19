@@ -11386,6 +11386,30 @@ abstract class AppLocalizations {
   /// **'Insert MAYDAY'**
   String get mecp_maydayInsert;
 
+  /// On an MECP card: the head count the line gives (its 2pax).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person} other{{count} people}}'**
+  String mecp_peopleCount(int count);
+
+  /// On an MECP card: how long until the sender arrives, such as 1 h 30 min.
+  ///
+  /// In en, this message translates to:
+  /// **'ETA {time}'**
+  String mecp_eta(String time);
+
+  /// On an MECP card: the time the line gives, such as 14:30.
+  ///
+  /// In en, this message translates to:
+  /// **'at {time}'**
+  String mecp_at(String time);
+
+  /// On an MECP card: the sender's radio callsign, such as KD6ABC.
+  ///
+  /// In en, this message translates to:
+  /// **'callsign {callsign}'**
+  String mecp_callsign(String callsign);
+
   /// No description provided for @tray_noRadioPosition.
   ///
   /// In en, this message translates to:

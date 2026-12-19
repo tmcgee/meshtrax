@@ -6858,6 +6858,32 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mecp_maydayInsert => 'Insertar MAYDAY';
 
   @override
+  String mecp_peopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personas',
+      one: '1 persona',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mecp_eta(String time) {
+    return 'llegada en $time';
+  }
+
+  @override
+  String mecp_at(String time) {
+    return 'a las $time';
+  }
+
+  @override
+  String mecp_callsign(String callsign) {
+    return 'indicativo $callsign';
+  }
+
+  @override
   String get tray_noRadioPosition =>
       'Tu radio aún no tiene posición. Elige una en el mapa.';
 

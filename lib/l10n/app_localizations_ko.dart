@@ -6569,6 +6569,32 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mecp_maydayInsert => 'MAYDAY 넣기';
 
   @override
+  String mecp_peopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mecp_eta(String time) {
+    return 'ETA $time';
+  }
+
+  @override
+  String mecp_at(String time) {
+    return 'at $time';
+  }
+
+  @override
+  String mecp_callsign(String callsign) {
+    return 'callsign $callsign';
+  }
+
+  @override
   String get tray_noRadioPosition => '무전기에 아직 위치가 없습니다. 지도에서 선택하세요.';
 
   @override

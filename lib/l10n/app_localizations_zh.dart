@@ -6414,6 +6414,32 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mecp_maydayInsert => '插入 MAYDAY';
 
   @override
+  String mecp_peopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mecp_eta(String time) {
+    return 'ETA $time';
+  }
+
+  @override
+  String mecp_at(String time) {
+    return 'at $time';
+  }
+
+  @override
+  String mecp_callsign(String callsign) {
+    return 'callsign $callsign';
+  }
+
+  @override
   String get tray_noRadioPosition => '您的电台还没有位置。请在地图上选择一个。';
 
   @override

@@ -3440,6 +3440,42 @@
   "mecp_maydayTitle": "Insert a MAYDAY?",
   "mecp_maydayBody": "A MAYDAY asks everyone who hears it for immediate help. This goes into the message box:",
   "mecp_maydayInsert": "Insert MAYDAY",
+  "mecp_peopleCount": "{count, plural, =1{1 person} other{{count} people}}",
+  "@mecp_peopleCount": {
+    "description": "On an MECP card: the head count the line gives (its 2pax).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mecp_eta": "ETA {time}",
+  "@mecp_eta": {
+    "description": "On an MECP card: how long until the sender arrives, such as 1 h 30 min.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "mecp_at": "at {time}",
+  "@mecp_at": {
+    "description": "On an MECP card: the time the line gives, such as 14:30.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "mecp_callsign": "callsign {callsign}",
+  "@mecp_callsign": {
+    "description": "On an MECP card: the sender's radio callsign, such as KD6ABC.",
+    "placeholders": {
+      "callsign": {
+        "type": "String"
+      }
+    }
+  },
   "tray_noRadioPosition": "Your radio has no location yet. Pick one on the map.",
   "location_sendPositionOnly": "Only the position",
   "location_sendWithMotion": "Position, heading, speed and altitude",

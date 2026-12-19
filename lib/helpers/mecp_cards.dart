@@ -1,7 +1,10 @@
+import 'dart:ui' show Locale;
+
 import 'package:latlong2/latlong.dart';
 import 'package:traxmecp/traxmecp.dart' show Codebook;
 import 'package:traxmecp/traxmecp.dart' as mecp;
 
+import '../l10n/app_localizations.dart';
 import 'message_facts.dart';
 import 'structured_message.dart';
 
@@ -53,10 +56,27 @@ abstract final class MecpCards {
   /// Follows the app's language, [tag] such as `de` or `zh`.
   static void setLanguage(String tag) {
     final next = Codebook.forLanguage(tag);
-    if (identical(next, book)) return;
+    final words = _wordsFor(tag);
+    if (identical(next, book) && identical(words, _words)) return;
     book = next;
+    _words = words;
     MessageFacts.clear();
   }
+
+  /// The app's texts the conventions read in: people, ETA, at, callsign.
+  static AppLocalizations _words = _wordsFor('en');
+
+  /// The app's texts in [tag]'s language, English when the app has none.
+  static AppLocalizations _wordsFor(String tag) {
+    final locale = Locale(tag.split(RegExp('[-_]')).first.toLowerCase());
+    return _known[locale.languageCode] ??= lookupAppLocalizations(
+      AppLocalizations.delegate.isSupported(locale)
+          ? locale
+          : const Locale('en'),
+    );
+  }
+
+  static final _known = <String, AppLocalizations>{};
 
   /// The `id=` all MECP alerts and notices share.
   static const alertId = 'MECP';
@@ -98,16 +118,16 @@ abstract final class MecpCards {
     return d;
   }
 
-  /// The line's freetext conventions in words, in English, or null when it has none but a position (which the card maps).
+  /// The line's freetext conventions in words, in the app's language, or null when it has none but a position (which the card maps).
   static String? conventions(mecp.Decoded d) {
     final e = d.extracted;
     final pax = e.pax;
     final eta = e.duration;
     final words = [
-      if (pax != null) pax == 1 ? '1 person' : '$pax people',
-      if (eta != null) 'ETA ${_duration(eta)}',
-      if (e.timestamp case final t?) 'at $t',
-      if (e.callsign case final c?) 'callsign $c',
+      if (pax != null) _words.mecp_peopleCount(pax),
+      if (eta != null) _words.mecp_eta(_duration(eta)),
+      if (e.timestamp case final t?) _words.mecp_at(t),
+      if (e.callsign case final c?) _words.mecp_callsign(c),
       if (e.reference case final r?) '#$r',
       if (e.language case final l?) 'language $l',
       if (e.appDesignator case final a?) 'app $a',

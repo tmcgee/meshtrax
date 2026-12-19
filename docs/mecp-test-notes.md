@@ -48,6 +48,25 @@ A real MECP MAYDAY or URGENT on a public channel sets off alarms in other people
 4. **Acknowledge:** on someone else's MECP card, tap **Acknowledge**. It starts an R01 line that repeats their codes. It tells them their message was heard, not that help is coming.
 5. **Other apps:** if you can, exchange lines with mesh-client, Wadamesh or the MECP web tool, and check that each reads the other's lines.
 
+## Example: coffee and Acknowledge
+
+A safe first test with two testers, A and B. ROUTINE lines never pin and never sound an alarm.
+
+1. **A sends coffee:** tap **+** → **MECP**. Pick **ROUTINE**. Open category **C** and tap **C08** (Rendezvous at), then open category **L** and tap **L02** (Coffee). Leave the location off. In the extra text, type `@1000 Plaza`. The preview shows:
+
+   `MECP/3/C08 L02 @1000 Plaza`
+
+   Insert and Send.
+2. **B sees a notice card:** "ROUTINE: Rendezvous at, Coffee" with "at 10:00" below it, then the raw line.
+3. **B acknowledges:** tap **Acknowledge** on the card. The composer opens with the title **Acknowledge** and the line:
+
+   `MECP/3/R01 C08 L02`
+
+   Insert and Send.
+4. **A sees the reply:** a notice card reading "ROUTINE: Acknowledged, Rendezvous at, Coffee".
+
+MECP times have no date or time zone, so `@1000` means 10:00 on the sender's clock, with no day. For a meetup on another day, use a MeshTrax event instead.
+
 ## Known limits
 
 - Code meanings and the words on cards are in English for now. The rest of the app follows your language.

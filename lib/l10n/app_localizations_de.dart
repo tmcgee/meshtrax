@@ -6895,6 +6895,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String mecp_language(String language) {
+    return 'language $language';
+  }
+
+  @override
+  String mecp_app(String app) {
+    return 'app $app';
+  }
+
+  @override
   String get tray_noRadioPosition =>
       'Ihr Funkgerät hat noch keine Position. Wählen Sie eine auf der Karte.';
 

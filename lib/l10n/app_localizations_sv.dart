@@ -6834,6 +6834,16 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String mecp_language(String language) {
+    return 'language $language';
+  }
+
+  @override
+  String mecp_app(String app) {
+    return 'app $app';
+  }
+
+  @override
   String get tray_noRadioPosition =>
       'Din radio har ingen position än. Välj en på kartan.';
 

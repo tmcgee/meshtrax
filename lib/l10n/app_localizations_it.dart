@@ -6902,6 +6902,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String mecp_language(String language) {
+    return 'language $language';
+  }
+
+  @override
+  String mecp_app(String app) {
+    return 'app $app';
+  }
+
+  @override
   String get tray_noRadioPosition =>
       'La tua radio non ha ancora una posizione. Scegline una sulla mappa.';
 

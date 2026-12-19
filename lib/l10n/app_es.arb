@@ -2473,6 +2473,8 @@
   "mecp_eta": "llegada en {time}",
   "mecp_at": "a las {time}",
   "mecp_callsign": "indicativo {callsign}",
+  "mecp_language": "idioma {language}",
+  "mecp_app": "aplicación {app}",
   "tray_noRadioPosition": "Tu radio aún no tiene posición. Elige una en el mapa.",
   "dialog_insert": "Insertar",
   "dialog_eventTitle": "Título",

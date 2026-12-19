@@ -6440,6 +6440,16 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String mecp_language(String language) {
+    return 'language $language';
+  }
+
+  @override
+  String mecp_app(String app) {
+    return 'app $app';
+  }
+
+  @override
   String get tray_noRadioPosition => '您的电台还没有位置。请在地图上选择一个。';
 
   @override

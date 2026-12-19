@@ -89,6 +89,7 @@ void main() {
       expect(n.lines.last, startsWith('MECP/2/'));
       expect(notice('MECP/2/W01 creek rising').lines, hasLength(2));
       expect(notice('MECP/1/M01 1pax').lines[1], '1 person');
+      expect(notice('MECP/2/U04 rem').lines[1], 'app rem');
     });
 
     test('a drill is never an SOS, and only D01 and D02 notify', () {
@@ -222,7 +223,7 @@ void main() {
       expect(card.lines.last, 'MECP/3/C08 L02 @1000');
     });
 
-    test('Spanish reads the people, ETA, time and callsign in Spanish', () {
+    test('Spanish reads the people, ETA, time, callsign, language and app in Spanish', () {
       MecpCards.setLanguage('es-419');
       final n = notice('MECP/2/C01 R03 1h30min ~kd6abc @1430 3pax');
       expect(
@@ -231,6 +232,7 @@ void main() {
         'indicativo KD6ABC',
       );
       expect(notice('MECP/1/M01 1pax').lines[1], '1 persona');
+      expect(notice('MECP/2/U04 rem @es').lines[1], 'idioma es · aplicación rem');
     });
 
     test('a language without a pack reads in English', () {

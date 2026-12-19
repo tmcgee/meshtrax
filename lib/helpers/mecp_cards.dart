@@ -129,8 +129,8 @@ abstract final class MecpCards {
       if (e.timestamp case final t?) _words.mecp_at(t),
       if (e.callsign case final c?) _words.mecp_callsign(c),
       if (e.reference case final r?) '#$r',
-      if (e.language case final l?) 'language $l',
-      if (e.appDesignator case final a?) 'app $a',
+      if (e.language case final l?) _words.mecp_language(l),
+      if (e.appDesignator case final a?) _words.mecp_app(a),
     ];
     return words.isEmpty ? null : words.join(' · ');
   }

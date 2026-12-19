@@ -3476,6 +3476,24 @@
       }
     }
   },
+  "mecp_language": "language {language}",
+  "@mecp_language": {
+    "description": "On an MECP card: the language tag the sender put on the line, such as es.",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "mecp_app": "app {app}",
+  "@mecp_app": {
+    "description": "On an MECP card: the app designator the sender put on the line.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
   "tray_noRadioPosition": "Your radio has no location yet. Pick one on the map.",
   "location_sendPositionOnly": "Only the position",
   "location_sendWithMotion": "Position, heading, speed and altitude",

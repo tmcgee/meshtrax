@@ -6574,6 +6574,16 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String mecp_language(String language) {
+    return 'language $language';
+  }
+
+  @override
+  String mecp_app(String app) {
+    return 'app $app';
+  }
+
+  @override
   String get tray_noRadioPosition => '無線機の位置がまだわかりません。地図上で選んでください。';
 
   @override

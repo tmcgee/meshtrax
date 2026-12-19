@@ -11410,6 +11410,18 @@ abstract class AppLocalizations {
   /// **'callsign {callsign}'**
   String mecp_callsign(String callsign);
 
+  /// On an MECP card: the language tag the sender put on the line, such as es.
+  ///
+  /// In en, this message translates to:
+  /// **'language {language}'**
+  String mecp_language(String language);
+
+  /// On an MECP card: the app designator the sender put on the line.
+  ///
+  /// In en, this message translates to:
+  /// **'app {app}'**
+  String mecp_app(String app);
+
   /// No description provided for @tray_noRadioPosition.
   ///
   /// In en, this message translates to:

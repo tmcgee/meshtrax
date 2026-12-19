@@ -168,10 +168,11 @@ jobs:
 
       # The runner's Visual Studio 2026 compiler rejects the
       # <experimental/coroutine> header that flutter_local_notifications_windows
-      # uses, unless this define is set. CL adds it to every compile.
+      # uses, unless this define is set. CL adds it to every compile; it is
+      # written -D, not /D, so Git Bash does not turn it into a file path.
       - name: Build the Windows bundle
         env:
-          CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
+          CL: -D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
         run: |
           version=$(grep '^version:' pubspec.yaml | sed 's/version: //; s/+.*//')
           flutter build windows --release --build-name "$version-mecp"

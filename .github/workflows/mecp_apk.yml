@@ -1,7 +1,7 @@
 name: MECP test builds
 
 # Builds the MECP reading prototype as its own app, "MeshTrax MECP": an
-# Android APK (com.vena.meshtrax.mecp) that installs beside MeshTrax, and
+# Android arm64 APK (com.vena.meshtrax.mecp) that installs beside MeshTrax, and
 # Linux (x64, arm64) and Windows (x64) zips. Run it by hand, or push a tag
 # such as mecp-v1; a tag also publishes the files as a prerelease, with
 # docs/mecp-test-notes.md as its description.
@@ -65,12 +65,12 @@ jobs:
       - name: Build the APK
         run: |
           version=$(grep '^version:' pubspec.yaml | sed 's/version: //; s/+.*//')
-          flutter build apk --release --build-name "$version-mecp"
+          flutter build apk --release --target-platform android-arm64 --build-name "$version-mecp"
 
       - name: Name the APK
         run: |
           mkdir -p out
-          cp build/app/outputs/flutter-apk/app-release.apk "out/meshtrax-mecp-${GITHUB_REF_NAME//\//-}.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "out/meshtrax-mecp-${GITHUB_REF_NAME//\//-}-arm64.apk"
           sha256sum out/*.apk
 
       - name: Keep the APK with the run

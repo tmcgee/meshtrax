@@ -6,7 +6,7 @@ Pick the file for your device from the assets below. Connect to your radio as yo
 
 ### Android
 
-- Download `meshtrax-mecp-TAG.apk` and open it. Allow installs from your browser or file manager if Android asks.
+- Needs a 64-bit (arm64) phone. Download `meshtrax-mecp-TAG-arm64.apk` and open it. Allow installs from your browser or file manager if Android asks.
 - It installs beside regular MeshTrax as **MeshTrax MECP**, with its own settings and messages. Your regular MeshTrax is not changed.
 
 ### Linux

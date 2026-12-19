@@ -593,6 +593,15 @@ class AppSettingsScreen extends StatelessWidget {
               settingsService.setMecpCards(value);
             },
           ),
+          ListTile(
+            leading: const Icon(Icons.info_outline),
+            title: const Text('mecp.radio'),
+            trailing: const Icon(Icons.open_in_new, size: 18),
+            onTap: () => launchUrl(
+              Uri.parse('https://mecp.radio'),
+              mode: LaunchMode.externalApplication,
+            ),
+          ),
           const Divider(height: 1),
           ListTile(
             leading: const Icon(Icons.draw_outlined),

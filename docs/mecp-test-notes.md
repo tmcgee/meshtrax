@@ -1,0 +1,58 @@
+Test build of MeshTrax for Android, Linux and Windows, with MECP (Mesh Emergency Communication Protocol) messages. Not an official MeshTrax release.
+
+## Install
+
+Pick the file for your device from the assets below. Connect to your radio as you would with MeshTrax. Close regular MeshTrax first, since only one app can use the radio at a time.
+
+### Android
+
+- Download `meshtrax-mecp-TAG.apk` and open it. Allow installs from your browser or file manager if Android asks.
+- It installs beside regular MeshTrax as **MeshTrax MECP**, with its own settings and messages. Your regular MeshTrax is not changed.
+
+### Linux
+
+- Needs a 64-bit system: `uname -m` prints `x86_64` (Intel or AMD PC) or `aarch64` (Raspberry Pi and other 64-bit ARM). Take `meshtrax-mecp-linux-x64-TAG.zip` or `meshtrax-mecp-linux-arm64-TAG.zip` to match. Built on Ubuntu 22.04, so it needs Ubuntu 22.04, Debian 12, Fedora 36 or newer.
+- Unzip it into a folder of its own, then run `./meshtrax` in that folder.
+- For a USB-serial radio, add yourself to the `dialout` group: `sudo usermod -aG dialout $USER`, then log out and back in.
+
+### Windows
+
+- Download `meshtrax-mecp-windows-x64-TAG.zip`, unzip it into a folder of its own, and run `meshtrax.exe`.
+- The build isn't signed, so Windows may say it protected your PC. Click **More info**, then **Run anyway**.
+
+### Desktop: shared messages
+
+On Linux and Windows, MeshTrax MECP has its own settings, but it keeps messages, photos and maps in the same Documents folder as regular MeshTrax. If you also use regular MeshTrax on the same computer:
+
+- **Never run both at the same time.**
+- Back up `meshtrax.sqlite` in your Documents folder before you start.
+- Expect each app to show the other's messages. Better still, test on a computer or user account without regular MeshTrax.
+
+## Turn it on
+
+Settings → Messaging → **Compose/expand MECP messages**. With it off, MECP lines stay plain text and the composer is hidden.
+
+## Test safely
+
+A real MECP MAYDAY or URGENT on a public channel sets off alarms in other people's apps (mesh-client sounds a siren). Please:
+
+- Test on a **private channel** shared only with other testers.
+- Or add a drill code: **D01** (This is a drill) or **D02** (This is a test). Drills never show as an SOS.
+- If you send something by mistake, send **D04** (Ignore previous, sent in error). It cancels your earlier MECP card.
+
+## What to try
+
+1. **Compose:** in a chat, tap **+** → **MECP**. Pick a severity and codes, and optionally attach your location, set People and add text. Check the preview and the byte count, then Insert and Send.
+2. **MAYDAY check:** a MAYDAY asks "Insert a MAYDAY?" and shows the exact line before it goes into the message box.
+3. **Cards:** MECP lines from others show as cards. A MAYDAY with a position is an SOS, a MAYDAY without one or an URGENT is an alert, and SAFETY and ROUTINE are notices. People, ETA, time and callsign read in words.
+4. **Acknowledge:** on someone else's MECP card, tap **Acknowledge**. It starts an R01 line that repeats their codes. It tells them their message was heard, not that help is coming.
+5. **Other apps:** if you can, exchange lines with mesh-client, Wadamesh or the MECP web tool, and check that each reads the other's lines.
+
+## Known limits
+
+- Code meanings and the words on cards are in English for now. The rest of the app follows your language.
+- Messages are sent once, like any MeshTrax message. There are no automatic retries or repeating beacons.
+
+## Report problems
+
+Tell the person who gave you this build. Include what you sent or received (the `MECP/...` line), what you expected, and a screenshot if you can.

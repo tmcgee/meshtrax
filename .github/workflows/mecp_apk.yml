@@ -1,8 +1,10 @@
-name: MECP test APK
+name: MECP test builds
 
-# Builds the MECP reading prototype as its own app, "MeshTrax MECP"
-# (com.vena.meshtrax.mecp), so it installs beside MeshTrax. Run it by hand,
-# or push a tag such as mecp-v1; a tag also publishes the APK as a release.
+# Builds the MECP reading prototype as its own app, "MeshTrax MECP": an
+# Android APK (com.vena.meshtrax.mecp) that installs beside MeshTrax, and
+# Linux (x64, arm64) and Windows (x64) zips. Run it by hand, or push a tag
+# such as mecp-v1; a tag also publishes the files as a prerelease, with
+# docs/mecp-test-notes.md as its description.
 on:
   workflow_dispatch:
   push:
@@ -77,12 +79,130 @@ jobs:
           name: meshtrax-mecp-apk
           path: out/*.apk
 
-      - name: Publish a release for a tag
-        if: startsWith(github.ref, 'refs/tags/')
+  # Desktop builds keep the binary name meshtrax so the bundle checks still
+  # apply. The renames give MeshTrax MECP its own window title and settings;
+  # messages and files stay in the shared Documents folder (see the notes).
+  linux:
+    strategy:
+      matrix:
+        include:
+          - runner: ubuntu-22.04
+            arch: x64
+          - runner: ubuntu-22.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install the Linux build tools
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            clang cmake libgtk-3-dev liblzma-dev libstdc++-12-dev ninja-build \
+            pkg-config unzip xz-utils zip
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Rename the app so it keeps its own settings
+        run: |
+          sed -i 's/set(APPLICATION_ID "com.meshtrax.app")/set(APPLICATION_ID "com.meshtrax.app.mecp")/' linux/CMakeLists.txt
+          sed -i 's/_set_title(\(.*\), "MeshTrax")/_set_title(\1, "MeshTrax MECP")/' linux/runner/my_application.cc
+          grep -q 'com.meshtrax.app.mecp' linux/CMakeLists.txt
+          [ "$(grep -c '"MeshTrax MECP"' linux/runner/my_application.cc)" = 2 ]
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build the Linux bundle
+        run: |
+          version=$(grep '^version:' pubspec.yaml | sed 's/version: //; s/+.*//')
+          flutter build linux --release --build-name "$version-mecp"
+          [ -f build/linux/${{ matrix.arch }}/release/bundle/lib/libapp.so ]
+
+      - name: Zip the bundle
+        run: |
+          mkdir -p out
+          name="meshtrax-mecp-linux-${{ matrix.arch }}-${GITHUB_REF_NAME//\//-}.zip"
+          (cd build/linux/${{ matrix.arch }}/release/bundle && zip -qr "$GITHUB_WORKSPACE/out/$name" ./*)
+          sha256sum out/*.zip
+
+      - name: Keep the zip with the run
+        uses: actions/upload-artifact@v4
+        with:
+          name: meshtrax-mecp-linux-${{ matrix.arch }}
+          path: out/*.zip
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Rename the app so it keeps its own settings
+        run: |
+          sed -i 's/VALUE "ProductName", "MeshTrax"/VALUE "ProductName", "MeshTrax MECP"/; s/VALUE "FileDescription", "MeshTrax"/VALUE "FileDescription", "MeshTrax MECP"/' windows/runner/Runner.rc
+          sed -i 's/window.Create(L"MeshTrax"/window.Create(L"MeshTrax MECP"/' windows/runner/main.cpp
+          sed -i 's/L"Software\\\\MeshTrax"/L"Software\\\\MeshTrax MECP"/' windows/runner/flutter_window.cpp
+          grep -q '"ProductName", "MeshTrax MECP"' windows/runner/Runner.rc
+          grep -q 'L"MeshTrax MECP"' windows/runner/main.cpp
+          grep -q 'MeshTrax MECP' windows/runner/flutter_window.cpp
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build the Windows bundle
+        run: |
+          version=$(grep '^version:' pubspec.yaml | sed 's/version: //; s/+.*//')
+          flutter build windows --release --build-name "$version-mecp"
+          dart run tool/verify_windows_bundle.dart
+
+      - name: Zip the bundle
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          $tag = $env:GITHUB_REF_NAME -replace '/', '-'
+          Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath "out/meshtrax-mecp-windows-x64-$tag.zip"
+          Get-FileHash out/*.zip
+
+      - name: Keep the zip with the run
+        uses: actions/upload-artifact@v4
+        with:
+          name: meshtrax-mecp-windows-x64
+          path: out/*.zip
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [apk, linux, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Collect the builds
+        uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+
+      - name: Publish the prerelease
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" out/*.apk \
+          sed "s/TAG/$GITHUB_REF_NAME/g" docs/mecp-test-notes.md > notes.md
+          (cd out && sha256sum *)
+          gh release create "$GITHUB_REF_NAME" out/* \
             --title "MeshTrax MECP $GITHUB_REF_NAME" \
             --prerelease \
-            --notes "Test build of MeshTrax that reads MECP lines into SOS, alert and notice cards. Installs beside MeshTrax as MeshTrax MECP. Not an official MeshTrax release."
+            --notes-file notes.md

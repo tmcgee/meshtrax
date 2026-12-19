@@ -1,8 +1,9 @@
 part of 'structured_message_dialogs.dart';
 
 /// The MECP composer (docs/message-format.md, "MECP"): severity, a category
-/// grid, its codes, an optional position and text, and a preview of the
-/// card. Returns the MECP line to insert into the message box.
+/// grid, its codes, an optional position (with P05), a head count and text,
+/// and a preview of the card. A MAYDAY asks first. Returns the MECP line to
+/// insert into the message box.
 class _MecpComposer extends StatefulWidget {
   final MeshCoreConnector connector;
 
@@ -30,6 +31,9 @@ class _MecpComposerState extends State<_MecpComposer> {
   int? _severity;
   String? _category;
   final _codes = <String>[];
+
+  /// People, sent as `Npax`; 0 for none.
+  int _pax = 0;
 
   /// The position switch, until moved by hand: on for MAYDAY and URGENT.
   bool? _attachSet;
@@ -72,16 +76,63 @@ class _MecpComposerState extends State<_MecpComposer> {
   static String _coordinate(double v) => v.toStringAsFixed(5);
 
   /// The line as it stands; null until a severity and a code are chosen.
+  /// A position goes with P05 (At GPS coordinates), as in the spec's example.
   mecp.Encoded? _encoded() {
     final severity = _severity;
     if (severity == null || _codes.isEmpty) return null;
     final position = _position;
+    final located = _attach && position != null;
     final text = [
-      if (_attach && position != null)
+      if (located)
         '${_coordinate(position.latitude)},${_coordinate(position.longitude)}',
+      if (_pax > 0) '${_pax}pax',
       _text.text.trim(),
     ].where((s) => s.isNotEmpty).join(' ');
-    return mecp.encode(severity, _codes, text.isEmpty ? null : text);
+    return mecp.encode(severity, [
+      ..._codes,
+      if (located && !_codes.contains('P05')) 'P05',
+    ], text.isEmpty ? null : text);
+  }
+
+  /// Inserts [line]; a MAYDAY, unless a reply, once confirmed.
+  Future<void> _insert(String line) async {
+    if (_severity == 0 && !MecpCards.isReply(_codes)) {
+      final l10n = context.l10n;
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(l10n.mecp_maydayTitle),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.mecp_maydayBody),
+              const SizedBox(height: 12),
+              SelectableText(
+                line,
+                style: const TextStyle(fontFamily: 'monospace'),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(l10n.common_cancel),
+            ),
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: Theme.of(context).colorScheme.error,
+                foregroundColor: Theme.of(context).colorScheme.onError,
+              ),
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(l10n.mecp_maydayInsert),
+            ),
+          ],
+        ),
+      );
+      if (ok != true || !mounted) return;
+    }
+    Navigator.pop(context, line);
   }
 
   void _toggle(String code) => setState(() {
@@ -229,6 +280,39 @@ class _MecpComposerState extends State<_MecpComposer> {
                       ),
                       _gap,
                     ],
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            l10n.mecp_people,
+                            style: textTheme.bodyLarge,
+                          ),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.remove),
+                          tooltip: '−1',
+                          onPressed: _pax > 0
+                              ? () => setState(() => _pax--)
+                              : null,
+                        ),
+                        SizedBox(
+                          width: 36,
+                          child: Text(
+                            _pax > 0 ? '$_pax' : '–',
+                            textAlign: TextAlign.center,
+                            style: textTheme.titleMedium,
+                          ),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.add),
+                          tooltip: '+1',
+                          onPressed: _pax < 999
+                              ? () => setState(() => _pax++)
+                              : null,
+                        ),
+                      ],
+                    ),
+                    _gap,
                     TextField(
                       controller: _text,
                       maxLines: 2,
@@ -275,7 +359,7 @@ class _MecpComposerState extends State<_MecpComposer> {
                   const SizedBox(width: 8),
                   FilledButton(
                     onPressed: ready
-                        ? () => Navigator.pop(context, encoded.message)
+                        ? () => _insert(encoded.message)
                         : null,
                     child: Text(l10n.dialog_insert),
                   ),

@@ -85,6 +85,32 @@ abstract final class MecpCards {
     return d;
   }
 
+  /// The line's freetext conventions in words, in English like the code
+  /// meanings, or null when it has none but a position (which the card maps).
+  static String? conventions(mecp.Decoded d) {
+    final e = d.extracted;
+    final pax = e.pax;
+    final eta = e.duration;
+    final words = [
+      if (pax != null) pax == 1 ? '1 person' : '$pax people',
+      if (eta != null) 'ETA ${_duration(eta)}',
+      if (e.timestamp case final t?) 'at $t',
+      if (e.callsign case final c?) 'callsign $c',
+      if (e.reference case final r?) '#$r',
+      if (e.language case final l?) 'language $l',
+      if (e.appDesignator case final a?) 'app $a',
+    ];
+    return words.isEmpty ? null : words.join(' · ');
+  }
+
+  /// [minutes] as days, hours or hours and minutes.
+  static String _duration(int minutes) {
+    if (minutes % 1440 == 0) return '${minutes ~/ 1440} d';
+    if (minutes % 60 == 0) return '${minutes ~/ 60} h';
+    if (minutes > 60) return '${minutes ~/ 60} h ${minutes % 60} min';
+    return '$minutes min';
+  }
+
   /// The meaning of [code] in English.
   static String meaning(String code) =>
       book.codeMeanings[code] ?? '${book.unknownCode} $code';
@@ -100,7 +126,8 @@ abstract final class MecpCards {
     final headline = '$word: ${codes.map(meaning).join(', ')}';
     final gps = d.extracted.gps;
     final position = gps == null ? null : LatLng(gps.lat, gps.lon);
-    final lines = [headline, raw];
+    final extras = conventions(d);
+    final lines = [headline, ?extras, raw];
     final category =
         (codes.where((c) => !c.startsWith('D')).firstOrNull ?? codes.first)[0];
 
@@ -147,7 +174,7 @@ abstract final class MecpCards {
     if (severity == 0 && position != null) {
       return SosMessage(
         position: position,
-        text: codes.map(meaning).join(', '),
+        text: [codes.map(meaning).join(', '), ?extras].join(' · '),
         note: raw,
         mecp: MecpInfo(raw: raw, notifies: true, pins: true, category: category),
       );

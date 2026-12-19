@@ -6902,6 +6902,19 @@ class AppLocalizationsUk extends AppLocalizations {
       'Повідомляє, що їхнє повідомлення почули. Допомоги це не обіцяє.';
 
   @override
+  String get mecp_people => 'Люди';
+
+  @override
+  String get mecp_maydayTitle => 'Вставити MAYDAY?';
+
+  @override
+  String get mecp_maydayBody =>
+      'MAYDAY просить усіх, хто його почує, про негайну допомогу. У поле повідомлення потрапить:';
+
+  @override
+  String get mecp_maydayInsert => 'Вставити MAYDAY';
+
+  @override
   String get tray_noRadioPosition =>
       'Ваше радіо ще не має розташування. Виберіть його на карті.';
 

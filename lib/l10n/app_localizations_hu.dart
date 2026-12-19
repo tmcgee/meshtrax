@@ -6854,6 +6854,19 @@ class AppLocalizationsHu extends AppLocalizations {
       'Jelzi, hogy az üzenetüket hallották. Segítséget nem ígér.';
 
   @override
+  String get mecp_people => 'Személyek';
+
+  @override
+  String get mecp_maydayTitle => 'Beszúr egy MAYDAY-t?';
+
+  @override
+  String get mecp_maydayBody =>
+      'A MAYDAY mindenkitől, aki hallja, azonnali segítséget kér. Ez kerül az üzenetmezőbe:';
+
+  @override
+  String get mecp_maydayInsert => 'MAYDAY beszúrása';
+
+  @override
   String get tray_noRadioPosition =>
       'A rádiójának még nincs pozíciója. Válasszon egyet a térképen.';
 

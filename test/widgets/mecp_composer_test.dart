@@ -136,11 +136,11 @@ void main() {
     await tap(tester, find.text('URGENT'));
     await tap(tester, find.text('Medical'));
     await tap(tester, find.textContaining(RegExp(r'^M01 ')));
-    expect(find.text('MECP/1/M01 38.29123,-122.45810'), findsOneWidget);
-    expect(find.text('30 of 150 bytes'), findsOneWidget);
+    expect(find.text('MECP/1/M01 P05 38.29123,-122.45810'), findsOneWidget);
+    expect(find.text('34 of 150 bytes'), findsOneWidget);
 
     await tap(tester, find.widgetWithText(FilledButton, 'Insert'));
-    expect(result(), 'MECP/1/M01 38.29123,-122.45810');
+    expect(result(), 'MECP/1/M01 P05 38.29123,-122.45810');
   });
 
   testWidgets('ROUTINE leaves the position off and adds the text', (
@@ -224,6 +224,44 @@ void main() {
       replyTo: 'MECP/0/M01 M07',
     );
     await tap(tester, find.widgetWithText(FilledButton, 'Insert'));
+    expect(result(), 'MECP/0/R01 M01');
+  });
+
+  testWidgets('People adds a head count after the position', (tester) async {
+    final result = await open(tester, _Radio(lat: 38.29, lon: -122.45));
+    await tap(tester, find.text('URGENT'));
+    await tap(tester, find.text('Medical'));
+    await tap(tester, find.textContaining(RegExp(r'^M01 ')));
+    await tap(tester, find.byTooltip('+1'));
+    await tap(tester, find.byTooltip('+1'));
+    await tap(tester, find.widgetWithText(FilledButton, 'Insert'));
+    expect(result(), 'MECP/1/M01 P05 38.29000,-122.45000 2pax');
+  });
+
+  testWidgets('a MAYDAY asks before it goes into the message box', (
+    tester,
+  ) async {
+    final result = await open(tester, _Radio(lat: 38.29, lon: -122.45));
+    await tap(tester, find.text('MAYDAY'));
+    await tap(tester, find.text('Medical'));
+    await tap(tester, find.textContaining(RegExp(r'^M01 ')));
+    await tap(tester, find.widgetWithText(FilledButton, 'Insert'));
+    expect(find.text('Insert a MAYDAY?'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(TextButton, 'Cancel').last);
+    await tester.pumpAndSettle();
+    expect(result(), isNull);
+    expect(find.text('Insert a MAYDAY?'), findsNothing);
+
+    await tap(tester, find.widgetWithText(FilledButton, 'Insert'));
+    await tap(tester, find.text('Insert MAYDAY'));
+    expect(result(), 'MECP/0/M01 P05 38.29000,-122.45000');
+  });
+
+  testWidgets('acknowledging a MAYDAY does not ask', (tester) async {
+    final result = await open(tester, _Radio(), replyTo: 'MECP/0/M01');
+    await tap(tester, find.widgetWithText(FilledButton, 'Insert'));
+    expect(find.text('Insert a MAYDAY?'), findsNothing);
     expect(result(), 'MECP/0/R01 M01');
   });
 }

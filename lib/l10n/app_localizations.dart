@@ -11362,6 +11362,30 @@ abstract class AppLocalizations {
   /// **'Tells them their message was heard. It doesn\'t promise help.'**
   String get mecp_ackNote;
 
+  /// No description provided for @mecp_people.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get mecp_people;
+
+  /// No description provided for @mecp_maydayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insert a MAYDAY?'**
+  String get mecp_maydayTitle;
+
+  /// No description provided for @mecp_maydayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A MAYDAY asks everyone who hears it for immediate help. This goes into the message box:'**
+  String get mecp_maydayBody;
+
+  /// No description provided for @mecp_maydayInsert.
+  ///
+  /// In en, this message translates to:
+  /// **'Insert MAYDAY'**
+  String get mecp_maydayInsert;
+
   /// No description provided for @tray_noRadioPosition.
   ///
   /// In en, this message translates to:

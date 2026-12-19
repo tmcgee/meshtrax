@@ -6845,6 +6845,19 @@ class AppLocalizationsSk extends AppLocalizations {
       'Oznámi im, že ich správu niekto počul. Nesľubuje pomoc.';
 
   @override
+  String get mecp_people => 'Osoby';
+
+  @override
+  String get mecp_maydayTitle => 'Vložiť MAYDAY?';
+
+  @override
+  String get mecp_maydayBody =>
+      'MAYDAY žiada každého, kto ho počuje, o okamžitú pomoc. Do poľa správy sa vloží:';
+
+  @override
+  String get mecp_maydayInsert => 'Vložiť MAYDAY';
+
+  @override
   String get tray_noRadioPosition =>
       'Vaše rádio zatiaľ nemá polohu. Vyberte ju na mape.';
 

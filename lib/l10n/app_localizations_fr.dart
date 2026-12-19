@@ -6879,6 +6879,19 @@ class AppLocalizationsFr extends AppLocalizations {
       'Leur indique que leur message a été entendu. Cela ne promet pas d’aide.';
 
   @override
+  String get mecp_people => 'Personnes';
+
+  @override
+  String get mecp_maydayTitle => 'Insérer un MAYDAY ?';
+
+  @override
+  String get mecp_maydayBody =>
+      'Un MAYDAY demande une aide immédiate à tous ceux qui l’entendent. Ceci ira dans la zone de message :';
+
+  @override
+  String get mecp_maydayInsert => 'Insérer le MAYDAY';
+
+  @override
   String get tray_noRadioPosition =>
       'Votre radio n\'a pas encore de position. Choisissez-en une sur la carte.';
 

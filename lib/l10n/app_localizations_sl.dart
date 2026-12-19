@@ -6852,6 +6852,19 @@ class AppLocalizationsSl extends AppLocalizations {
       'Sporoči jim, da je bilo njihovo sporočilo slišano. Pomoči ne obljublja.';
 
   @override
+  String get mecp_people => 'Osebe';
+
+  @override
+  String get mecp_maydayTitle => 'Vstavim MAYDAY?';
+
+  @override
+  String get mecp_maydayBody =>
+      'MAYDAY prosi vsakogar, ki ga sliši, za takojšnjo pomoč. V polje za sporočilo gre:';
+
+  @override
+  String get mecp_maydayInsert => 'Vstavi MAYDAY';
+
+  @override
   String get tray_noRadioPosition =>
       'Vaš radio še nima položaja. Izberite ga na zemljevidu.';
 

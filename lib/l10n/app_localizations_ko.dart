@@ -6556,6 +6556,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mecp_ackNote => '메시지를 들었다는 것을 알립니다. 도움을 약속하지는 않습니다.';
 
   @override
+  String get mecp_people => '인원';
+
+  @override
+  String get mecp_maydayTitle => 'MAYDAY를 넣을까요?';
+
+  @override
+  String get mecp_maydayBody =>
+      'MAYDAY는 듣는 모든 사람에게 즉각적인 도움을 요청합니다. 다음 내용이 메시지 입력란에 들어갑니다:';
+
+  @override
+  String get mecp_maydayInsert => 'MAYDAY 넣기';
+
+  @override
   String get tray_noRadioPosition => '무전기에 아직 위치가 없습니다. 지도에서 선택하세요.';
 
   @override

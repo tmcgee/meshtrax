@@ -610,10 +610,12 @@ sent, under the codes' English meanings.
 The MECP tile in the + menu writes a line into the message box, sent like
 any message: once, never repeated. Its sheet takes a severity, one or more
 codes picked by category (in the order picked), the radio's position when
-asked for (on by default for MAYDAY and URGENT, five decimals) and any other
-text, and previews the card. Insert waits for a severity, a code, and a
-position while one is asked for, and holds back a line longer than MECP's 200
-bytes or what the message box has left. Drills are the D category's codes.
+asked for (on by default for MAYDAY and URGENT, five decimals, with P05 At GPS
+coordinates added to the codes), a head count (`Npax`) and any other text,
+and previews the card. Insert waits for a severity, a code, and a position
+while one is asked for, and holds back a line longer than MECP's 200 bytes or
+what the message box has left. A MAYDAY, other than an acknowledgement, asks
+first, showing the line. Drills are the D category's codes.
 
 Acknowledge on someone else's MECP card opens the same sheet as an
 acknowledgement, as mesh-client composes one: the line's severity, R01, then
@@ -631,6 +633,11 @@ channel can send one. A reply or a cancel has no Acknowledge.
 | A reply: led by an R code, with R01 (an acknowledgement), or only R codes and B02 | A notice that never pins, whatever the severity |
 | Any D code (a drill or test) | A test card, never an SOS; D01 and D02 notify, D03 and D05 don't |
 | D04 (sent in error) or B03 (I am OK) | Cancels the sender's SOS and MECP alert or notice; B03 notifies, D04 doesn't |
+
+A card puts the line's freetext conventions in words, in English like the
+code meanings: people, ETA, time, callsign, `#reference`, language and app,
+for example `3 people · ETA 45 min · at 14:30`. A position is mapped
+instead.
 
 An MECP alert or notice shows its category's icon, on the card and when
 pinned: the first code's category, or for a drill the category of what it

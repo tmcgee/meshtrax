@@ -6795,6 +6795,19 @@ class AppLocalizationsSv extends AppLocalizations {
       'Talar om att deras meddelande har hörts. Det lovar ingen hjälp.';
 
   @override
+  String get mecp_people => 'Personer';
+
+  @override
+  String get mecp_maydayTitle => 'Infoga en MAYDAY?';
+
+  @override
+  String get mecp_maydayBody =>
+      'En MAYDAY ber alla som hör den om omedelbar hjälp. Det här hamnar i meddelanderutan:';
+
+  @override
+  String get mecp_maydayInsert => 'Infoga MAYDAY';
+
+  @override
   String get tray_noRadioPosition =>
       'Din radio har ingen position än. Välj en på kartan.';
 

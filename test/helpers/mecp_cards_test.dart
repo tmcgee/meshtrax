@@ -14,7 +14,7 @@ void main() {
     test('a MAYDAY with a position is an SOS', () {
       const line = 'MECP/0/M01 M07 39.1234,-104.5678 2pax';
       final sos = StructuredMessage.parse(line)! as SosMessage;
-      expect(sos.text, 'Injury, Fracture / immobile');
+      expect(sos.text, 'Injury, Fracture / immobile · 2 people');
       expect(sos.position.latitude, 39.1234);
       expect(sos.position.longitude, -104.5678);
       expect(sos.note, line);
@@ -72,6 +72,18 @@ void main() {
       for (final line in ['MECP/0/R01 M01', 'MECP/1/R03 45min', 'MECP/0/B03']) {
         expect(MecpCards.replyTarget(info(line)), isNull, reason: line);
       }
+    });
+
+    test('the freetext conventions read in words', () {
+      final n = notice('MECP/2/C01 R03 1h30min ~kd6abc #Base_Camp @es @1430 3pax');
+      expect(
+        n.lines[1],
+        '3 people · ETA 1 h 30 min · at 14:30 · callsign KD6ABC · '
+        '#base-camp · language es',
+      );
+      expect(n.lines.last, startsWith('MECP/2/'));
+      expect(notice('MECP/2/W01 creek rising').lines, hasLength(2));
+      expect(notice('MECP/1/M01 1pax').lines[1], '1 person');
     });
 
     test('a drill is never an SOS, and only D01 and D02 notify', () {

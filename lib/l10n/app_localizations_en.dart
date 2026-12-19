@@ -6751,6 +6751,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tells them their message was heard. It doesn\'t promise help.';
 
   @override
+  String get mecp_people => 'People';
+
+  @override
+  String get mecp_maydayTitle => 'Insert a MAYDAY?';
+
+  @override
+  String get mecp_maydayBody =>
+      'A MAYDAY asks everyone who hears it for immediate help. This goes into the message box:';
+
+  @override
+  String get mecp_maydayInsert => 'Insert MAYDAY';
+
+  @override
   String get tray_noRadioPosition =>
       'Your radio has no location yet. Pick one on the map.';
 

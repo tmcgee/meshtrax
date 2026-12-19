@@ -6856,6 +6856,19 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sagt ihnen, dass ihre Nachricht gehört wurde. Hilfe wird damit nicht zugesagt.';
 
   @override
+  String get mecp_people => 'Personen';
+
+  @override
+  String get mecp_maydayTitle => 'MAYDAY einfügen?';
+
+  @override
+  String get mecp_maydayBody =>
+      'Ein MAYDAY bittet alle, die es hören, um sofortige Hilfe. Das kommt ins Nachrichtenfeld:';
+
+  @override
+  String get mecp_maydayInsert => 'MAYDAY einfügen';
+
+  @override
   String get tray_noRadioPosition =>
       'Ihr Funkgerät hat noch keine Position. Wählen Sie eine auf der Karte.';
 

@@ -6402,6 +6402,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mecp_ackNote => '告诉对方其消息已被收到。这并不承诺提供帮助。';
 
   @override
+  String get mecp_people => '人数';
+
+  @override
+  String get mecp_maydayTitle => '插入 MAYDAY？';
+
+  @override
+  String get mecp_maydayBody => 'MAYDAY 会向所有收到的人请求立即救助。以下内容将放入消息框：';
+
+  @override
+  String get mecp_maydayInsert => '插入 MAYDAY';
+
+  @override
   String get tray_noRadioPosition => '您的电台还没有位置。请在地图上选择一个。';
 
   @override

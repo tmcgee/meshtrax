@@ -6857,6 +6857,19 @@ class AppLocalizationsBg extends AppLocalizations {
       'Казва им, че съобщението им е чуто. Не обещава помощ.';
 
   @override
+  String get mecp_people => 'Хора';
+
+  @override
+  String get mecp_maydayTitle => 'Да се вмъкне ли MAYDAY?';
+
+  @override
+  String get mecp_maydayBody =>
+      'MAYDAY моли всеки, който го чуе, за незабавна помощ. Това отива в полето за съобщение:';
+
+  @override
+  String get mecp_maydayInsert => 'Вмъкни MAYDAY';
+
+  @override
   String get tray_noRadioPosition =>
       'Радиото ви още няма местоположение. Изберете го на картата.';
 

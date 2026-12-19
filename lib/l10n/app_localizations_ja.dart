@@ -6535,6 +6535,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mecp_ackNote => 'メッセージを受信したことを伝えます。救助を約束するものではありません。';
 
   @override
+  String get mecp_people => '人数';
+
+  @override
+  String get mecp_maydayTitle => 'MAYDAYを挿入しますか？';
+
+  @override
+  String get mecp_maydayBody =>
+      'MAYDAYは、受信したすべての人に直ちに助けを求めます。次の内容がメッセージ欄に入ります:';
+
+  @override
+  String get mecp_maydayInsert => 'MAYDAYを挿入';
+
+  @override
   String get tray_noRadioPosition => '無線機の位置がまだわかりません。地図上で選んでください。';
 
   @override

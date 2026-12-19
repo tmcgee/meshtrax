@@ -44,7 +44,7 @@ class MecpInfo {
 /// and notices share [alertId], so the newest replaces the older ones.
 abstract final class MecpCards {
   /// Off in the settings: MECP lines stay plain text.
-  static bool enabled = true;
+  static bool enabled = false;
 
   /// The MECP language pack cards and the composer read in: the app's
   /// language, or English when MECP has no pack for it.

@@ -13,6 +13,8 @@ import 'package:meshtrax/widgets/structured_message_card.dart';
 // Reply on an MECP card (docs/message-format.md, "MECP").
 void main() {
   setUp(() async {
+    // MECP is off by default; these tests are about it on.
+    MecpCards.enabled = true;
     SharedPreferences.setMockInitialValues({});
     PrefsManager.reset();
     await PrefsManager.initialize();

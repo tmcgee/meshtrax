@@ -52,6 +52,8 @@ class _NoDownloads implements PackDownloader {
 void main() {
   late Directory tmp;
   setUp(() async {
+    // MECP is off by default; these tests are about it on.
+    MecpCards.enabled = true;
     SharedPreferences.setMockInitialValues({});
     PrefsManager.reset();
     await PrefsManager.initialize();

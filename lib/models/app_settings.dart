@@ -194,7 +194,7 @@ class AppSettings {
     this.mapShowMarkers = false,
     this.mapShowGuessedLocations = false,
     this.enableMessageTracing = true,
-    this.mecpCards = true,
+    this.mecpCards = false,
     this.mapDownloadsWifiOnly = true,
     this.mapType = 'osm',
     this.mapContours = false,
@@ -377,7 +377,7 @@ class AppSettings {
       mapShowGuessedLocations:
           json['map_show_guessed_locations'] as bool? ?? true,
       enableMessageTracing: json['enable_message_tracing'] as bool? ?? false,
-      mecpCards: json['mecp_cards'] as bool? ?? true,
+      mecpCards: json['mecp_cards'] as bool? ?? false,
       mapDownloadsWifiOnly: json['map_downloads_wifi_only'] as bool? ?? true,
       mapType: json['map_type'] as String? ?? 'osm',
       mapContours: json['map_contours'] as bool? ?? true,

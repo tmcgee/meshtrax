@@ -5,6 +5,8 @@ import 'package:meshtrax/widgets/structured_message_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  // MECP is off by default; these tests are about it on.
+  setUp(() => MecpCards.enabled = true);
   tearDown(() {
     MecpCards.enabled = true;
     MecpCards.setLanguage('en');

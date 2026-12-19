@@ -603,8 +603,8 @@ SOS cancelled
 MeshTrax reads MECP, the Mesh Emergency Communication Protocol
 (https://github.com/mecp-org/MECP, v1.5.0): a line such as
 `MECP/0/M01 M07 39.1234,-104.5678 2pax`. Settings, Messaging,
-Compose/expand MECP messages (on by default) turns it off: the lines are then
-plain text, and the + menu has no MECP tile. Every card shows the line as
+Compose/expand MECP messages (off by default) turns it on; while it is off,
+the lines are plain text, and the + menu has no MECP tile. Every card shows the line as
 sent, under the codes' meanings in the app's language: MECP's own language
 packs (CC BY 4.0) for de, es, fr, it, ja, nl, pl, pt, ru, sk, sv, uk and zh
 (zh-cn), English for the rest. The composer's severities, categories and

@@ -105,8 +105,8 @@ dependencies:
   traxcoords:
     path: packages/traxcoords
   # MECP emergency messages, read into SOS, alert and notice cards
-  mecp:
-    path: packages/mecp
+  traxmecp:
+    path: packages/traxmecp
   traxpoi:
     path: packages/traxpoi
   traxroute:

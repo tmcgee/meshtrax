@@ -1,4 +1,4 @@
-import 'package:mecp/codebooks.dart';
+import 'package:traxmecp/codebooks.dart';
 import 'package:test/test.dart';
 
 void main() {

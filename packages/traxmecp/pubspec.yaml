@@ -1,4 +1,4 @@
-name: mecp
+name: traxmecp
 description: >
   MECP (Mesh Emergency Communication Protocol) v1.5.0 decoder and encoder,
   with MECP's language packs. Pure Dart. Vendored from

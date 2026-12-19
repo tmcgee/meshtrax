@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:mecp/mecp.dart' as mecp;
+import 'package:traxmecp/mecp.dart' as mecp;
 import 'package:test/test.dart';
 
 // MECP v1.5.0 freetext conformance suite, pinned from

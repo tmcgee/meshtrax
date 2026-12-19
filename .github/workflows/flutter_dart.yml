@@ -56,9 +56,9 @@ jobs:
       # voice notes: Dart, each with its own pubspec (traxvoice_rnnoise builds
       # RNNoise's C with its hook). Tests that need local routing data or the
       # voice model files skip here.
-      - name: Analyze and test mecp, traxroute, traxpoi, traxcoords, traxlos, traxheard, traxshare, traxwater, traxproto, traxdtp, traxtrex, traxvoice and traxvoice_rnnoise
+      - name: Analyze and test traxmecp, traxroute, traxpoi, traxcoords, traxlos, traxheard, traxshare, traxwater, traxproto, traxdtp, traxtrex, traxvoice and traxvoice_rnnoise
         run: |
-          for p in mecp traxroute traxpoi traxcoords traxlos traxheard traxshare traxwater traxproto traxdtp traxtrex traxvoice traxvoice_rnnoise; do
+          for p in traxmecp traxroute traxpoi traxcoords traxlos traxheard traxshare traxwater traxproto traxdtp traxtrex traxvoice traxvoice_rnnoise; do
             (cd packages/$p && dart pub get && dart analyze --fatal-infos --fatal-warnings && dart test -r github) || exit 1
           done
 

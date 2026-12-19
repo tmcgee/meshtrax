@@ -1,4 +1,4 @@
-# mecp
+# traxmecp
 
 Reads and writes MECP (Mesh Emergency Communication Protocol) v1.5.0
 messages, such as `MECP/0/M01 P04 39.1234,-104.5678 2pax`.

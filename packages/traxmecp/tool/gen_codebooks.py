@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Writes lib/codebooks.dart from the MECP language packs.
+"""Writes lib/src/mecp_codebooks.dart from the MECP language packs.
 
 Usage: python3 tool/gen_codebooks.py <MECP checkout>/languages v1.5.0
 
-English stays in lib/codebook_en.dart. Every other pack listed in LANGUAGES
+English stays in lib/src/mecp_codebook_en.dart. Every other pack listed in LANGUAGES
 becomes one const Codebook. Only the layout changes, JSON to Dart; the packs
 are (c) the MECP contributors, CC BY 4.0 (see LICENSE-LANGUAGES).
 """
@@ -32,7 +32,7 @@ def main():
         '// https://github.com/mecp-org/MECP, licensed CC BY 4.0',
         '// (see LICENSE-LANGUAGES). Only the layout has changed: JSON to Dart.',
         '',
-        "import 'codebook_en.dart' as en;",
+        "import 'mecp_codebook_en.dart' as en;",
         '',
         '/// One MECP language pack: what the codes and severities read as.',
         'final class Codebook {',
@@ -59,7 +59,7 @@ def main():
         '    required this.unknownCode,',
         '  });',
         '',
-        '  /// English, from codebook_en.dart.',
+        '  /// English, from mecp_codebook_en.dart.',
         '  static const english = Codebook(',
         "    language: 'en',",
         '    severityWords: en.severityWords,',
@@ -106,7 +106,7 @@ def main():
         for k in en['codes']:
             out.append(f"    {lit(k)}: {lit(d['codes'][k])},")
         out += ['  },', f"  unknownCode: {lit(d['ui']['unknown_code'])},", ');']
-    Path(__file__).resolve().parent.parent.joinpath('lib/codebooks.dart') \
+    Path(__file__).resolve().parent.parent.joinpath('lib/src/mecp_codebooks.dart') \
         .write_text('\n'.join(out) + '\n', encoding='utf-8')
 
 

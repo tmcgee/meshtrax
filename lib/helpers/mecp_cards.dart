@@ -1,6 +1,6 @@
 import 'package:latlong2/latlong.dart';
-import 'package:traxmecp/codebooks.dart';
-import 'package:traxmecp/mecp.dart' as mecp;
+import 'package:traxmecp/traxmecp.dart' show Codebook;
+import 'package:traxmecp/traxmecp.dart' as mecp;
 
 import 'message_facts.dart';
 import 'structured_message.dart';

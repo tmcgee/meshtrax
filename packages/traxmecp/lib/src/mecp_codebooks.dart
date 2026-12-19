@@ -5,7 +5,7 @@
 // https://github.com/mecp-org/MECP, licensed CC BY 4.0
 // (see LICENSE-LANGUAGES). Only the layout has changed: JSON to Dart.
 
-import 'codebook_en.dart' as en;
+import 'mecp_codebook_en.dart' as en;
 
 /// One MECP language pack: what the codes and severities read as.
 final class Codebook {
@@ -32,7 +32,7 @@ final class Codebook {
     required this.unknownCode,
   });
 
-  /// English, from codebook_en.dart.
+  /// English, from mecp_codebook_en.dart.
   static const english = Codebook(
     language: 'en',
     severityWords: en.severityWords,

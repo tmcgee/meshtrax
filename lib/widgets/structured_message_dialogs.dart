@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:traxmecp/mecp.dart' as mecp;
+import 'package:traxmecp/traxmecp.dart' as mecp;
 import 'package:provider/provider.dart';
 
 import '../connector/meshcore_connector.dart';

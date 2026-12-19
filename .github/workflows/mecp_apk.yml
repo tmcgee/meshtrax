@@ -84,6 +84,7 @@ jobs:
   # messages and files stay in the shared Documents folder (see the notes).
   linux:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - runner: ubuntu-22.04
@@ -102,10 +103,13 @@ jobs:
             clang cmake libgtk-3-dev liblzma-dev libstdc++-12-dev ninja-build \
             pkg-config unzip xz-utils zip
 
+      # Flutter publishes no arm64 Linux download, so take stable from git,
+      # as tool/linux_docker does.
       - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
+        run: |
+          git clone --depth 1 --branch stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/flutter/bin/flutter" --version
 
       - name: Rename the app so it keeps its own settings
         run: |
@@ -162,7 +166,12 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      # The runner's Visual Studio 2026 compiler rejects the
+      # <experimental/coroutine> header that flutter_local_notifications_windows
+      # uses, unless this define is set. CL adds it to every compile.
       - name: Build the Windows bundle
+        env:
+          CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
         run: |
           version=$(grep '^version:' pubspec.yaml | sed 's/version: //; s/+.*//')
           flutter build windows --release --build-name "$version-mecp"

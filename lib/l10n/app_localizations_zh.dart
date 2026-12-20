@@ -646,6 +646,56 @@ class AppLocalizationsZh extends AppLocalizations {
   String get repeaters_title => '管理转发节点';
 
   @override
+  String repeaters_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个转发节点',
+      one: '1 个转发节点',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeaters_countOf(int shown, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个转发节点',
+      one: '1 个转发节点',
+    );
+    return '$_temp0中的 $shown 个';
+  }
+
+  @override
+  String get repeaters_deleteTitle => '删除转发节点';
+
+  @override
+  String get repeaters_olderThan => '超过';
+
+  @override
+  String get repeaters_anyAge => '不限';
+
+  @override
+  String repeaters_age(int hours, int days) {
+    return '$hours 小时（$days 天）';
+  }
+
+  @override
+  String get repeaters_favoritesKept => '收藏的转发节点会保留。';
+
+  @override
+  String repeaters_deleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已删除 $count 个转发节点',
+      one: '已删除 1 个转发节点',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get nav_contacts => '联系人';
 
   @override
@@ -1695,6 +1745,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settings_presets => '预设';
+
+  @override
+  String get settings_presetSaveAs => '另存为预设';
+
+  @override
+  String get settings_presetName => '名称';
+
+  @override
+  String get settings_presetNameTaken => '已有同名预设';
+
+  @override
+  String get settings_presetDelete => '删除预设';
 
   @override
   String get settings_frequency => '频率 (MHz)';
@@ -3198,6 +3260,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get login_savePassword => '保存密码';
 
   @override
+  String get login_autoLogin => '自动登录';
+
+  @override
+  String get login_autoLoggingIn => '正在用已保存的密码登录…';
+
+  @override
+  String get login_cancelAutoLogin => '取消自动登录';
+
+  @override
   String get login_savePasswordSubtitle => '密码将安全地存储在此设备上';
 
   @override
@@ -3213,6 +3284,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String login_attempt(int current, int max) {
     return '尝试 $current/$max';
   }
+
+  @override
+  String repeater_loggingIn(int current, int max) {
+    return '正在登录… $current/$max';
+  }
+
+  @override
+  String get repeater_loggedIn => '已登录';
+
+  @override
+  String get repeater_noAnswer => '无应答';
 
   @override
   String login_failed(String error) {
@@ -3397,6 +3479,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get repeater_repeaterNameHelper => '此转发节点的显示名称';
+
+  @override
+  String get repeater_ownerInfo => '所有者信息';
+
+  @override
+  String get repeater_ownerInfoHelper => '由谁运营，以及如何联系对方';
+
+  @override
+  String get repeater_ownerInfoUnsupported => '需要 1.12 或更新版本的固件';
 
   @override
   String get repeater_adminPassword => '管理员密码';
@@ -4463,6 +4554,29 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pathTrace_backIsGuess => '原路返回：尚不知道回程路线。';
 
   @override
+  String pathTrace_pathfinderWay(int n) {
+    return 'Pathfinder 路线 $n';
+  }
+
+  @override
+  String pathTrace_likely(int percent) {
+    return '可能性 $percent%';
+  }
+
+  @override
+  String pathTrace_outByWay(int n, int count) {
+    return '去程：第 $n 条路线（共 $count 条）';
+  }
+
+  @override
+  String pathTrace_backByWay(int n, int count) {
+    return '回程：第 $n 条路线（共 $count 条）';
+  }
+
+  @override
+  String get pathTrace_otherWays => '其他路线';
+
+  @override
   String get pathTrace_trace => '追踪';
 
   @override
@@ -5221,7 +5335,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chat_statusFailedShort => '失败 · 点按重新发送';
 
   @override
-  String get chat_resendingByFlood => '正在通过泛洪重新发送';
+  String get chat_resending => '正在重新发送';
 
   @override
   String get pathfinderHelp_title => 'Pathfinder 的作用';
@@ -7691,17 +7805,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pathfinder_meshTitle => '换了一个网络？';
 
   @override
-  String pathfinder_meshNewBody(int unknown, int heard, String graph) {
-    return '连接后听到的 $heard 个转发节点中，有 $unknown 个是 Pathfinder 地图“$graph”里没有的。要为这个地区新建一张地图吗？原来的地图会保留，可以在 Pathfinder 页面切换回去。';
-  }
-
-  @override
   String pathfinder_meshSwitchBody(String other, String graph) {
     return '连接后听到的转发节点大多在 Pathfinder 地图“$other”里，而不是“$graph”。要切换过去吗？';
   }
-
-  @override
-  String get pathfinder_meshNew => '新建地图';
 
   @override
   String get pathfinder_meshSwitch => '切换';
@@ -10596,13 +10702,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get voice_quality => '音质';
 
   @override
-  String get voice_qualityStandard => '标准';
+  String get voice_qualityLow => '低';
 
   @override
-  String get voice_qualityClearer => '较清晰';
+  String get voice_qualityMedium => '中';
 
   @override
-  String get voice_qualityClearest => '最清晰';
+  String get voice_qualityHigh => '高';
+
+  @override
+  String get voice_qualityDrops => '较长的消息会降低音质以便容纳';
 
   @override
   String voice_qualityPerPacket(String seconds) {
@@ -10714,6 +10823,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get voice_full => '消息已录满';
 
   @override
+  String voice_droppedTo(String quality) {
+    return '音质：$quality，以便容纳';
+  }
+
+  @override
   String voice_ready(String length, int packets) {
     String _temp0 = intl.Intl.pluralLogic(
       packets,
@@ -10771,4 +10885,36 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get repair_turnOn => '开启';
+
+  @override
+  String keyClash_strip(int count) {
+    return '电台上有 $count 个联系人的公钥开头相同';
+  }
+
+  @override
+  String get keyClash_title => '电台上的公钥冲突';
+
+  @override
+  String get keyClash_risk => '标准私信可能发给错误的联系人，或显示在错误的聊天中';
+
+  @override
+  String keyClash_messaged(String when) {
+    return '上次发消息：$when';
+  }
+
+  @override
+  String get keyClash_neverMessaged => '从未发过消息';
+
+  @override
+  String get keyClash_removeOthers => '从电台移除其他联系人';
+
+  @override
+  String keyClash_removeConfirm(String names) {
+    return '要从电台移除 $names 吗？与他们的聊天也会被删除。';
+  }
+
+  @override
+  String keyClash_with(String names) {
+    return '与 $names 公钥冲突';
+  }
 }

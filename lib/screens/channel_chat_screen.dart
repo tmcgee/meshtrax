@@ -61,6 +61,7 @@ import '../widgets/contact_tile.dart';
 import '../widgets/reaction_picker_sheet.dart';
 import '../widgets/gif_message.dart';
 import '../widgets/gif_picker.dart';
+import '../widgets/keyboard_swipe_hold.dart';
 import '../widgets/mention_composer.dart';
 import '../widgets/heard_ear.dart';
 import '../widgets/message_status_icon.dart';
@@ -1463,8 +1464,10 @@ class _ChannelChatScreenState extends State<ChannelChatScreen> with RouteAware {
         child: NotificationListener<SizeChangedLayoutNotification>(
           key: _listAreaKey,
           onNotification: _onRowResized,
-          child: ScrollablePositionedList.builder(
+          child: KeyboardSwipeHold(
+            builder: (context, physics) => ScrollablePositionedList.builder(
           reverse: true, // List grows from bottom up
+          physics: physics,
           itemScrollController: _itemScrollController,
           itemPositionsListener: _itemPositionsListener,
           initialScrollIndex: _initialScrollIndex,
@@ -1554,6 +1557,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen> with RouteAware {
             return SizeChangedLayoutNotifier(child: currentWidget);
           },
         ),
+          ),
         ),
       ),
     );
@@ -2269,27 +2273,50 @@ class _ChannelChatScreenState extends State<ChannelChatScreen> with RouteAware {
     );
   }
 
-  /// A photo of mine while its packets go shows the packet going: its
-  /// copies, its check and its ear, from each packet afresh; the photo's
-  /// once the last is done (Martin, 2026-12-03: the row mixed the packets
-  /// before with the one going). [whole] otherwise.
+  /// A photo, Trex or voice note of mine while its packets go shows the
+  /// packet going: its copies, its check and its ear, from each packet
+  /// afresh; the whole one's once the last is done (Martin, 2026-12-03: the
+  /// row mixed the packets before with the one going; 2026-12-18: a Trex's
+  /// too). [whole] otherwise.
   Widget _followPacket(
     ChannelMessage message, {
     required Widget whole,
-    required Widget Function(PhotoSendState going) packet,
+    required Widget Function(_PacketGoing going) packet,
   }) {
-    if (!message.isOutgoing || !PhotoMesh.isPhotoMessage(message)) {
-      return whole;
+    if (!message.isOutgoing) return whole;
+    final id = message.messageId;
+    if (PhotoMesh.isPhotoMessage(message)) {
+      return ValueListenableBuilder(
+        valueListenable: PhotoMesh.sending,
+        builder: (context, sending, _) {
+          final going = sending[id];
+          return going == null || going.packet == 0 || !PhotoMesh.isSending(id)
+              ? whole
+              : packet((
+                  packet: going.packet,
+                  copies: going.copies,
+                  passedOn: going.passedOn,
+                ));
+        },
+      );
     }
+    final dtp = TrexMesh.isTrexMessage(message)
+        ? TrexMesh.sending
+        : VoiceMesh.isVoiceMessage(message)
+        ? VoiceMesh.sending
+        : null;
+    if (dtp == null) return whole;
     return ValueListenableBuilder(
-      valueListenable: PhotoMesh.sending,
+      valueListenable: dtp,
       builder: (context, sending, _) {
-        final going = sending[message.messageId];
-        return going == null ||
-                going.packet == 0 ||
-                !PhotoMesh.isSending(message.messageId)
+        final going = sending[id];
+        return going == null || going.packet == 0 || going.failed
             ? whole
-            : packet(going);
+            : packet((
+                packet: going.packet,
+                copies: going.copies,
+                passedOn: going.passedOn,
+              ));
       },
     );
   }
@@ -2297,7 +2324,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen> with RouteAware {
   /// The packet going's [check], then the grey ear when observers heard it.
   static Widget _packetStatus(
     ChannelMessage message,
-    PhotoSendState going,
+    _PacketGoing going,
     Widget check,
   ) => Row(
     mainAxisSize: MainAxisSize.min,
@@ -3544,3 +3571,8 @@ class _ListScroller extends ItemScrollController {
   void hold(int index, double edge) =>
       super.jumpTo(index: index, alignment: edge);
 }
+
+/// The packet of a photo, Trex or voice note of mine going, for its row: its
+/// number (from 1), the copies heard so far, and whether a repeater was heard
+/// passing it on.
+typedef _PacketGoing = ({int packet, int copies, bool passedOn});

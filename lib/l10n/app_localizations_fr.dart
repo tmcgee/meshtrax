@@ -687,6 +687,56 @@ class AppLocalizationsFr extends AppLocalizations {
   String get repeaters_title => 'Gérer les répéteurs';
 
   @override
+  String repeaters_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count répéteurs',
+      one: '1 répéteur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeaters_countOf(int shown, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count répéteurs',
+      one: '1 répéteur',
+    );
+    return '$shown sur $_temp0';
+  }
+
+  @override
+  String get repeaters_deleteTitle => 'Supprimer des répéteurs';
+
+  @override
+  String get repeaters_olderThan => 'Plus anciens que';
+
+  @override
+  String get repeaters_anyAge => 'Toute ancienneté';
+
+  @override
+  String repeaters_age(int hours, int days) {
+    return '$hours h ($days jours)';
+  }
+
+  @override
+  String get repeaters_favoritesKept => 'Les favoris sont conservés.';
+
+  @override
+  String repeaters_deleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count répéteurs supprimés',
+      one: '1 répéteur supprimé',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get nav_contacts => 'Contacts';
 
   @override
@@ -1812,6 +1862,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settings_presets => 'Préréglages';
+
+  @override
+  String get settings_presetSaveAs => 'Enregistrer comme préréglage';
+
+  @override
+  String get settings_presetName => 'Nom';
+
+  @override
+  String get settings_presetNameTaken => 'Un préréglage porte déjà ce nom';
+
+  @override
+  String get settings_presetDelete => 'Supprimer le préréglage';
 
   @override
   String get settings_frequency => 'Fréquence (MHz)';
@@ -3387,6 +3449,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get login_savePassword => 'Sauvegarder le mot de passe';
 
   @override
+  String get login_autoLogin => 'Connexion automatique';
+
+  @override
+  String get login_autoLoggingIn =>
+      'Connexion avec le mot de passe enregistré…';
+
+  @override
+  String get login_cancelAutoLogin => 'Annuler la connexion automatique';
+
+  @override
   String get login_savePasswordSubtitle =>
       'Le mot de passe sera stocké en toute sécurité sur cet appareil.';
 
@@ -3405,6 +3477,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String login_attempt(int current, int max) {
     return 'Essayer $current/$max';
   }
+
+  @override
+  String repeater_loggingIn(int current, int max) {
+    return 'Connexion… $current/$max';
+  }
+
+  @override
+  String get repeater_loggedIn => 'Connecté';
+
+  @override
+  String get repeater_noAnswer => 'Pas de réponse';
 
   @override
   String login_failed(String error) {
@@ -3599,6 +3682,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get repeater_repeaterNameHelper => 'Afficher le nom de ce répéteur';
+
+  @override
+  String get repeater_ownerInfo => 'Infos du propriétaire';
+
+  @override
+  String get repeater_ownerInfoHelper => 'Qui le gère et comment le joindre';
+
+  @override
+  String get repeater_ownerInfoUnsupported =>
+      'Nécessite le firmware 1.12 ou plus récent';
 
   @override
   String get repeater_adminPassword => 'Mot de passe Administrateur';
@@ -4786,6 +4879,29 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le même chemin au retour : aucun chemin de retour n\'est encore connu.';
 
   @override
+  String pathTrace_pathfinderWay(int n) {
+    return 'Chemin $n de Pathfinder';
+  }
+
+  @override
+  String pathTrace_likely(int percent) {
+    return '$percent % de chances';
+  }
+
+  @override
+  String pathTrace_outByWay(int n, int count) {
+    return 'Aller par le chemin $n sur $count';
+  }
+
+  @override
+  String pathTrace_backByWay(int n, int count) {
+    return 'Retour par le chemin $n sur $count';
+  }
+
+  @override
+  String get pathTrace_otherWays => 'Autres chemins';
+
+  @override
   String get pathTrace_trace => 'Tracer';
 
   @override
@@ -5630,7 +5746,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chat_statusFailedShort => 'Échec · appuyez pour renvoyer';
 
   @override
-  String get chat_resendingByFlood => 'Renvoi vers tout le réseau';
+  String get chat_resending => 'Renvoi en cours';
 
   @override
   String get pathfinderHelp_title => 'Ce que fait Pathfinder';
@@ -8237,17 +8353,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pathfinder_meshTitle => 'Un autre réseau ?';
 
   @override
-  String pathfinder_meshNewBody(int unknown, int heard, String graph) {
-    return '$unknown des $heard répéteurs entendus depuis la connexion sont inconnus de la carte Pathfinder « $graph ». Commencer une nouvelle carte pour cette zone ? L\'ancienne est conservée et vous pourrez y revenir depuis l\'écran Pathfinder.';
-  }
-
-  @override
   String pathfinder_meshSwitchBody(String other, String graph) {
     return 'La plupart des répéteurs entendus depuis la connexion figurent sur la carte Pathfinder « $other », pas sur « $graph ». Passer à celle-ci ?';
   }
-
-  @override
-  String get pathfinder_meshNew => 'Nouvelle carte';
 
   @override
   String get pathfinder_meshSwitch => 'Changer';
@@ -11278,13 +11386,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get voice_quality => 'Qualité du son';
 
   @override
-  String get voice_qualityStandard => 'Standard';
+  String get voice_qualityLow => 'Basse';
 
   @override
-  String get voice_qualityClearer => 'Élevée';
+  String get voice_qualityMedium => 'Moyenne';
 
   @override
-  String get voice_qualityClearest => 'Maximale';
+  String get voice_qualityHigh => 'Haute';
+
+  @override
+  String get voice_qualityDrops =>
+      'Un message plus long passe en qualité inférieure pour tenir';
 
   @override
   String voice_qualityPerPacket(String seconds) {
@@ -11402,6 +11514,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get voice_full => 'Le message est plein';
 
   @override
+  String voice_droppedTo(String quality) {
+    return 'Qualité : $quality, pour que le message tienne';
+  }
+
+  @override
   String voice_ready(String length, int packets) {
     String _temp0 = intl.Intl.pluralLogic(
       packets,
@@ -11461,4 +11578,37 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get repair_turnOn => 'Activer';
+
+  @override
+  String keyClash_strip(int count) {
+    return '$count contacts de la radio ont le même début de clé';
+  }
+
+  @override
+  String get keyClash_title => 'Conflit de clés sur la radio';
+
+  @override
+  String get keyClash_risk =>
+      'Les messages privés standard peuvent arriver au mauvais contact ou s\'afficher dans la mauvaise discussion';
+
+  @override
+  String keyClash_messaged(String when) {
+    return 'Dernier envoi : $when';
+  }
+
+  @override
+  String get keyClash_neverMessaged => 'Aucun message envoyé';
+
+  @override
+  String get keyClash_removeOthers => 'Supprimer les autres de la radio';
+
+  @override
+  String keyClash_removeConfirm(String names) {
+    return 'Supprimer $names de la radio ? Vos discussions avec eux sont aussi supprimées.';
+  }
+
+  @override
+  String keyClash_with(String names) {
+    return 'Conflit de clé avec $names';
+  }
 }

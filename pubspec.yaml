@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.15.0+293
+version: 1.16.0+304
 
 environment:
   # Dart 3.14 = Flutter 3.50, the minimum whose Gradle plugin knows the
@@ -136,6 +136,8 @@ dependencies:
   # The microphone (48 kHz PCM as it comes) and playing voice notes
   record: ^7.2.0
   just_audio: ^0.10.6
+  # The phone's audio for voice notes, given back after each one
+  audio_session: ^0.2.4
   # The protobuf messages MeshTrax phones send each other
   traxproto:
     path: packages/traxproto

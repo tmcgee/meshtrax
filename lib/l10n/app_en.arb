@@ -245,6 +245,48 @@
   "newChat_myContacts": "My Contacts",
   "newChat_discovered": "Discovered",
   "repeaters_title": "Manage Repeaters",
+  "repeaters_count": "{count, plural, =1{1 repeater} other{{count} repeaters}}",
+  "@repeaters_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeaters_countOf": "{shown} of {count, plural, =1{1 repeater} other{{count} repeaters}}",
+  "@repeaters_countOf": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeaters_deleteTitle": "Delete repeaters",
+  "repeaters_olderThan": "Older than",
+  "repeaters_anyAge": "Any age",
+  "repeaters_age": "{hours} h ({days} days)",
+  "@repeaters_age": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "repeaters_favoritesKept": "Favorites are kept.",
+  "repeaters_deleted": "{count, plural, =1{Deleted 1 repeater} other{Deleted {count} repeaters}}",
+  "@repeaters_deleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "nav_contacts": "Contacts",
   "nav_channels": "Channels",
   "nav_map": "Map",
@@ -812,6 +854,10 @@
   "settings_infoContactsCount": "Contacts Count",
   "settings_infoChannelCount": "Channel Count",
   "settings_presets": "Presets",
+  "settings_presetSaveAs": "Save as preset",
+  "settings_presetName": "Name",
+  "settings_presetNameTaken": "A preset has that name",
+  "settings_presetDelete": "Delete preset",
   "settings_frequency": "Frequency (MHz)",
   "settings_frequencyHelper": "300.0 - 2500.0",
   "settings_frequencyInvalid": "Invalid frequency (300-2500 MHz)",
@@ -1324,9 +1370,9 @@
   },
   "chat_messageCopied": "Message copied",
   "chat_copyPath": "Copy path",
-  "chat_pathCopyLine": "{sender} → me, {count, plural, =1{1 hop} other{{count} hops}}: {path}",
+  "chat_pathCopyLine": "{sender} to me, {count, plural, =1{1 hop} other{{count} hops}}:{path}",
   "@chat_pathCopyLine": {
-    "description": "Copied by Copy path, to send back: who sent the message, how many repeaters it came through, and their hex prefixes joined by ›",
+    "description": "Copied by Copy path, to send back: who sent the message, how many repeaters it came through, and their hex prefixes joined by commas. Kept short, so a long path fits in a message.",
     "placeholders": {
       "sender": {
         "type": "String"
@@ -1677,6 +1723,9 @@
   "login_password": "Password",
   "login_enterPassword": "Enter password",
   "login_savePassword": "Save password",
+  "login_autoLogin": "Auto login",
+  "login_autoLoggingIn": "Logging in with the saved password…",
+  "login_cancelAutoLogin": "Cancel auto login",
   "login_savePasswordSubtitle": "Password will be stored securely on this device",
   "login_repeaterDescription": "Enter the repeater password for guest or admin access.",
   "login_roomDescription": "Enter the room password for guest or admin access.",
@@ -1692,6 +1741,19 @@
       }
     }
   },
+  "repeater_loggingIn": "Logging in… {current}/{max}",
+  "@repeater_loggingIn": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "repeater_loggedIn": "Logged in",
+  "repeater_noAnswer": "No answer",
   "login_failed": "Login failed: {error}",
   "@login_failed": {
     "placeholders": {
@@ -1826,6 +1888,9 @@
   "repeater_basicSettings": "Basic Settings",
   "repeater_repeaterName": "Repeater Name",
   "repeater_repeaterNameHelper": "Display name for this repeater",
+  "repeater_ownerInfo": "Owner info",
+  "repeater_ownerInfoHelper": "Who runs it and how to reach them",
+  "repeater_ownerInfoUnsupported": "Needs firmware 1.12 or later",
   "repeater_adminPassword": "Admin Password",
   "repeater_adminPasswordHelper": "Full access password",
   "repeater_guestPassword": "Guest Password",
@@ -2439,6 +2504,16 @@
   "pathTrace_out": "Out",
   "pathTrace_back": "Back",
   "pathTrace_backIsGuess": "The same way back: no way back is known yet.",
+  "pathTrace_pathfinderWay": "Pathfinder's way {n}",
+  "@pathTrace_pathfinderWay": {"description": "Read out for the number of a row picking one of Pathfinder's up to three ways out or back for a trace", "placeholders": {"n": {"type": "int"}}},
+  "pathTrace_likely": "{percent}% likely",
+  "@pathTrace_likely": {"description": "Beside one of Pathfinder's ways out or back in a trace: how likely Pathfinder rates a packet getting through by it, as Pathfinder's own screen says it", "placeholders": {"percent": {"type": "int"}}},
+  "pathTrace_outByWay": "Out by way {n} of {count}",
+  "@pathTrace_outByWay": {"description": "Under a trace that came back: which of Pathfinder's ways out it went by", "placeholders": {"n": {"type": "int"}, "count": {"type": "int"}}},
+  "pathTrace_backByWay": "Back by way {n} of {count}",
+  "@pathTrace_backByWay": {"description": "Under a trace that came back: which of Pathfinder's ways back it came by", "placeholders": {"n": {"type": "int"}, "count": {"type": "int"}}},
+  "pathTrace_otherWays": "Other ways",
+  "@pathTrace_otherWays": {"description": "Button under a trace's answer: back to the list of Pathfinder's ways out and back, to pick others", "placeholders": {}},
   "pathTrace_trace": "Trace",
   "pathTrace_chooseMyself": "Choose the way myself",
   "pathTrace_letPathfinder": "Let Pathfinder choose",
@@ -2882,7 +2957,7 @@
     }
   },
   "chat_statusFailedShort": "Failed · tap to resend",
-  "chat_resendingByFlood": "Resending by flood",
+  "chat_resending": "Resending",
   "pathfinderHelp_title": "What Pathfinder does",
   "pathfinderHelp_what": "Your radio remembers one route to each contact. When a message on that route fails, MeshTrax floods the whole mesh instead. Pathfinder listens to everything the radio hears: repeater announcements, channel chatter, other people's messages. From that it builds a map of which repeaters hear each other, which ones hear you, and which ones hear each of your contacts.",
   "pathfinderHelp_how": "When you send a message, Pathfinder tries its best route first, then its next best, and floods only as a last resort. An amber path icon marks a message that went out on a Pathfinder route.",
@@ -3996,20 +4071,6 @@
   },
   "contact_sharesPosition": "Can get your location",
   "pathfinder_meshTitle": "A different mesh?",
-  "pathfinder_meshNewBody": "{unknown} of {heard} repeaters heard since connecting are new to the Pathfinder graph “{graph}”. Start a new graph for this area? The old one stays, and you can switch back on the Pathfinder screen.",
-  "@pathfinder_meshNewBody": {
-    "placeholders": {
-      "unknown": {
-        "type": "int"
-      },
-      "heard": {
-        "type": "int"
-      },
-      "graph": {
-        "type": "String"
-      }
-    }
-  },
   "pathfinder_meshSwitchBody": "Most repeaters heard since connecting are in the Pathfinder graph “{other}”, not “{graph}”. Switch to it?",
   "@pathfinder_meshSwitchBody": {
     "placeholders": {
@@ -4021,7 +4082,6 @@
       }
     }
   },
-  "pathfinder_meshNew": "New graph",
   "pathfinder_meshSwitch": "Switch",
   "pathfinder_meshKeep": "Keep this one",
   "pathfinder_graphNameTitle": "Name the new graph",
@@ -5118,9 +5178,10 @@
   "voice_noiseFilter": "Noise filter",
   "voice_noiseFilterHint": "Takes out background noise before a note is sent",
   "voice_quality": "Sound quality",
-  "voice_qualityStandard": "Standard",
-  "voice_qualityClearer": "Clearer",
-  "voice_qualityClearest": "Clearest",
+  "voice_qualityLow": "Low",
+  "voice_qualityMedium": "Medium",
+  "voice_qualityHigh": "High",
+  "voice_qualityDrops": "A longer note drops lower to fit",
   "voice_qualityPerPacket": "About {seconds} s of speech in each packet",
   "@voice_qualityPerPacket": {"placeholders": {"seconds": {"type": "String"}}},
   "voice_title": "Voice note",
@@ -5158,6 +5219,8 @@
   "voice_recordHint": "Pauses are shortened. It stops by itself when the note is full.",
   "voice_finishing": "Finishing…",
   "voice_full": "The note is full",
+  "voice_droppedTo": "{quality} quality, so it fits",
+  "@voice_droppedTo": {"description": "After a recording too long for its packets at the chosen sound quality; quality = voice_qualityMedium or voice_qualityLow", "placeholders": {"quality": {"type": "String"}}},
   "voice_ready": "{length} in {packets, plural, =1{1 packet} other{{packets} packets}} + repair",
   "@voice_ready": {"placeholders": {"length": {"type": "String"}, "packets": {"type": "int"}}},
   "voice_waitAfter": "Then photos, TREX and voice notes through repeaters wait {minutes} min",
@@ -5178,5 +5241,19 @@
   "repair_offerBody": "Photos, voice notes and TREX travel over the mesh in small pieces. Sometimes a piece gets lost, and the person missing it taps Ask for the rest.\n\nSomeone on {channel} just asked, and your phone has the pieces they're missing.\n\nTurn this on and your phone can send those pieces for them. The phone closest to them goes first, so usually only one phone sends.\n\nIt uses a little of your radio's time now and then. You can change this any time in Settings.",
   "@repair_offerBody": {"description": "Body of the one-time question. {channel} is the channel's name. The button names Ask for the rest as it is translated (photo_askForRest).", "placeholders": {"channel": {"type": "String"}}},
   "repair_notNow": "Not now",
-  "repair_turnOn": "Turn on"
+  "repair_turnOn": "Turn on",
+  "keyClash_strip": "{count} contacts on the radio share a key start",
+  "@keyClash_strip": {"description": "Strip at the top of the contacts list. The radio knows a text's recipient, and a message's sender, by the first six bytes of the key only.", "placeholders": {"count": {"type": "int"}}},
+  "keyClash_title": "Key clash on the radio",
+  "keyClash_risk": "Standard DMs may go to the wrong one or show in the wrong chat",
+  "@keyClash_risk": {"description": "After the six shared key bytes, in red, on the key clash sheet."},
+  "keyClash_messaged": "Messaged {when}",
+  "@keyClash_messaged": {"description": "When this phone last sent the contact a message, e.g. Messaged 12/14 3:05 PM.", "placeholders": {"when": {"type": "String"}}},
+  "keyClash_neverMessaged": "Never messaged",
+  "keyClash_removeOthers": "Remove the others from the radio",
+  "@keyClash_removeOthers": {"description": "Main button of the key clash sheet: removes every contact but the picked one."},
+  "keyClash_removeConfirm": "Remove {names} from the radio? Your chats with them are deleted too.",
+  "@keyClash_removeConfirm": {"placeholders": {"names": {"type": "String"}}},
+  "keyClash_with": "Key clash with {names}",
+  "@keyClash_with": {"description": "In red on a contact's own sheet: the contacts its key starts the same as.", "placeholders": {"names": {"type": "String"}}}
 }

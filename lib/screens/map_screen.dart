@@ -67,6 +67,7 @@ import '../utils/contact_search.dart';
 import '../utils/platform_info.dart';
 import '../utils/route_transitions.dart';
 import '../widgets/app_map.dart';
+import '../widgets/key_clash.dart';
 import '../widgets/line_of_sight_sheet.dart';
 import '../widgets/map_storage_notice.dart';
 import '../widgets/path_trace_sheet.dart';
@@ -95,7 +96,6 @@ import '../widgets/water_route_parts.dart';
 import '../widgets/quick_switch_bar.dart';
 import 'chat_screen.dart';
 import 'chats_screen.dart';
-import '../widgets/repeater_login_dialog.dart';
 import '../widgets/repeater_ping_dialog.dart';
 import '../widgets/room_login_dialog.dart';
 import '../widgets/routing_dialog.dart';
@@ -2662,28 +2662,8 @@ class _MapScreenState extends State<MapScreen> {
       ? (marker.isPublicChannel ? Colors.orange : Colors.purple)
       : Colors.blue;
 
-  void _showRepeaterLogin(BuildContext context, Contact repeater) {
-    showDialog(
-      context: context,
-      builder: (context) => RepeaterLoginDialog(
-        repeater: repeater,
-        onLogin: (password, isAdmin, role) {
-          // Navigate to repeater hub screen after successful login
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => RepeaterHubScreen(
-                repeater: repeater,
-                password: password,
-                isAdmin: isAdmin,
-                role: role,
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
+  void _showRepeaterLogin(BuildContext context, Contact repeater) =>
+      RepeaterHubScreen.open(context, repeater);
 
   void _showRoomLogin(BuildContext context, Contact room) {
     showDialog(
@@ -2848,7 +2828,9 @@ class _MapScreenState extends State<MapScreen> {
         ],
         if (place == null && guessed != null) l10n.map_guessedLocation,
       ],
-      warning: (p?.old ?? false) ? l10n.trax_mayBeOld : null,
+      warning: (p?.old ?? false)
+          ? l10n.trax_mayBeOld
+          : keyClashWarning(context, contact),
       trailing: _copyPosition(place),
       readouts: [if (p != null) ..._personReadouts(context, p), path],
       actions: [
@@ -5512,7 +5494,10 @@ class _MapScreenState extends State<MapScreen> {
     });
   }
 
-  void _traceAgain() => _sendTrace(_traceWays);
+  /// The trace last sent again, or by the ways of Pathfinder's picked
+  /// since.
+  void _traceAgain() =>
+      _sendTrace(_trace?.plan != null ? _trace!.tries : _traceWays);
 
   /// Back from how the trace went to the way it took.
   void _changeTraceWay() {

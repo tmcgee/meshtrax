@@ -680,6 +680,56 @@ class AppLocalizationsHu extends AppLocalizations {
   String get repeaters_title => 'Repeaterek kezelése';
 
   @override
+  String repeaters_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repeater',
+      one: '1 repeater',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeaters_countOf(int shown, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repeaterből',
+      one: '1 repeaterből',
+    );
+    return '$_temp0 $shown';
+  }
+
+  @override
+  String get repeaters_deleteTitle => 'Repeaterek törlése';
+
+  @override
+  String get repeaters_olderThan => 'Régebbiek, mint';
+
+  @override
+  String get repeaters_anyAge => 'Bármilyen régi';
+
+  @override
+  String repeaters_age(int hours, int days) {
+    return '$hours ó ($days nap)';
+  }
+
+  @override
+  String get repeaters_favoritesKept => 'A kedvencek megmaradnak.';
+
+  @override
+  String repeaters_deleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repeater törölve',
+      one: '1 repeater törölve',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get nav_contacts => 'Kapcsolatok';
 
   @override
@@ -1798,6 +1848,18 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get settings_presets => 'Előre beállított beállítások';
+
+  @override
+  String get settings_presetSaveAs => 'Mentés előbeállításként';
+
+  @override
+  String get settings_presetName => 'Név';
+
+  @override
+  String get settings_presetNameTaken => 'Már van ilyen nevű előbeállítás';
+
+  @override
+  String get settings_presetDelete => 'Előbeállítás törlése';
 
   @override
   String get settings_frequency => 'Frekvencia (MHz)';
@@ -3374,6 +3436,15 @@ class AppLocalizationsHu extends AppLocalizations {
   String get login_savePassword => 'Mentse el a jelszót';
 
   @override
+  String get login_autoLogin => 'Automatikus bejelentkezés';
+
+  @override
+  String get login_autoLoggingIn => 'Bejelentkezés a mentett jelszóval…';
+
+  @override
+  String get login_cancelAutoLogin => 'Automatikus bejelentkezés megszakítása';
+
+  @override
   String get login_savePasswordSubtitle =>
       'A jelszó biztonságosan tárolódik ezen a készüléken.';
 
@@ -3392,6 +3463,17 @@ class AppLocalizationsHu extends AppLocalizations {
   String login_attempt(int current, int max) {
     return 'Megpróbálás $current/$max-adik';
   }
+
+  @override
+  String repeater_loggingIn(int current, int max) {
+    return 'Bejelentkezés… $current/$max';
+  }
+
+  @override
+  String get repeater_loggedIn => 'Bejelentkezve';
+
+  @override
+  String get repeater_noAnswer => 'Nincs válasz';
 
   @override
   String login_failed(String error) {
@@ -3585,6 +3667,16 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get repeater_repeaterNameHelper => 'Ez a repeater neve';
+
+  @override
+  String get repeater_ownerInfo => 'Tulajdonosi adatok';
+
+  @override
+  String get repeater_ownerInfoHelper => 'Ki üzemelteti, és hogyan érhető el';
+
+  @override
+  String get repeater_ownerInfoUnsupported =>
+      '1.12-es vagy újabb firmware kell';
 
   @override
   String get repeater_adminPassword => 'Adminisztrátori jelszó';
@@ -4767,6 +4859,29 @@ class AppLocalizationsHu extends AppLocalizations {
       'Vissza ugyanazon az úton: visszafelé még nem ismert útvonal.';
 
   @override
+  String pathTrace_pathfinderWay(int n) {
+    return 'A Pathfinder $n. útvonala';
+  }
+
+  @override
+  String pathTrace_likely(int percent) {
+    return '$percent% esély';
+  }
+
+  @override
+  String pathTrace_outByWay(int n, int count) {
+    return 'Oda: $n. útvonal ($count közül)';
+  }
+
+  @override
+  String pathTrace_backByWay(int n, int count) {
+    return 'Vissza: $n. útvonal ($count közül)';
+  }
+
+  @override
+  String get pathTrace_otherWays => 'Más útvonalak';
+
+  @override
   String get pathTrace_trace => 'Követés';
 
   @override
@@ -5609,7 +5724,7 @@ class AppLocalizationsHu extends AppLocalizations {
       'Sikertelen · koppintson az újraküldéshez';
 
   @override
-  String get chat_resendingByFlood => 'Újraküldés elárasztással';
+  String get chat_resending => 'Újraküldés';
 
   @override
   String get pathfinderHelp_title => 'Mit csinál a Pathfinder?';
@@ -8203,17 +8318,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pathfinder_meshTitle => 'Másik hálózat?';
 
   @override
-  String pathfinder_meshNewBody(int unknown, int heard, String graph) {
-    return 'A csatlakozás óta hallott $heard repeaterből $unknown új a(z) „$graph” Pathfinder-térképnek. Indít egy új térképet ehhez a területhez? A régi megmarad, és a Pathfinder képernyőn visszaválthat rá.';
-  }
-
-  @override
   String pathfinder_meshSwitchBody(String other, String graph) {
     return 'A csatlakozás óta hallott repeaterek többsége a(z) „$other” Pathfinder-térképen van, nem a(z) „$graph” térképen. Átvált rá?';
   }
-
-  @override
-  String get pathfinder_meshNew => 'Új térkép';
 
   @override
   String get pathfinder_meshSwitch => 'Átváltás';
@@ -11232,13 +11339,17 @@ class AppLocalizationsHu extends AppLocalizations {
   String get voice_quality => 'Hangminőség';
 
   @override
-  String get voice_qualityStandard => 'Normál';
+  String get voice_qualityLow => 'Alacsony';
 
   @override
-  String get voice_qualityClearer => 'Tisztább';
+  String get voice_qualityMedium => 'Közepes';
 
   @override
-  String get voice_qualityClearest => 'Legtisztább';
+  String get voice_qualityHigh => 'Magas';
+
+  @override
+  String get voice_qualityDrops =>
+      'A hosszabb üzenet alacsonyabb minőségre vált, hogy beleférjen';
 
   @override
   String voice_qualityPerPacket(String seconds) {
@@ -11355,6 +11466,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get voice_full => 'Az üzenet megtelt';
 
   @override
+  String voice_droppedTo(String quality) {
+    return '$quality minőség, hogy beleférjen';
+  }
+
+  @override
   String voice_ready(String length, int packets) {
     String _temp0 = intl.Intl.pluralLogic(
       packets,
@@ -11414,4 +11530,37 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get repair_turnOn => 'Bekapcsolás';
+
+  @override
+  String keyClash_strip(int count) {
+    return 'A rádión $count kapcsolat kulcsa ugyanúgy kezdődik';
+  }
+
+  @override
+  String get keyClash_title => 'Kulcsütközés a rádión';
+
+  @override
+  String get keyClash_risk =>
+      'A normál DM-ek rossz kapcsolathoz kerülhetnek, vagy rossz csevegésben jelenhetnek meg';
+
+  @override
+  String keyClash_messaged(String when) {
+    return 'Utolsó üzenet neki: $when';
+  }
+
+  @override
+  String get keyClash_neverMessaged => 'Még nem írt neki';
+
+  @override
+  String get keyClash_removeOthers => 'A többiek eltávolítása a rádióról';
+
+  @override
+  String keyClash_removeConfirm(String names) {
+    return 'Eltávolítja a rádióról: $names? A velük folytatott csevegések is törlődnek.';
+  }
+
+  @override
+  String keyClash_with(String names) {
+    return 'Kulcsütközés: $names';
+  }
 }

@@ -698,6 +698,70 @@ class AppLocalizationsSl extends AppLocalizations {
   String get repeaters_title => 'Upravljanje ponoviteljev';
 
   @override
+  String repeaters_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ponoviteljev',
+      few: '$count ponovitelji',
+      two: '$count ponovitelja',
+      one: '$count ponovitelj',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeaters_countOf(int shown, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ponoviteljev',
+      few: '$count ponoviteljev',
+      two: '$count ponoviteljev',
+      one: '$count ponovitelja',
+    );
+    return '$shown od $_temp0';
+  }
+
+  @override
+  String get repeaters_deleteTitle => 'Izbriši ponovitelje';
+
+  @override
+  String get repeaters_olderThan => 'Starejši od';
+
+  @override
+  String get repeaters_anyAge => 'Poljubne starosti';
+
+  @override
+  String repeaters_age(int hours, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dni',
+      few: '$days dnevi',
+      two: '$days dneva',
+      one: '$days dan',
+    );
+    return '$hours h ($_temp0)';
+  }
+
+  @override
+  String get repeaters_favoritesKept => 'Priljubljeni ostanejo.';
+
+  @override
+  String repeaters_deleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Izbrisanih $count ponoviteljev',
+      few: 'Izbrisani $count ponovitelji',
+      two: 'Izbrisana $count ponovitelja',
+      one: 'Izbrisan $count ponovitelj',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get nav_contacts => 'Stiki';
 
   @override
@@ -1806,6 +1870,19 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get settings_presets => 'Prednastavitve';
+
+  @override
+  String get settings_presetSaveAs => 'Shrani kot prednastavitev';
+
+  @override
+  String get settings_presetName => 'Ime';
+
+  @override
+  String get settings_presetNameTaken =>
+      'Prednastavitev s tem imenom že obstaja';
+
+  @override
+  String get settings_presetDelete => 'Izbriši prednastavitev';
 
   @override
   String get settings_frequency => 'Frekvenca (MHz)';
@@ -3373,6 +3450,15 @@ class AppLocalizationsSl extends AppLocalizations {
   String get login_savePassword => 'Shrani geslo';
 
   @override
+  String get login_autoLogin => 'Samodejna prijava';
+
+  @override
+  String get login_autoLoggingIn => 'Prijava s shranjenim geslom…';
+
+  @override
+  String get login_cancelAutoLogin => 'Prekliči samodejno prijavo';
+
+  @override
   String get login_savePasswordSubtitle =>
       'Geslo bo shranjeno varno na tem pripravem.';
 
@@ -3391,6 +3477,17 @@ class AppLocalizationsSl extends AppLocalizations {
   String login_attempt(int current, int max) {
     return 'Poskušajo $current/$max';
   }
+
+  @override
+  String repeater_loggingIn(int current, int max) {
+    return 'Prijava… $current/$max';
+  }
+
+  @override
+  String get repeater_loggedIn => 'Prijavljeno';
+
+  @override
+  String get repeater_noAnswer => 'Ni odgovora';
 
   @override
   String login_failed(String error) {
@@ -3584,6 +3681,16 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get repeater_repeaterNameHelper => 'Prikaz imena za ta ponovitelj.';
+
+  @override
+  String get repeater_ownerInfo => 'Podatki o lastniku';
+
+  @override
+  String get repeater_ownerInfoHelper => 'Kdo ga upravlja in kako ga doseči';
+
+  @override
+  String get repeater_ownerInfoUnsupported =>
+      'Potrebna je vdelana programska oprema 1.12 ali novejša';
 
   @override
   String get repeater_adminPassword => 'Admin geslo';
@@ -4758,6 +4865,29 @@ class AppLocalizationsSl extends AppLocalizations {
       'Nazaj po isti poti: povratna pot še ni znana.';
 
   @override
+  String pathTrace_pathfinderWay(int n) {
+    return 'Pot $n Pathfinderja';
+  }
+
+  @override
+  String pathTrace_likely(int percent) {
+    return 'Verjetnost $percent %';
+  }
+
+  @override
+  String pathTrace_outByWay(int n, int count) {
+    return 'Tja po poti $n od $count';
+  }
+
+  @override
+  String pathTrace_backByWay(int n, int count) {
+    return 'Nazaj po poti $n od $count';
+  }
+
+  @override
+  String get pathTrace_otherWays => 'Druge poti';
+
+  @override
   String get pathTrace_trace => 'Sledi';
 
   @override
@@ -5601,7 +5731,7 @@ class AppLocalizationsSl extends AppLocalizations {
       'Ni uspelo · tapnite za ponovno pošiljanje';
 
   @override
-  String get chat_resendingByFlood => 'Ponovno pošiljanje poplavno';
+  String get chat_resending => 'Ponovno pošiljanje';
 
   @override
   String get pathfinderHelp_title => 'Kaj počne Pathfinder';
@@ -8199,17 +8329,9 @@ class AppLocalizationsSl extends AppLocalizations {
   String get pathfinder_meshTitle => 'Drugo omrežje?';
 
   @override
-  String pathfinder_meshNewBody(int unknown, int heard, String graph) {
-    return '$unknown od $heard ponoviteljev, slišanih od povezave, je za zemljevid Pathfinderja »$graph« novih. Začnete nov zemljevid za to območje? Stari ostane in nanj se lahko vrnete na zaslonu Pathfinderja.';
-  }
-
-  @override
   String pathfinder_meshSwitchBody(String other, String graph) {
     return 'Večina ponoviteljev, slišanih od povezave, je na zemljevidu Pathfinderja »$other«, ne »$graph«. Preklopite nanj?';
   }
-
-  @override
-  String get pathfinder_meshNew => 'Nov zemljevid';
 
   @override
   String get pathfinder_meshSwitch => 'Preklopi';
@@ -11260,13 +11382,17 @@ class AppLocalizationsSl extends AppLocalizations {
   String get voice_quality => 'Kakovost zvoka';
 
   @override
-  String get voice_qualityStandard => 'Standardna';
+  String get voice_qualityLow => 'Nizka';
 
   @override
-  String get voice_qualityClearer => 'Višja';
+  String get voice_qualityMedium => 'Srednja';
 
   @override
-  String get voice_qualityClearest => 'Najvišja';
+  String get voice_qualityHigh => 'Visoka';
+
+  @override
+  String get voice_qualityDrops =>
+      'Daljše sporočilo preide na nižjo kakovost, da se prilega';
 
   @override
   String voice_qualityPerPacket(String seconds) {
@@ -11386,6 +11512,11 @@ class AppLocalizationsSl extends AppLocalizations {
   String get voice_full => 'Sporočilo je polno';
 
   @override
+  String voice_droppedTo(String quality) {
+    return '$quality kakovost, da se prilega';
+  }
+
+  @override
   String voice_ready(String length, int packets) {
     String _temp0 = intl.Intl.pluralLogic(
       packets,
@@ -11448,4 +11579,45 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get repair_turnOn => 'Vklopi';
+
+  @override
+  String keyClash_strip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stikov na radiu ima enak začetek ključa',
+      few: '$count stiki na radiu imajo enak začetek ključa',
+      two: '$count stika na radiu imata enak začetek ključa',
+      one: '$count stik na radiu ima enak začetek ključa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get keyClash_title => 'Konflikt ključev na radiu';
+
+  @override
+  String get keyClash_risk =>
+      'Standardna zasebna sporočila lahko gredo napačnemu stiku ali se prikažejo v napačnem klepetu';
+
+  @override
+  String keyClash_messaged(String when) {
+    return 'Nazadnje ste pisali: $when';
+  }
+
+  @override
+  String get keyClash_neverMessaged => 'Nikoli niste pisali';
+
+  @override
+  String get keyClash_removeOthers => 'Odstrani ostale z radia';
+
+  @override
+  String keyClash_removeConfirm(String names) {
+    return 'Odstranim $names z radia? Izbrisani bodo tudi vaši klepeti z njimi.';
+  }
+
+  @override
+  String keyClash_with(String names) {
+    return 'Konflikt ključa: $names';
+  }
 }

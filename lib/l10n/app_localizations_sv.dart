@@ -676,6 +676,56 @@ class AppLocalizationsSv extends AppLocalizations {
   String get repeaters_title => 'Hantera repeatrar';
 
   @override
+  String repeaters_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repeatrar',
+      one: '1 repeater',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeaters_countOf(int shown, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repeatrar',
+      one: '1 repeater',
+    );
+    return '$shown av $_temp0';
+  }
+
+  @override
+  String get repeaters_deleteTitle => 'Radera repeatrar';
+
+  @override
+  String get repeaters_olderThan => 'Äldre än';
+
+  @override
+  String get repeaters_anyAge => 'Alla åldrar';
+
+  @override
+  String repeaters_age(int hours, int days) {
+    return '$hours tim ($days dagar)';
+  }
+
+  @override
+  String get repeaters_favoritesKept => 'Favoriter behålls.';
+
+  @override
+  String repeaters_deleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repeatrar raderade',
+      one: '1 repeater raderad',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get nav_contacts => 'Kontakter';
 
   @override
@@ -1784,6 +1834,19 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get settings_presets => 'Fördefinierade inställningar';
+
+  @override
+  String get settings_presetSaveAs => 'Spara som förinställning';
+
+  @override
+  String get settings_presetName => 'Namn';
+
+  @override
+  String get settings_presetNameTaken =>
+      'Det finns redan en förinställning med det namnet';
+
+  @override
+  String get settings_presetDelete => 'Radera förinställning';
 
   @override
   String get settings_frequency => 'Frekvens (MHz)';
@@ -3342,6 +3405,15 @@ class AppLocalizationsSv extends AppLocalizations {
   String get login_savePassword => 'Spara lösenord';
 
   @override
+  String get login_autoLogin => 'Logga in automatiskt';
+
+  @override
+  String get login_autoLoggingIn => 'Loggar in med det sparade lösenordet…';
+
+  @override
+  String get login_cancelAutoLogin => 'Avbryt automatisk inloggning';
+
+  @override
   String get login_savePasswordSubtitle =>
       'Lösenord kommer att lagras säkert på enheten.';
 
@@ -3360,6 +3432,17 @@ class AppLocalizationsSv extends AppLocalizations {
   String login_attempt(int current, int max) {
     return 'Försök $current/$max';
   }
+
+  @override
+  String repeater_loggingIn(int current, int max) {
+    return 'Loggar in… $current/$max';
+  }
+
+  @override
+  String get repeater_loggedIn => 'Inloggad';
+
+  @override
+  String get repeater_noAnswer => 'Inget svar';
 
   @override
   String login_failed(String error) {
@@ -3553,6 +3636,17 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get repeater_repeaterNameHelper => 'Visa namn för denna återupprepare';
+
+  @override
+  String get repeater_ownerInfo => 'Ägaruppgifter';
+
+  @override
+  String get repeater_ownerInfoHelper =>
+      'Vem som driver den och hur man når dem';
+
+  @override
+  String get repeater_ownerInfoUnsupported =>
+      'Kräver firmware 1.12 eller senare';
 
   @override
   String get repeater_adminPassword => 'Adminlösenord';
@@ -4720,6 +4814,29 @@ class AppLocalizationsSv extends AppLocalizations {
       'Samma väg tillbaka: ingen väg tillbaka är känd än.';
 
   @override
+  String pathTrace_pathfinderWay(int n) {
+    return 'Pathfinders väg $n';
+  }
+
+  @override
+  String pathTrace_likely(int percent) {
+    return '$percent% chans';
+  }
+
+  @override
+  String pathTrace_outByWay(int n, int count) {
+    return 'Dit via väg $n av $count';
+  }
+
+  @override
+  String pathTrace_backByWay(int n, int count) {
+    return 'Tillbaka via väg $n av $count';
+  }
+
+  @override
+  String get pathTrace_otherWays => 'Andra vägar';
+
+  @override
   String get pathTrace_trace => 'Spåra';
 
   @override
@@ -5555,7 +5672,7 @@ class AppLocalizationsSv extends AppLocalizations {
       'Misslyckades · tryck för att skicka igen';
 
   @override
-  String get chat_resendingByFlood => 'Skickar igen som översvämning';
+  String get chat_resending => 'Skickar igen';
 
   @override
   String get pathfinderHelp_title => 'Vad Pathfinder gör';
@@ -8136,17 +8253,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get pathfinder_meshTitle => 'Ett annat nät?';
 
   @override
-  String pathfinder_meshNewBody(int unknown, int heard, String graph) {
-    return '$unknown av $heard repeatrar som hörts sedan anslutningen är nya för Pathfinder-kartan ”$graph”. Starta en ny karta för det här området? Den gamla finns kvar, och du kan byta tillbaka på Pathfinder-skärmen.';
-  }
-
-  @override
   String pathfinder_meshSwitchBody(String other, String graph) {
     return 'De flesta repeatrar som hörts sedan anslutningen finns på Pathfinder-kartan ”$other”, inte ”$graph”. Byta till den?';
   }
-
-  @override
-  String get pathfinder_meshNew => 'Ny karta';
 
   @override
   String get pathfinder_meshSwitch => 'Byt';
@@ -11149,13 +11258,17 @@ class AppLocalizationsSv extends AppLocalizations {
   String get voice_quality => 'Ljudkvalitet';
 
   @override
-  String get voice_qualityStandard => 'Standard';
+  String get voice_qualityLow => 'Låg';
 
   @override
-  String get voice_qualityClearer => 'Tydligare';
+  String get voice_qualityMedium => 'Medel';
 
   @override
-  String get voice_qualityClearest => 'Tydligast';
+  String get voice_qualityHigh => 'Hög';
+
+  @override
+  String get voice_qualityDrops =>
+      'Ett längre meddelande sänks i kvalitet för att få plats';
 
   @override
   String voice_qualityPerPacket(String seconds) {
@@ -11272,6 +11385,11 @@ class AppLocalizationsSv extends AppLocalizations {
   String get voice_full => 'Meddelandet är fullt';
 
   @override
+  String voice_droppedTo(String quality) {
+    return 'Kvalitet: $quality, så att det får plats';
+  }
+
+  @override
   String voice_ready(String length, int packets) {
     String _temp0 = intl.Intl.pluralLogic(
       packets,
@@ -11331,4 +11449,37 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get repair_turnOn => 'Slå på';
+
+  @override
+  String keyClash_strip(int count) {
+    return '$count kontakter på radion har samma nyckelbörjan';
+  }
+
+  @override
+  String get keyClash_title => 'Nyckelkonflikt på radion';
+
+  @override
+  String get keyClash_risk =>
+      'Standard-DM kan hamna hos fel kontakt eller visas i fel chatt';
+
+  @override
+  String keyClash_messaged(String when) {
+    return 'Senast skickat: $when';
+  }
+
+  @override
+  String get keyClash_neverMessaged => 'Inga meddelanden skickade';
+
+  @override
+  String get keyClash_removeOthers => 'Ta bort de andra från radion';
+
+  @override
+  String keyClash_removeConfirm(String names) {
+    return 'Ta bort $names från radion? Dina chattar med dem raderas också.';
+  }
+
+  @override
+  String keyClash_with(String names) {
+    return 'Nyckelkonflikt med $names';
+  }
 }

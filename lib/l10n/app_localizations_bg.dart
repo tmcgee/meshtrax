@@ -699,6 +699,56 @@ class AppLocalizationsBg extends AppLocalizations {
   String get repeaters_title => 'Управление на повторители';
 
   @override
+  String repeaters_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count повторителя',
+      one: '1 повторител',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String repeaters_countOf(int shown, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count повторителя',
+      one: '1 повторител',
+    );
+    return '$shown от $_temp0';
+  }
+
+  @override
+  String get repeaters_deleteTitle => 'Изтриване на повторители';
+
+  @override
+  String get repeaters_olderThan => 'По-стари от';
+
+  @override
+  String get repeaters_anyAge => 'Без ограничение';
+
+  @override
+  String repeaters_age(int hours, int days) {
+    return '$hours ч ($days дни)';
+  }
+
+  @override
+  String get repeaters_favoritesKept => 'Любимите се запазват.';
+
+  @override
+  String repeaters_deleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Изтрити са $count повторителя',
+      one: 'Изтрит е 1 повторител',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get nav_contacts => 'Контакти';
 
   @override
@@ -1821,6 +1871,19 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get settings_presets => 'Предварителни настройки';
+
+  @override
+  String get settings_presetSaveAs => 'Запази като предварителна настройка';
+
+  @override
+  String get settings_presetName => 'Име';
+
+  @override
+  String get settings_presetNameTaken =>
+      'Вече има предварителна настройка с това име';
+
+  @override
+  String get settings_presetDelete => 'Изтрий предварителната настройка';
 
   @override
   String get settings_frequency => 'Честота (MHz)';
@@ -3390,6 +3453,15 @@ class AppLocalizationsBg extends AppLocalizations {
   String get login_savePassword => 'Запази парола';
 
   @override
+  String get login_autoLogin => 'Автоматичен вход';
+
+  @override
+  String get login_autoLoggingIn => 'Влизане със запазената парола…';
+
+  @override
+  String get login_cancelAutoLogin => 'Отказ от автоматичния вход';
+
+  @override
   String get login_savePasswordSubtitle =>
       'Паролата ще бъде съхранена сигурно на това устройство.';
 
@@ -3408,6 +3480,17 @@ class AppLocalizationsBg extends AppLocalizations {
   String login_attempt(int current, int max) {
     return 'Опитвате $current/$max';
   }
+
+  @override
+  String repeater_loggingIn(int current, int max) {
+    return 'Влизане… $current/$max';
+  }
+
+  @override
+  String get repeater_loggedIn => 'Влязохте';
+
+  @override
+  String get repeater_noAnswer => 'Няма отговор';
 
   @override
   String login_failed(String error) {
@@ -3604,6 +3687,16 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get repeater_repeaterNameHelper =>
       'Показване на името на този репитер';
+
+  @override
+  String get repeater_ownerInfo => 'Данни за собственика';
+
+  @override
+  String get repeater_ownerInfoHelper =>
+      'Кой го поддържа и как да се свържете с него';
+
+  @override
+  String get repeater_ownerInfoUnsupported => 'Нужен е фърмуер 1.12 или по-нов';
 
   @override
   String get repeater_adminPassword => 'Парола на администратора';
@@ -4781,6 +4874,29 @@ class AppLocalizationsBg extends AppLocalizations {
       'Обратно по същия път: още не е известен път обратно.';
 
   @override
+  String pathTrace_pathfinderWay(int n) {
+    return 'Път $n на Pathfinder';
+  }
+
+  @override
+  String pathTrace_likely(int percent) {
+    return '$percent% вероятност';
+  }
+
+  @override
+  String pathTrace_outByWay(int n, int count) {
+    return 'Натам по път $n от $count';
+  }
+
+  @override
+  String pathTrace_backByWay(int n, int count) {
+    return 'Обратно по път $n от $count';
+  }
+
+  @override
+  String get pathTrace_otherWays => 'Други пътища';
+
+  @override
   String get pathTrace_trace => 'Трасирай';
 
   @override
@@ -5615,7 +5731,7 @@ class AppLocalizationsBg extends AppLocalizations {
       'Неуспешно · докоснете, за да изпратите отново';
 
   @override
-  String get chat_resendingByFlood => 'Повторно изпращане до цялата мрежа';
+  String get chat_resending => 'Повторно изпращане';
 
   @override
   String get pathfinderHelp_title => 'Какво прави Pathfinder';
@@ -8206,17 +8322,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get pathfinder_meshTitle => 'Друга мрежа?';
 
   @override
-  String pathfinder_meshNewBody(int unknown, int heard, String graph) {
-    return '$unknown от $heard повторителя, чути след свързването, са нови за картата на Pathfinder „$graph“. Да започнете ли нова карта за този район? Старата остава и можете да се върнете към нея от екрана на Pathfinder.';
-  }
-
-  @override
   String pathfinder_meshSwitchBody(String other, String graph) {
     return 'Повечето повторители, чути след свързването, са в картата на Pathfinder „$other“, а не в „$graph“. Да превключите ли към нея?';
   }
-
-  @override
-  String get pathfinder_meshNew => 'Нова карта';
 
   @override
   String get pathfinder_meshSwitch => 'Превключи';
@@ -11234,13 +11342,17 @@ class AppLocalizationsBg extends AppLocalizations {
   String get voice_quality => 'Качество на звука';
 
   @override
-  String get voice_qualityStandard => 'Стандартно';
+  String get voice_qualityLow => 'Ниско';
 
   @override
-  String get voice_qualityClearer => 'Високо';
+  String get voice_qualityMedium => 'Средно';
 
   @override
-  String get voice_qualityClearest => 'Най-високо';
+  String get voice_qualityHigh => 'Високо';
+
+  @override
+  String get voice_qualityDrops =>
+      'По-дългото съобщение минава на по-ниско качество, за да се побере';
 
   @override
   String voice_qualityPerPacket(String seconds) {
@@ -11359,6 +11471,11 @@ class AppLocalizationsBg extends AppLocalizations {
   String get voice_full => 'Съобщението е запълнено';
 
   @override
+  String voice_droppedTo(String quality) {
+    return '$quality качество, за да се побере';
+  }
+
+  @override
   String voice_ready(String length, int packets) {
     String _temp0 = intl.Intl.pluralLogic(
       packets,
@@ -11418,4 +11535,37 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get repair_turnOn => 'Включи';
+
+  @override
+  String keyClash_strip(int count) {
+    return '$count контакта в радиото имат еднакво начало на ключа';
+  }
+
+  @override
+  String get keyClash_title => 'Конфликт на ключове в радиото';
+
+  @override
+  String get keyClash_risk =>
+      'Стандартните лични съобщения може да стигнат до грешния контакт или да се покажат в грешния чат';
+
+  @override
+  String keyClash_messaged(String when) {
+    return 'Писали сте: $when';
+  }
+
+  @override
+  String get keyClash_neverMessaged => 'Не сте писали';
+
+  @override
+  String get keyClash_removeOthers => 'Премахни останалите от радиото';
+
+  @override
+  String keyClash_removeConfirm(String names) {
+    return 'Да се премахнат ли $names от радиото? Чатовете ви с тях също се изтриват.';
+  }
+
+  @override
+  String keyClash_with(String names) {
+    return 'Конфликт на ключа с $names';
+  }
 }

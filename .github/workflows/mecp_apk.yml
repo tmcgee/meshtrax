@@ -5,9 +5,15 @@ name: MECP test builds
 # Linux (x64, arm64) and Windows (x64) zips, and an iPhone .ipa without Apple
 # signing (com.sonomamesh.meshtrax.mecp) for iDroid. Run it by hand, or push a tag
 # such as mecp-v1; a tag also publishes the files as a prerelease, with
-# docs/mecp-test-notes.md as its description.
+# docs/mecp-test-notes.md as its description. A tag, or a hand run with
+# "testflight" ticked, also uploads signed iPhone and Mac builds to TestFlight.
 on:
   workflow_dispatch:
+    inputs:
+      testflight:
+        description: Also upload the iPhone and Mac builds to TestFlight
+        type: boolean
+        default: false
   push:
     tags:
       - 'mecp-v*'
@@ -257,6 +263,120 @@ jobs:
         with:
           name: meshtrax-mecp-ios
           path: out/*.ipa
+
+  # Signed iPhone and Mac builds, uploaded to TestFlight for testers with
+  # Apple devices. Signing is done in Apple's cloud with the App Store Connect
+  # API key (Admin), so no certificate files are kept here. Nothing is
+  # submitted for App Store review. Build numbers are this workflow's run
+  # number, so each upload is higher than the last. These jobs don't hold up
+  # the prerelease.
+  testflight:
+    if: startsWith(github.ref, 'refs/tags/') || inputs.testflight
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [ios, macos]
+    env:
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Rename the app and use this team
+        run: |
+          if [ "${{ matrix.platform }}" = ios ]; then
+            p=ios/Runner.xcodeproj/project.pbxproj
+            sed -i '' 's/PRODUCT_BUNDLE_IDENTIFIER = com.vena.meshtrax;/PRODUCT_BUNDLE_IDENTIFIER = com.sonomamesh.meshtrax.mecp;/' "$p"
+            plutil -replace CFBundleDisplayName -string 'MeshTrax MECP' ios/Runner/Info.plist
+            plutil -replace CFBundleName -string 'MeshTrax MECP' ios/Runner/Info.plist
+            grep -q 'com.sonomamesh.meshtrax.mecp;' "$p"
+          else
+            p=macos/Runner.xcodeproj/project.pbxproj
+            c=macos/Runner/Configs/AppInfo.xcconfig
+            sed -i '' 's/PRODUCT_NAME = MeshTrax$/PRODUCT_NAME = MeshTrax MECP/' "$c"
+            sed -i '' 's/PRODUCT_BUNDLE_IDENTIFIER = com.vena.meshtrax$/PRODUCT_BUNDLE_IDENTIFIER = com.sonomamesh.meshtrax.mecp/' "$c"
+            grep -q 'PRODUCT_NAME = MeshTrax MECP' "$c"
+            grep -q 'com.sonomamesh.meshtrax.mecp' "$c"
+          fi
+          sed -i '' "s/DEVELOPMENT_TEAM = W79PF54N77;/DEVELOPMENT_TEAM = $TEAM_ID;/" "$p"
+          if grep -q -e 'com.vena.meshtrax;' -e 'W79PF54N77' "$p"; then exit 1; fi
+
+      - name: API key
+        env:
+          KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          printf '%s\n' "$KEY_P8" > "$RUNNER_TEMP/AuthKey_$KEY_ID.p8"
+          grep -q 'BEGIN PRIVATE KEY' "$RUNNER_TEMP/AuthKey_$KEY_ID.p8"
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Archive
+        run: |
+          version=$(grep '^version:' pubspec.yaml | sed 's/version: //; s/+.*//')
+          flutter build ${{ matrix.platform }} --release --config-only \
+            --build-name "$version" --build-number "$GITHUB_RUN_NUMBER"
+          # Apple's signing happens at upload. Signing for development here
+          # would need a registered device, so the iPhone archive is unsigned,
+          # and the Mac archive is signed ad hoc to keep its entitlements.
+          if [ "${{ matrix.platform }}" = ios ]; then
+            dest='generic/platform=iOS'
+            sign=(CODE_SIGNING_ALLOWED=NO)
+          else
+            dest='generic/platform=macOS'
+            sign=(CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO)
+          fi
+          xcodebuild archive -quiet -workspace ${{ matrix.platform }}/Runner.xcworkspace -scheme Runner \
+            -configuration Release -destination "$dest" -archivePath "$RUNNER_TEMP/MeshTrax.xcarchive" \
+            "${sign[@]}"
+
+      - name: Check the archive
+        run: |
+          a="$RUNNER_TEMP/MeshTrax.xcarchive"
+          /usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:CFBundleIdentifier' \
+            -c 'Print :ApplicationProperties:CFBundleShortVersionString' \
+            -c 'Print :ApplicationProperties:CFBundleVersion' "$a/Info.plist"
+          [ "$(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:CFBundleIdentifier' "$a/Info.plist")" = com.sonomamesh.meshtrax.mecp ]
+          # The Mac App Store requires the sandbox, and USB radios need the
+          # serial entitlement inside it, as upstream's release.sh checks.
+          if [ "${{ matrix.platform }}" = macos ]; then
+            e=$(codesign -d --entitlements - --xml "$a/Products/Applications/MeshTrax MECP.app" 2>/dev/null)
+            grep -q com.apple.security.app-sandbox <<< "$e"
+            grep -q com.apple.security.device.serial <<< "$e"
+          fi
+
+      - name: Upload to TestFlight
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyLists-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict>
+          </plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/MeshTrax.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/AuthKey_$KEY_ID.p8" \
+            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID"
+
+      - name: Remove the API key
+        if: always()
+        run: rm -f "$RUNNER_TEMP"/AuthKey_*.p8
 
   release:
     if: startsWith(github.ref, 'refs/tags/')

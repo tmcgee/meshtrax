@@ -1,8 +1,9 @@
 name: MECP test builds
 
 # Builds the MECP reading prototype as its own app, "MeshTrax MECP": an
-# Android arm64 APK (com.vena.meshtrax.mecp) that installs beside MeshTrax, and
-# Linux (x64, arm64) and Windows (x64) zips. Run it by hand, or push a tag
+# Android arm64 APK (com.vena.meshtrax.mecp) that installs beside MeshTrax,
+# Linux (x64, arm64) and Windows (x64) zips, and an iPhone .ipa without Apple
+# signing (com.sonomamesh.meshtrax.mecp) for iDroid. Run it by hand, or push a tag
 # such as mecp-v1; a tag also publishes the files as a prerelease, with
 # docs/mecp-test-notes.md as its description.
 on:
@@ -192,9 +193,74 @@ jobs:
           name: meshtrax-mecp-windows-x64
           path: out/*.zip
 
+  # Not signed by Apple, so it won't install on a real iPhone. It is for
+  # iDroid, which runs iOS inside an Android app and installs only
+  # unencrypted .ipa files. iDroid's dyld refuses unsigned code, so the app is
+  # signed ad hoc (codesign -s -), which needs no Apple account.
+  ios:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Rename the app so it installs beside MeshTrax
+        run: |
+          p=ios/Runner.xcodeproj/project.pbxproj
+          sed -i '' 's/PRODUCT_BUNDLE_IDENTIFIER = com.vena.meshtrax;/PRODUCT_BUNDLE_IDENTIFIER = com.sonomamesh.meshtrax.mecp;/' "$p"
+          sed -i '' 's/DEVELOPMENT_TEAM = W79PF54N77;/DEVELOPMENT_TEAM = "";/' "$p"
+          plutil -replace CFBundleDisplayName -string 'MeshTrax MECP' ios/Runner/Info.plist
+          plutil -replace CFBundleName -string 'MeshTrax MECP' ios/Runner/Info.plist
+          grep -q 'com.sonomamesh.meshtrax.mecp;' "$p"
+          if grep -q -e 'com.vena.meshtrax;' -e 'W79PF54N77' "$p"; then exit 1; fi
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build the iPhone app
+        run: |
+          version=$(grep '^version:' pubspec.yaml | sed 's/version: //; s/+.*//')
+          flutter build ios --release --no-codesign --build-name "$version-mecp"
+
+      - name: Sign ad hoc
+        run: |
+          app=build/ios/iphoneos/Runner.app
+          find "$app/Frameworks" -maxdepth 1 \( -name '*.framework' -o -name '*.dylib' \) \
+            -exec codesign --force --sign - --timestamp=none {} \;
+          codesign --force --sign - --timestamp=none "$app"
+          codesign --verify --deep --strict "$app"
+
+      - name: Check the app
+        run: |
+          app=build/ios/iphoneos/Runner.app
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' -c 'Print :CFBundleDisplayName' \
+            -c 'Print :CFBundleShortVersionString' "$app/Info.plist"
+          [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")" = com.sonomamesh.meshtrax.mecp ]
+          lipo -archs "$app/Runner"
+          # cryptid 0 means unencrypted, which is what iDroid needs.
+          if otool -l "$app/Runner" | grep -q 'cryptid 1'; then exit 1; fi
+
+      - name: Package the .ipa
+        run: |
+          mkdir -p out Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry "out/meshtrax-mecp-ios-unsigned-${GITHUB_REF_NAME//\//-}.ipa" Payload
+          ls -l out
+          shasum -a 256 out/*.ipa
+
+      - name: Keep the .ipa with the run
+        uses: actions/upload-artifact@v4
+        with:
+          name: meshtrax-mecp-ios
+          path: out/*.ipa
+
   release:
     if: startsWith(github.ref, 'refs/tags/')
-    needs: [apk, linux, windows]
+    needs: [apk, linux, windows, ios]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

@@ -1038,8 +1038,13 @@ class NoticeMessage extends StructuredMessage {
   @override
   String get keyword => alert ? 'Alert' : 'Notice';
 
+  /// An MECP card's type reads in the app's language, as its codes do.
   @override
-  String get summary => announcement ? headline : '$keyword: $headline';
+  String get summary {
+    if (announcement) return headline;
+    final type = mecp == null ? keyword : MecpCards.typeWord(alert: alert);
+    return '$type: $headline';
+  }
 
   @override
   String toWire() {

@@ -135,6 +135,10 @@ abstract final class MecpCards {
     return words.isEmpty ? null : words.join(' · ');
   }
 
+  /// "Alert" or "Notice" in the app's language, as the card reads it.
+  static String typeWord({required bool alert}) =>
+      alert ? _words.alert_general : _words.structured_notice;
+
   /// [minutes] as days, hours or hours and minutes.
   static String _duration(int minutes) {
     if (minutes % 1440 == 0) return '${minutes ~/ 1440} d';

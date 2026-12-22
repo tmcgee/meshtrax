@@ -235,6 +235,16 @@ void main() {
       expect(notice('MECP/2/U04 rem @es').lines[1], 'idioma es · aplicación rem');
     });
 
+    test('Spanish names the type in Spanish in the bar and notifications', () {
+      MecpCards.setLanguage('es');
+      expect(notice('MECP/2/T20 T01').summary,
+          'Aviso: SEGURIDAD: Línea eléctrica / torre caída, Carretera bloqueada');
+      expect(notice('MECP/1/M01').summary, 'Alerta: URGENTE: Lesión');
+      // Not MECP: as MeshTrax reads it.
+      expect(StructuredMessage.parse('Notice: Road closed')!.summary,
+          'Notice: Road closed');
+    });
+
     test('a language without a pack reads in English', () {
       MecpCards.setLanguage('ko');
       expect(notice('MECP/3/C08 L02').lines.first,

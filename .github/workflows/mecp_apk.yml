@@ -270,9 +270,11 @@ jobs:
   # submitted for App Store review. Build numbers are this workflow's run
   # number, so each upload is higher than the last. These jobs don't hold up
   # the prerelease.
+  # On macos-15 because macos-latest had no free runners. Its default Xcode is
+  # 16.4, and Apple only accepts uploads built with Xcode 26 or later.
   testflight:
     if: startsWith(github.ref, 'refs/tags/') || inputs.testflight
-    runs-on: macos-latest
+    runs-on: macos-15
     strategy:
       fail-fast: false
       matrix:
@@ -284,6 +286,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Select Xcode 26.3
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.3.app
+          xcodebuild -version
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2

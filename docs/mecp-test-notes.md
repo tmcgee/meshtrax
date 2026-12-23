@@ -76,6 +76,7 @@ MECP times have no date or time zone, so `@1000` means 10:00 on the sender's clo
 
 ## Known limits
 
+- This test focuses on English and Spanish. MECP wording in other languages is included but hasn't been reviewed.
 - Code meanings, severities and categories follow the app's language in German, Spanish, French, Italian, Japanese, Dutch, Polish, Portuguese, Russian, Slovak, Swedish, Ukrainian and Chinese, from MECP's own language packs. Bulgarian, Hungarian, Korean and Slovenian have no MECP pack yet and read in English.
 - The words for people, ETA, time, callsign, language and app on cards are in Spanish and English; other languages read them in English for now.
 - Messages are sent once, like any MeshTrax message. There are no automatic retries or repeating beacons.

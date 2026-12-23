@@ -41,7 +41,8 @@ class MecpInfo {
 /// - A drill or test (any D code) is never an SOS, whatever its severity: it
 ///   is a test card. D01 and D02 notify; D03 and D05 don't.
 /// - D04 (sent in error) and B03 (I am OK) cancel the sender's earlier MECP
-///   card, an SOS or an alert. B03 notifies, D04 doesn't.
+///   card, an SOS or an alert. B03 notifies, D04 doesn't. B03 in a drill is
+///   part of the drill and cancels nothing.
 ///
 /// Alerts and notices pin for [life] at most. All of a sender's MECP alerts
 /// and notices share [alertId], so the newest replaces the older ones.
@@ -94,14 +95,18 @@ abstract final class MecpCards {
     return decoded.valid && decoded.severity != null ? decoded : null;
   }
 
-  /// Whether [text] cancels its sender's MECP cards: B03 or D04.
+  /// Whether [text] cancels its sender's MECP cards: D04, or B03 outside a
+  /// drill.
   static bool isCancel(String text) {
     final d = decode(StructuredMessage.stripMarkup(text));
     return d != null && _cancels(d.codes);
   }
 
   static bool _cancels(List<String> codes) =>
-      codes.contains('B03') || codes.contains('D04');
+      codes.contains('D04') || (codes.contains('B03') && !_isDrill(codes));
+
+  static bool _isDrill(List<String> codes) =>
+      codes.any((c) => c.startsWith('D'));
 
   /// A reply: led by an R code, or with R01 (an ACK, which repeats the
   /// codes it acknowledges), or only R codes and B02.
@@ -188,13 +193,15 @@ abstract final class MecpCards {
           ),
         );
 
-    if (codes.contains('D04')) {
-      return notice(alert: false, notifies: false, pins: false, act: AlertAct.cancel);
+    if (_cancels(codes)) {
+      return notice(
+        alert: false,
+        notifies: !codes.contains('D04'),
+        pins: false,
+        act: AlertAct.cancel,
+      );
     }
-    if (codes.contains('B03')) {
-      return notice(alert: false, notifies: true, pins: false, act: AlertAct.cancel);
-    }
-    if (codes.any((c) => c.startsWith('D'))) {
+    if (_isDrill(codes)) {
       return notice(
         alert: severity <= 1,
         notifies: codes.contains('D01') || codes.contains('D02'),

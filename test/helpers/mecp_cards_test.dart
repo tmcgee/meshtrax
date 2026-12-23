@@ -104,6 +104,16 @@ void main() {
       }
     });
 
+    test('a drill with B03 is a drill and cancels nothing', () {
+      for (final code in ['D01', 'D02', 'D03', 'D05']) {
+        final n = notice('MECP/0/$code B03');
+        expect(n.act, AlertAct.test, reason: code);
+        expect(n.alertId, isNull, reason: code);
+        expect(n.notifies, code == 'D01' || code == 'D02', reason: code);
+        expect(SosMessage.isCancel('MECP/0/$code B03'), isFalse, reason: code);
+      }
+    });
+
     test('D04 and B03 cancel; B03 notifies, D04 does not', () {
       final d04 = notice('MECP/3/D04');
       expect(d04.act, AlertAct.cancel);

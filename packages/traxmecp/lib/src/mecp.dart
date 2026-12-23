@@ -14,8 +14,6 @@ const String prefix = 'MECP/';
 
 /// Warning and error identifiers.
 abstract final class Warnings {
-  static const missingPrefix = 'missing_prefix';
-  static const malformed = 'malformed';
   static const invalidSeverity = 'invalid_severity';
   static const invalidCode = 'invalid_code';
   static const invalidFreetext = 'invalid_freetext';
@@ -68,10 +66,6 @@ class Decoded {
   bool valid = false;
   int? severity;
   final List<String> codes = [];
-  bool isDrill = false;
-
-  /// The freetext after the codes, or null when there is none.
-  String? freetext;
   final Extracted extracted = Extracted();
   Decoded(this.raw);
 }
@@ -82,13 +76,6 @@ class Encoded {
   final bool overLimit;
   final List<String> warnings;
   const Encoded(this.message, this.byteLength, this.overLimit, this.warnings);
-}
-
-class Validation {
-  final bool valid;
-  final List<String> errors;
-  final List<String> warnings;
-  const Validation(this.valid, this.errors, this.warnings);
 }
 
 // ---------------------------------------------------------------------------
@@ -372,13 +359,7 @@ _Decoding? _decodeClaims(String input) {
   return _Decoding(env[1]!, codes, t, claims, claimed);
 }
 
-bool isMecp(String s) => _messageRe.hasMatch(_stripLineEnding(s));
-
 bool isCode(String t) => RegExp(r'^[A-Z][0-9]{2}$').hasMatch(t);
-
-bool isBeacon(List<String> codes) => codes.contains('B01');
-bool isBeaconAck(List<String> codes) => codes.contains('B02');
-bool isBeaconCancel(List<String> codes) => codes.contains('B03');
 
 /// Decodes [s] (§6.1). A string that is not an MECP message comes back with
 /// `valid` false and nothing else set.
@@ -389,8 +370,6 @@ Decoded decode(String s) {
   d.valid = true;
   d.severity = int.parse(r.severity);
   d.codes.addAll(r.codes);
-  d.isDrill = r.codes.contains('D01') || r.codes.contains('D02');
-  d.freetext = r.freetext.isEmpty ? null : r.freetext;
   final x = d.extracted;
   for (final c in r.claims) {
     switch (c.name) {
@@ -493,7 +472,7 @@ String? canonical(String s) {
 }
 
 // ---------------------------------------------------------------------------
-// Encode and validate
+// Encode
 
 int _utf8Length(String s) {
   var n = 0;
@@ -519,18 +498,4 @@ Encoded encode(int severity, List<String> codes, [String? freetext]) {
   final over = byteLength > maxMessageBytes;
   if (over) warnings.add(Warnings.overLimit);
   return Encoded(message, byteLength, over, warnings);
-}
-
-/// Whether [s] is a conforming MECP message (§6.1 "Wire"). A well-formed
-/// message over 200 bytes still decodes, so it is valid with a warning.
-Validation validate(String s) {
-  if (!s.startsWith(prefix)) {
-    return const Validation(false, [Warnings.missingPrefix], []);
-  }
-  if (!_messageRe.hasMatch(s)) {
-    return const Validation(false, [Warnings.malformed], []);
-  }
-  final warnings = <String>[];
-  if (_utf8Length(s) > maxMessageBytes) warnings.add(Warnings.overLimit);
-  return Validation(true, const [], warnings);
 }

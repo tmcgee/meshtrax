@@ -1,8 +1,8 @@
-Test build of MeshTrax for Android, Linux and Windows, with MECP (Mesh Emergency Communication Protocol) messages. Not an official MeshTrax release.
+Test build of MeshTrax for Android, iPhone, Mac, Linux and Windows, with MECP (Mesh Emergency Communication Protocol) messages. Not an official MeshTrax release.
 
 ## Install
 
-Pick the file for your device from the assets below. Connect to your radio as you would with MeshTrax. Close regular MeshTrax first, since only one app can use the radio at a time.
+For Android, Linux and Windows, pick the file for your device from the assets below. iPhone and Mac use TestFlight. Connect to your radio as you would with MeshTrax. Close regular MeshTrax first, since only one app can use the radio at a time.
 
 ### Android
 
@@ -19,6 +19,13 @@ Pick the file for your device from the assets below. Connect to your radio as yo
 
 - Download `meshtrax-mecp-windows-x64-TAG.zip`, unzip it into a folder of its own, and run `meshtrax.exe`.
 - The build isn't signed, so Windows may say it protected your PC. Click **More info**, then **Run anyway**.
+
+### iPhone and Mac
+
+- Install through Apple's TestFlight app, not from the assets below. You need an invitation: ask the person who told you about this build.
+- Needs iOS 16.4 or macOS 12, or newer.
+- It installs beside regular MeshTrax as **MeshTrax MECP**, with its own settings and messages.
+- `meshtrax-mecp-ios-unsigned-TAG.ipa` is only for iDroid, which runs iPhone apps on Android. It won't install on a real iPhone.
 
 ### Desktop: shared messages
 

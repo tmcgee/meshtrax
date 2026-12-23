@@ -64,6 +64,7 @@ import '../widgets/composer_attach_tray.dart';
 import '../widgets/paste_conversion_bar.dart';
 import '../widgets/pinned_messages_bar.dart';
 import '../widgets/room_announcement_dialog.dart';
+import '../widgets/mecp_chat.dart';
 import '../widgets/structured_message_card.dart';
 import '../widgets/structured_message_dialogs.dart';
 import 'drawing_compose_screen.dart';
@@ -851,8 +852,10 @@ class _ChatScreenState extends State<ChatScreen> with RouteAware {
 
   @override
   Widget build(BuildContext context) {
-    return NotificationListener<MecpReplyNotification>(
-      onNotification: _onMecpReply,
+    return MecpReplyListener(
+      maxBytes: () =>
+          _isRoom ? maxRoomMessageBytes() : maxContactMessageBytes(),
+      insert: _insertComposerText,
       child: Scaffold(
       backgroundColor: ChatColors.isLight(context) ? ChatColors.background : null,
       appBar: AppBar(
@@ -1994,20 +1997,6 @@ class _ChatScreenState extends State<ChatScreen> with RouteAware {
     setState(() => _trayOpen = false);
   }
 
-  /// Reply on an MECP card: the MECP composer, starting from that line.
-  bool _onMecpReply(MecpReplyNotification reply) {
-    final connector = context.read<MeshCoreConnector>();
-    _runTile(
-      () => StructuredMessageDialogs.mecpMessage(
-        context,
-        connector,
-        maxBytes: _isRoom ? maxRoomMessageBytes() : maxContactMessageBytes(),
-        replyTo: reply.line,
-      ),
-    );
-    return true;
-  }
-
   Future<void> _runTile(Future<String?> Function() build) async {
     final wire = await build();
     if (!mounted || wire == null) return;
@@ -2057,17 +2046,7 @@ class _ChatScreenState extends State<ChatScreen> with RouteAware {
         ),
         // MECP (docs/message-format.md, "MECP"), while its setting is on.
         if (MecpCards.enabled)
-          AttachTile(
-            icon: Icons.emergency_outlined,
-            label: l10n.tray_mecp,
-            onTap: () => _runTile(
-              () => StructuredMessageDialogs.mecpMessage(
-                context,
-                connector,
-                maxBytes: maxBytes,
-              ),
-            ),
-          ),
+          mecpTile(context, maxBytes: maxBytes, insert: _insertComposerText),
         AttachTile(
           icon: Icons.event,
           label: l10n.tray_event,

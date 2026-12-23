@@ -342,8 +342,6 @@ class StructuredMessageCard extends StatelessWidget {
         RepeaterStatusMessage() => Icons.battery_charging_full,
       };
 
-  /// An MECP alert's or notice's icon, by its category letter; null for a
-  /// letter MECP doesn't have. An SOS keeps its own.
   /// Reply, on someone else's MECP card that isn't a reply or a cancel.
   _Action? _mecpReply(BuildContext context, MecpInfo? info) {
     if (info == null || isOutgoing) return null;
@@ -357,6 +355,8 @@ class StructuredMessageCard extends StatelessWidget {
     );
   }
 
+  /// An MECP alert's or notice's icon, by its category letter; null for a
+  /// letter MECP doesn't have. An SOS keeps its own.
   static IconData? mecpIcon(String category) => switch (category) {
         'M' => Icons.medical_services,
         'T' => Icons.landslide,

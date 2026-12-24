@@ -25,7 +25,7 @@ For Android, Linux and Windows, pick the file for your device from the assets be
 - Install through Apple's TestFlight app, not from the assets below. You need an invitation: ask the person who told you about this build.
 - Needs iOS 16.4 or macOS 12, or newer.
 - It installs beside regular MeshTrax as **MeshTrax MECP**, with its own settings and messages.
-- `meshtrax-mecp-ios-unsigned-TAG.ipa` is only for iDroid, which runs iPhone apps on Android. It won't install on a real iPhone.
+- If the assets include `meshtrax-mecp-ios-unsigned-TAG.ipa`, it is only for iDroid, which runs iPhone apps on Android. It won't install on a real iPhone.
 
 ### Desktop: shared messages
 

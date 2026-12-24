@@ -391,9 +391,10 @@ jobs:
         if: always()
         run: rm -f "$RUNNER_TEMP"/AuthKey_*.p8
 
+  # Doesn't wait for ios, which can go without a Mac: ios_release adds it.
   release:
     if: startsWith(github.ref, 'refs/tags/')
-    needs: [apk, linux, windows, ios]
+    needs: [apk, linux, windows]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -415,3 +416,22 @@ jobs:
             --title "MeshTrax MECP $GITHUB_REF_NAME" \
             --prerelease \
             --notes-file notes.md
+
+  # Adds the iDroid .ipa to the prerelease once both are done. If ios found no
+  # Mac, "Re-run failed jobs" builds the .ipa and adds it later.
+  ios_release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [release, ios]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Collect the .ipa
+        uses: actions/download-artifact@v4
+        with:
+          name: meshtrax-mecp-ios
+          path: out
+
+      - name: Add it to the prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release upload "$GITHUB_REF_NAME" out/*.ipa --clobber

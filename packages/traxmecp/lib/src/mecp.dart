@@ -6,6 +6,8 @@
 /// (https://github.com/mecp-org/MECP/tree/v1.6.1/freetext).
 library;
 
+import 'dart:math' as math;
+
 /// The protocol version whose conformance vectors this decoder passes.
 const String protocolVersion = '1.6.1';
 
@@ -244,16 +246,23 @@ String _asciiLower(String s) => String.fromCharCodes(
 String _asciiUpper(String s) => String.fromCharCodes(
     s.codeUnits.map((c) => c >= 0x61 && c <= 0x7A ? c - 0x20 : c));
 
+/// The largest count or duration read: MECP sets no limit, and int.parse
+/// throws past 64 bits.
+const _maxNumber = 0x7FFFFFFF;
+
+int _parseNumber(String digits) =>
+    math.min(int.tryParse(digits) ?? _maxNumber, _maxNumber);
+
 int _toMinutes(String kind, _M m) {
-  final a = int.parse(m.g[1]!);
-  final b = m.g[2] != null && kind == 'hm' ? int.parse(m.g[2]!) : 0;
+  final a = _parseNumber(m.g[1]!);
+  final b = m.g[2] != null && kind == 'hm' ? _parseNumber(m.g[2]!) : 0;
   switch (kind) {
     case 'hm':
-      return a * 60 + b;
+      return math.min(a * 60 + b, _maxNumber);
     case 'h':
-      return a * 60;
+      return math.min(a * 60, _maxNumber);
     case 'd':
-      return a * 1440;
+      return math.min(a * 1440, _maxNumber);
     default:
       return a;
   }
@@ -308,7 +317,7 @@ _Claim? _decodeConvention(String name, String t, List<String> codes, Set<int> cl
         return true;
       });
       if (m == null) return null;
-      return _Claim(name, m, int.parse(m.g[1]!));
+      return _Claim(name, m, _parseNumber(m.g[1]!));
     case 'duration':
       if (!codes.contains('R03')) return null;
       _M? best;

@@ -75,4 +75,20 @@ void main() {
       });
     }
   });
+
+  test('a number too large to parse is capped', () {
+    const cap = 0x7FFFFFFF;
+    const huge = '99999999999999999999';
+    expect(mecp.decode('MECP/1/S01 ${huge}pax').extracted.pax, cap);
+    for (final eta in [
+      '${huge}min',
+      '${huge}h',
+      '${huge}h5min',
+      '1h${huge}min',
+      '${huge}d',
+      huge,
+    ]) {
+      expect(mecp.decode('MECP/2/R03 $eta').extracted.duration, cap, reason: eta);
+    }
+  });
 }

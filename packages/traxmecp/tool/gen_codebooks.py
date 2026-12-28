@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes lib/src/mecp_codebooks.dart from the MECP language packs.
 
-Usage: python3 tool/gen_codebooks.py <MECP checkout>/languages v1.5.0
+Usage: python3 tool/gen_codebooks.py <MECP checkout>/languages v1.6.1
 
 English stays in lib/src/mecp_codebook_en.dart. Every other pack listed in LANGUAGES
 becomes one const Codebook. Only the layout changes, JSON to Dart; the packs

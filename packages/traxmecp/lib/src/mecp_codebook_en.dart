@@ -1,4 +1,4 @@
-// GENERATED from MECP v1.5.0 languages/en.json. Do not edit by hand.
+// GENERATED from MECP v1.6.1 languages/en.json. Do not edit by hand.
 //
 // The MECP English language pack, (c) the MECP contributors,
 // https://github.com/mecp-org/MECP, licensed CC BY 4.0
@@ -100,6 +100,9 @@ const Map<String, String> codeMeanings = {
   'C06': 'What is status',
   'C07': 'Can you reach',
   'C08': 'Rendezvous at',
+  'C09': 'Send police',
+  'C10': 'Send firefighters',
+  'C11': 'Send ambulance',
   'R01': 'Acknowledged',
   'R02': 'Help coming',
   'R03': 'ETA [time]',
@@ -107,10 +110,13 @@ const Map<String, String> codeMeanings = {
   'R05': 'Redirecting to',
   'R06': 'Stand by',
   'R07': 'Situation resolved / all clear',
+  'R08': 'Police coming',
+  'R09': 'Firefighters coming',
+  'R10': 'Ambulance coming',
   'D01': 'This is a drill',
   'D02': 'This is a test',
   'D03': 'End of drill',
-  'D04': 'Ignore previous — sent in error',
+  'D04': 'Ignore previous, sent in error',
   'D05': 'End of test',
   'L01': 'Beer / drinks',
   'L02': 'Coffee',
@@ -133,7 +139,7 @@ const Map<String, String> codeMeanings = {
   'L19': 'Festival / event here',
   'L20': 'Node test / ping',
   'X01': 'Dangerous person / threat nearby',
-  'X02': 'Area unsafe — avoid',
+  'X02': 'Area unsafe, avoid',
   'X03': 'Gunfire / explosions heard',
   'X04': 'Civil unrest / crowd danger',
   'X05': 'Theft / looting reported',
@@ -147,9 +153,9 @@ const Map<String, String> codeMeanings = {
   'H06': 'Have tools / equipment',
   'H07': 'Have shelter / space for [N]pax',
   'H08': 'Have transport / vehicle',
-  'B01': 'Automated distress beacon active — sender may be unresponsive',
-  'B02': 'Beacon acknowledged — reduce transmission rate',
-  'B03': 'Cancel beacon — I am OK',
+  'B01': 'Automated distress beacon active, sender may be unresponsive',
+  'B02': 'Beacon acknowledged, reduce transmission rate',
+  'B03': 'Cancel beacon, I am OK',
 };
 
 /// Shown for a code the codebook doesn't have.

@@ -4,10 +4,10 @@ import 'dart:io';
 import 'package:traxmecp/traxmecp.dart' as mecp;
 import 'package:test/test.dart';
 
-// MECP v1.5.0 freetext conformance suite, pinned from
-// https://github.com/mecp-org/MECP/tree/v1.5.0/freetext (CC0).
-List<dynamic> _load(String name) =>
-    jsonDecode(File('test/mecp-v1.5.0/$name').readAsStringSync()) as List<dynamic>;
+// MECP v1.6.1 freetext conformance suite, pinned from
+// https://github.com/mecp-org/MECP/tree/v1.6.1/freetext (CC0).
+final _cases = jsonDecode(File('test/mecp-v1.6.1/tests.json').readAsStringSync())
+    as List<dynamic>;
 
 /// Every convention value decoded, keyed as in tests.json, or null when the
 /// input is not an MECP message.
@@ -41,26 +41,36 @@ Map<String, Object?>? expected(Object? e) {
 
 void main() {
   test('pinned suite is v${mecp.protocolVersion}', () {
-    final manifest = jsonDecode(File('test/mecp-v1.5.0/manifest.json').readAsStringSync());
+    final manifest = jsonDecode(File('test/mecp-v1.6.1/manifest.json').readAsStringSync());
     expect(manifest['protocolVersion'], mecp.protocolVersion);
   });
 
-  group('decode (tests.json)', () {
-    for (final c in _load('tests.json')) {
+  group('decode', () {
+    for (final c in _cases) {
       test(c['title'], () {
-        expect(decodedJson(c['input'] as String), equals(expected(c['expect'])));
+        final input = c['input'] as String;
+        expect(decodedJson(input), equals(expected(c['expect'])));
+        final message = c['message'] as Map?;
+        final d = mecp.decode(input);
+        expect(d.valid, message != null);
+        if (message == null) return;
+        expect(d.severity, message['severity']);
+        expect(d.codes, message['codes']);
       });
     }
   });
 
-  group('canonical (canonical.json)', () {
-    for (final c in _load('canonical.json')) {
+  group('canonical', () {
+    for (final c in _cases) {
       test(c['title'], () {
         final input = c['input'] as String;
         final want = c['canonical'] as String?;
         expect(mecp.canonical(input), want);
         if (want == null) return;
-        expect(decodedJson(want), equals(decodedJson(input)), reason: 'decodes like the input');
+        // The canonical form rounds a position to 6 decimals (§6.6).
+        final from = decodedJson(input)!..remove('gps');
+        final to = decodedJson(want)!..remove('gps');
+        expect(to, equals(from), reason: 'decodes like the input');
         expect(mecp.canonical(want), want, reason: 'stable on re-encode');
       });
     }

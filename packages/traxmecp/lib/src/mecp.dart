@@ -1,13 +1,13 @@
 /// MECP (Mesh Emergency Communication Protocol) encoder/decoder.
 ///
-/// Implements the MECP v1.5.0 wire format: SPEC.md §6.1 (message, freetext
+/// Implements the MECP v1.6.1 wire format: SPEC.md §6.1 (message, freetext
 /// conventions, boundaries, claim order, Additional Validation) and §6.6
-/// (canonical form), as checked by the v1.5.0 freetext conformance suite
-/// (https://github.com/mecp-org/MECP/tree/v1.5.0/freetext).
+/// (canonical form), as checked by the v1.6.1 freetext conformance suite
+/// (https://github.com/mecp-org/MECP/tree/v1.6.1/freetext).
 library;
 
 /// The protocol version whose conformance vectors this decoder passes.
-const String protocolVersion = '1.5.0';
+const String protocolVersion = '1.6.1';
 
 const int maxMessageBytes = 200;
 const String prefix = 'MECP/';
@@ -62,7 +62,7 @@ class Extracted {
 class Decoded {
   final String raw;
 
-  /// True when [raw] matches the §6.1 message pattern.
+  /// True when [raw] matches the §6.1 decode pattern.
   bool valid = false;
   int? severity;
   final List<String> codes = [];
@@ -83,9 +83,21 @@ class Encoded {
 // boundary and forbidden character is in the BMP, so one code point is one
 // code unit wherever these patterns look.
 
+/// What an encoder may write: single spaces, none trailing.
 const _messagePattern =
     r'^MECP/([0-3])/([A-Z][0-9]{2}(?: [A-Z][0-9]{2})*)(?: ([^ \t\n\f\r\u0085\u2028\u2029](?:[^\n\f\r\u0085\u2028\u2029]*[^ \t\n\f\r\u0085\u2028\u2029])?))?$';
 final _messageRe = RegExp(_messagePattern);
+
+/// The whitespace of §6.6, any run of which a decoder reads as one separator.
+const _space = r'\t \u00A0\u1680\u2000-\u200A\u202F\u205F\u3000';
+const _break = r'\n\f\r\u0085\u2028\u2029';
+final _spaceRun = RegExp('[$_space]+');
+final _trailingSpace = RegExp('[$_space]+\$');
+
+/// What a decoder must read, once the line ending and trailing whitespace
+/// are gone.
+final _decodeRe = RegExp('^MECP/([0-3])/([A-Z][0-9]{2}(?:[$_space]+[A-Z][0-9]{2})*)'
+    '(?:[$_space]+([^$_space$_break](?:[^$_break]*[^$_space$_break])?))?\$');
 
 /// Boundary class B (§6.1 rule 4).
 const _b = r'[\t\n\f\r ,.;:!?'
@@ -164,8 +176,15 @@ final _durations = [
 
 /// First match of [p] that does not overlap [claimed] and passes [check]
 /// (§6.1 rules 5–7). The search runs on the freetext from `pos`, so `^`
-/// anchors there, and resumes after a failed token.
-_M? _first(_P p, String t, Set<int> claimed, [bool Function(_M)? check]) {
+/// anchors there, and resumes after a failed token. [check] also gets the
+/// freetext with every claimed character as a space, for looking around the
+/// match (§6.1 rule 6).
+_M? _first(_P p, String t, Set<int> claimed,
+    [bool Function(_M, String unclaimed)? check]) {
+  final unclaimed = check == null || claimed.isEmpty
+      ? t
+      : [for (var i = 0; i < t.length; i++) claimed.contains(i) ? ' ' : t[i]]
+          .join();
   var pos = 0;
   while (pos <= t.length) {
     final slice = t.substring(pos);
@@ -189,7 +208,7 @@ _M? _first(_P p, String t, Set<int> claimed, [bool Function(_M)? check]) {
         break;
       }
     }
-    if (overlaps || (check != null && !check(r))) {
+    if (overlaps || (check != null && !check(r, unclaimed))) {
       pos = resume;
       continue;
     }
@@ -255,7 +274,7 @@ _Claim? _decodeConvention(String name, String t, List<String> codes, Set<int> cl
       if (m == null || m.abs != 0) return null;
       return _Claim(name, m, m.g[1]!);
     case 'gps':
-      final m = _first(_gps, t, claimed, (m) {
+      final m = _first(_gps, t, claimed, (m, _) {
         final lat = double.parse(m.g[1]!);
         final lon = double.parse(m.g[2]!);
         return lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180;
@@ -271,16 +290,16 @@ _Claim? _decodeConvention(String name, String t, List<String> codes, Set<int> cl
       if (m == null) return null;
       return _Claim(name, m, _asciiLower(m.g[1]!).replaceAll('_', '-'));
     case 'callsign':
-      final m = _first(_callsign, t, claimed, (m) => m.g[1]!.length <= 12);
+      final m = _first(_callsign, t, claimed, (m, _) => m.g[1]!.length <= 12);
       if (m == null) return null;
       return _Claim(name, m, _asciiUpper(m.g[1]!));
     case 'reference':
       final m = _first(_reference, t, claimed,
-          (m) => _referenceEncode.hasMatch(_normaliseReference(m.g[1]!)));
+          (m, _) => _referenceEncode.hasMatch(_normaliseReference(m.g[1]!)));
       if (m == null) return null;
       return _Claim(name, m, _normaliseReference(m.g[1]!));
     case 'pax':
-      final m = _first(_pax, t, claimed, (m) {
+      final m = _first(_pax, t, claimed, (m, t) {
         // The guards apply to the whole number, leading zeros included.
         final numberStart = m.lo;
         final number = t.substring(numberStart, m.g1Start + m.g[1]!.length);
@@ -298,7 +317,7 @@ _Claim? _decodeConvention(String name, String t, List<String> codes, Set<int> cl
         final kind = _durationKinds[i];
         // The bare number is a fallback, used only when no unit-bearing value matches.
         if (best != null && kind == 'bare') continue;
-        final m = _first(_durations[i], t, claimed, (m) {
+        final m = _first(_durations[i], t, claimed, (m, t) {
           if (_toMinutes(kind, m) < 1) return false;
           if (_isColonClockMinutes(t, m.g1Start, m.g[1]!)) return false;
           if (kind == 'bare') {
@@ -342,9 +361,10 @@ class _Decoding {
 }
 
 _Decoding? _decodeClaims(String input) {
-  final env = _messageRe.firstMatch(_stripLineEnding(input));
+  final env = _decodeRe
+      .firstMatch(_stripLineEnding(input).replaceFirst(_trailingSpace, ''));
   if (env == null) return null;
-  final codes = env[2]!.split(' ');
+  final codes = env[2]!.split(_spaceRun);
   final t = env[3] ?? '';
   final claims = <_Claim>[];
   final claimed = <int>{};
@@ -449,9 +469,6 @@ String _canonicalConvention(_Claim c, String t) {
   }
 }
 
-final _spaceRun =
-    RegExp('[\\t \\u00A0\\u1680\\u2000-\\u200A\\u202F\\u205F\\u3000]+');
-
 /// The §6.6 canonical form of [s], or null if it is not an MECP message.
 String? canonical(String s) {
   final r = _decodeClaims(s);
@@ -484,7 +501,7 @@ int _utf8Length(String s) {
 
 /// Builds `MECP/<severity>/<codes> [freetext]`. The result is transmittable
 /// only when [Encoded.warnings] is empty: a message over 200 UTF-8 bytes, or
-/// one that does not match the §6.1 message pattern, MUST NOT be sent.
+/// one that does not match the §6.1 encode pattern, MUST NOT be sent.
 Encoded encode(int severity, List<String> codes, [String? freetext]) {
   final warnings = <String>[];
   if (severity < 0 || severity > 3) warnings.add(Warnings.invalidSeverity);

@@ -601,7 +601,7 @@ SOS cancelled
 ## MECP
 
 MeshTrax reads MECP, the Mesh Emergency Communication Protocol
-(https://github.com/mecp-org/MECP, v1.5.0): a line such as
+(https://github.com/mecp-org/MECP, v1.6.1): a line such as
 `MECP/0/M01 M07 39.1234,-104.5678 2pax`. Settings, Messaging,
 Compose/expand MECP messages (off by default) turns it on; while it is off,
 the lines are plain text, and the + menu has no MECP tile. Every card shows the line as

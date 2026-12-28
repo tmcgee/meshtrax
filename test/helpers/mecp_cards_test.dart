@@ -70,6 +70,22 @@ void main() {
       expect(notice('MECP/1/C01 R03 45min').mecp!.pins, isTrue);
     });
 
+    test('extra spaces between the parts still make an alert', () {
+      final n = notice('MECP/0/B01  help');
+      expect(n.isAlert, isTrue);
+      expect(n.mecp!.pins, isTrue);
+      expect(n.lines.last, 'MECP/0/B01  help');
+    });
+
+    test('police, fire and ambulance: a request alerts, a reply never does', () {
+      expect(notice('MECP/1/C09').headline, 'URGENT: Send police');
+      expect(notice('MECP/1/C11').isAlert, isTrue);
+      for (final line in ['MECP/0/R08', 'MECP/0/R09', 'MECP/0/R10']) {
+        expect(notice(line).isAlert, isFalse, reason: line);
+        expect(notice(line).mecp!.pins, isFalse, reason: line);
+      }
+    });
+
     test('a reply is offered to a line, never to a reply or a cancel', () {
       MecpInfo info(String line) => notice(line).mecp!;
       expect(MecpCards.replyTarget(info('MECP/0/M01'))!.codes, ['M01']);

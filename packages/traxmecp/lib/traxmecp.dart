@@ -1,4 +1,4 @@
-/// MECP (Mesh Emergency Communication Protocol) v1.5.0 for MeshTrax:
+/// MECP (Mesh Emergency Communication Protocol) v1.6.1 for MeshTrax:
 /// the decoder, encoder and validator, and MECP's language packs.
 library;
 

@@ -357,7 +357,7 @@ longer message fits. Base64 writes the squeezed bytes as plain characters.
 MeshTrax decodes any message that starts with `s:` followed by Base64 SMAZ
 data (the meshcore-open format). It sends one only when **SMAZ compression**
 is switched on for that channel or contact, and only when the result is
-shorter than the plain text. GIFs, cards and drawings are never
+shorter than the plain text. GIFs, cards, drawings and MECP lines are never
 compressed. Apps that don't know the format show the raw `s:` text, so
 only switch it on when everyone in the conversation uses an app that
 reads it.

@@ -11023,6 +11023,7 @@ final frame = buildRepeaterDiscoveryFrame(tag);
     final isStructuredPayload =
         GifHelper.parseGif(trimmed) != null ||
         StructuredMessage.hasPrefix(trimmed) ||
+        MecpCards.isLine(trimmed) ||
         trimmed.startsWith('V1|');
     if (!isStructuredPayload && isContactSmazEnabled(contact.publicKeyHex)) {
       return Smaz.encodeIfSmaller(text);
@@ -11034,7 +11035,8 @@ final frame = buildRepeaterDiscoveryFrame(tag);
     final trimmed = text.trim();
     final isStructuredPayload =
         GifHelper.parseGif(trimmed) != null ||
-        StructuredMessage.hasPrefix(trimmed);
+        StructuredMessage.hasPrefix(trimmed) ||
+        MecpCards.isLine(trimmed);
     if (!isStructuredPayload && isChannelSmazEnabled(channelIndex)) {
       return Smaz.encodeIfSmaller(text);
     }

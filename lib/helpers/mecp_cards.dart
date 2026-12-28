@@ -95,6 +95,11 @@ abstract final class MecpCards {
     return decoded.valid && decoded.severity != null ? decoded : null;
   }
 
+  /// Whether [text] is an MECP line, cards on or off, used to keep it out of
+  /// SMAZ compression so other apps can read it.
+  static bool isLine(String text) =>
+      StructuredMessage.stripMarkup(text).startsWith(mecp.prefix);
+
   /// Whether [text] cancels its sender's MECP cards: D04, or B03 outside a
   /// drill.
   static bool isCancel(String text) {

@@ -27,6 +27,14 @@ class _MecpComposer extends StatefulWidget {
 class _MecpComposerState extends State<_MecpComposer> {
   static final _categories = MecpCards.book.categoryNames.keys.toList();
 
+  /// (dark theme, light theme) colour of each severity, from the MECP spec.
+  static const _severityColors = {
+    0: (Color(0xFFFF8A80), Color(0xFFC62828)),
+    1: (Color(0xFFFFB74D), Color(0xFFEF6C00)),
+    2: (Color(0xFFFFC24D), Color(0xFFF2A900)),
+    3: (Color(0xFF90CAF9), Color(0xFF1565C0)),
+  };
+
   final _text = TextEditingController();
   int? _severity;
   String? _category;
@@ -145,6 +153,14 @@ class _MecpComposerState extends State<_MecpComposer> {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final severityColors = _severityColors[_severity];
+    final chosen = severityColors == null
+        ? null
+        : StructuredPalette.forAccents(
+            severityColors,
+            Theme.of(context).brightness,
+          );
+    final wide = MediaQuery.sizeOf(context).width >= 600;
     final line = _line();
     final bytes = _bytes(line);
     final over = bytes > _limit;
@@ -208,6 +224,10 @@ class _MecpComposerState extends State<_MecpComposer> {
                       selected: {?_severity},
                       emptySelectionAllowed: true,
                       showSelectedIcon: false,
+                      style: SegmentedButton.styleFrom(
+                        selectedBackgroundColor: chosen?.accent,
+                        selectedForegroundColor: chosen?.onAccent,
+                      ),
                       onSelectionChanged: (s) =>
                           setState(() => _severity = s.firstOrNull),
                     ),
@@ -216,9 +236,7 @@ class _MecpComposerState extends State<_MecpComposer> {
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: MediaQuery.sizeOf(context).width >= 600
-                            ? 6
-                            : 4,
+                        crossAxisCount: wide ? 6 : 4,
                         mainAxisSpacing: 6,
                         crossAxisSpacing: 6,
                         // The icon and two lines of label, at any text size.
@@ -231,16 +249,7 @@ class _MecpComposerState extends State<_MecpComposer> {
                     ),
                     if (_category case final category?) ...[
                       const SizedBox(height: 8),
-                      for (final code in _codesIn(category))
-                        CheckboxListTile(
-                          dense: true,
-                          visualDensity: _rowDensity,
-                          contentPadding: EdgeInsets.zero,
-                          controlAffinity: ListTileControlAffinity.leading,
-                          value: _codes.contains(code),
-                          onChanged: (_) => _toggle(code),
-                          title: Text('$code  ${MecpCards.book.codeMeanings[code]}'),
-                        ),
+                      _codeList(_codesIn(category), columns: wide ? 2 : 1),
                     ],
                     const SizedBox(height: 12),
                     if (_codes.isEmpty)
@@ -370,6 +379,34 @@ class _MecpComposerState extends State<_MecpComposer> {
           ],
         ),
       ),
+    );
+  }
+
+  /// [codes] in order down each column.
+  Widget _codeList(List<String> codes, {required int columns}) {
+    final rows = (codes.length / columns).ceil();
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 12,
+      children: [
+        for (var i = 0; i < columns; i++)
+          Expanded(
+            child: Column(
+              children: [
+                for (final code in codes.skip(i * rows).take(rows))
+                  CheckboxListTile(
+                    dense: true,
+                    visualDensity: _rowDensity,
+                    contentPadding: EdgeInsets.zero,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    value: _codes.contains(code),
+                    onChanged: (_) => _toggle(code),
+                    title: Text('$code  ${MecpCards.book.codeMeanings[code]}'),
+                  ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 

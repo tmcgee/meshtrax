@@ -13,6 +13,7 @@ import 'package:meshtrax/services/app_settings_service.dart';
 import 'package:meshtrax/services/map_packs_service.dart';
 import 'package:meshtrax/storage/app_database.dart';
 import 'package:meshtrax/storage/prefs_manager.dart';
+import 'package:meshtrax/widgets/structured_message_card.dart';
 import 'package:meshtrax/widgets/structured_message_dialogs.dart';
 
 import '../helpers/map_fakes.dart';
@@ -310,5 +311,58 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await tester.pumpAndSettle();
     expect(tester.getSize(tiles.first).height, 104);
+  });
+
+  testWidgets('codes run down two columns when wide, one when not', (
+    tester,
+  ) async {
+    await open(tester, _Radio());
+    await tester.tap(find.text('Medical'));
+    await tester.pumpAndSettle();
+    Offset at(String code) => tester.getTopLeft(
+      find.ancestor(
+        of: find.textContaining('$code  '),
+        matching: find.byType(CheckboxListTile),
+      ),
+    );
+
+    expect(at('M11').dx, at('M01').dx);
+    expect(at('M11').dy, greaterThan(at('M10').dy));
+
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(1280, 800);
+    await tester.pumpAndSettle();
+    expect(at('M10').dx, at('M01').dx);
+    expect(at('M11').dx, greaterThan(at('M01').dx));
+    expect(at('M11').dy, at('M01').dy);
+  });
+
+  testWidgets('the chosen severity takes its MECP colour, readable', (
+    tester,
+  ) async {
+    await open(tester, _Radio());
+    (Color?, Color?) chosen() {
+      final style = tester
+          .widget<SegmentedButton<int>>(find.byType(SegmentedButton<int>))
+          .style;
+      return (
+        style?.backgroundColor?.resolve({WidgetState.selected}),
+        style?.foregroundColor?.resolve({WidgetState.selected}),
+      );
+    }
+
+    expect(chosen(), (null, null));
+    for (final (word, colour) in const [
+      ('MAYDAY', Color(0xFFC62828)),
+      ('URGENT', Color(0xFFEF6C00)),
+      ('SAFETY', Color(0xFFF2A900)),
+      ('ROUTINE', Color(0xFF1565C0)),
+    ]) {
+      await tester.tap(find.text(word));
+      await tester.pumpAndSettle();
+      final (fill, text) = chosen();
+      expect(fill, colour);
+      expect(StructuredPalette.contrast(fill!, text!), greaterThan(4.5));
+    }
   });
 }

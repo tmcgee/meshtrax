@@ -80,8 +80,9 @@ class PinnedEntry {
 /// alert's copies only the one [WeatherAlerts.resolve] says pins, until its
 /// expiry or 48 hours, and never without an expiry; a cancel, a test or a
 /// weather report never pins. A dismissed alert stays dismissed across its
-/// updates until one raises its level. A Location never pins. An entry
-/// that runs out while the chat is open drops off on its own.
+/// updates until one raises its level; an MECP dismissal covers only its own
+/// message. A Location never pins. An entry that runs out while the chat is
+/// open drops off on its own.
 class PinnedMessagesBar extends StatefulWidget {
   final List<PinnedEntry> entries;
   final void Function(PinnedEntry entry) onTap;

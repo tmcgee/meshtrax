@@ -66,7 +66,8 @@ class AlertState {
   final int rank;
 
   /// Every copy of the same alert with its rank, this one included: a
-  /// dismissal covers them all up to its level.
+  /// dismissal covers them all up to its level. Only this copy for MECP,
+  /// where the next message may be about something new.
   final List<({String id, int rank})> copies;
 
   const AlertState({
@@ -163,7 +164,9 @@ abstract final class WeatherAlerts {
             !alert.first.message.isOutgoing) {
           _channel(alert, out);
         } else {
-          _trusted(alert, out);
+          for (final run in _untilCancel(alert)) {
+            _trusted(run, out);
+          }
         }
       }
     }
@@ -182,6 +185,19 @@ abstract final class WeatherAlerts {
       } else {
         out.last.add(c);
       }
+    }
+    return out;
+  }
+
+  /// Every MECP alert shares one id and its cancel names none, so a cancel
+  /// ends only the alerts stored before it: each run stops at a cancel.
+  static List<List<_Copy>> _untilCancel(List<_Copy> alert) {
+    if (alert.first.id != MecpCards.alertId) return [alert];
+    final out = <List<_Copy>>[];
+    var open = false;
+    for (final c in alert) {
+      open ? out.last.add(c) : out.add([c]);
+      open = c.act != AlertAct.cancel;
     }
     return out;
   }
@@ -223,7 +239,8 @@ abstract final class WeatherAlerts {
   /// alert counts in full. A cancel or a weaker update can't be verified:
   /// the copy before it keeps pinning, in full colour, marked as doubted.
   /// A weaker update is doubt only until a copy that keeps the alert comes
-  /// after it; a cancel, which time can't place, stays doubt.
+  /// after it; a cancel, which time can't place, stays doubt, except that
+  /// an MECP cancel casts none on an alert stored after it.
   static void _channel(List<_Copy> alert, Map<String, AlertState> out) {
     final copies = _copies(alert);
     _Copy? live;
@@ -240,7 +257,13 @@ abstract final class WeatherAlerts {
         weakened = true;
       }
     }
-    final cancelled = alert.any((c) => c.act == AlertAct.cancel);
+    final cancelled = alert
+        .skip(
+          alert.first.id == MecpCards.alertId && live != null
+              ? alert.indexOf(live)
+              : 0,
+        )
+        .any((c) => c.act == AlertAct.cancel);
     final doubted = cancelled || weakened;
     final name = alert.first.from;
     for (final c in alert) {
@@ -270,7 +293,8 @@ abstract final class WeatherAlerts {
 
   static List<({String id, int rank})> _copies(List<_Copy> alert) => [
     for (final c in alert)
-      if (c.act != AlertAct.test) (id: c.messageId, rank: c.rank),
+      if (c.act != AlertAct.test && c.id != MecpCards.alertId)
+        (id: c.messageId, rank: c.rank),
   ];
 }
 

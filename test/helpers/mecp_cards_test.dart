@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meshtrax/helpers/structured_message.dart';
 import 'package:meshtrax/helpers/weather_alerts.dart';
+import 'package:meshtrax/widgets/pinned_messages_bar.dart';
 import 'package:meshtrax/widgets/structured_message_card.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -198,6 +199,27 @@ void main() {
       expect(out['b']!.pins, isFalse);
     });
 
+    test('a cancel only casts doubt, and not on the alert after it', () {
+      final before = [
+        copy('a', 'MECP/1/T01', Duration.zero),
+        copy('c', 'MECP/3/B03', const Duration(minutes: 5)),
+      ];
+      var out = WeatherAlerts.resolve(AlertChat.channel, before);
+      expect(out['a']!.pins, isTrue);
+      expect(out['a']!.unverifiedCancel, isTrue);
+      expect(out['a']!.unverifiedFrom, 'Ann');
+
+      out = WeatherAlerts.resolve(AlertChat.channel, [
+        ...before,
+        copy('n', 'MECP/1/M01', const Duration(minutes: 10)),
+      ]);
+      expect(out['a']!.pins, isFalse);
+      expect(out['n']!.pins, isTrue);
+      expect(out['n']!.unverifiedCancel, isFalse);
+      expect(out['n']!.unverifiedFrom, isNull);
+      expect(out['c']!.unverifiedCancel, isTrue);
+    });
+
     test("another sender's alert stands alone", () {
       final out = WeatherAlerts.resolve(AlertChat.channel, [
         copy('a', 'MECP/1/T01', Duration.zero),
@@ -207,6 +229,143 @@ void main() {
       expect(out['b']!.pins, isTrue);
     });
   });
+
+  for (final chat in [AlertChat.direct, AlertChat.room]) {
+    group('MECP cancels, ${chat.name}', () {
+      final t0 = DateTime(2026, 12, 18, 9);
+      AlertCopy copy(String id, String text, int minutes) => AlertCopy(
+        messageId: id,
+        text: text,
+        timestamp: t0.add(Duration(minutes: minutes)),
+        serverPost: true,
+      );
+
+      for (final cancel in ['MECP/3/B03', 'MECP/3/D04']) {
+        test('$cancel ends the alerts before it, not the next one', () {
+          final out = WeatherAlerts.resolve(chat, [
+            copy('a', 'MECP/1/T01', 0),
+            copy('b', 'MECP/0/M01', 5),
+            copy('c', cancel, 10),
+            copy('n', 'MECP/1/M01', 15),
+          ]);
+          final cancelled = t0.add(const Duration(minutes: 10));
+          for (final id in ['a', 'b', 'c']) {
+            expect(out[id]!.pins, isFalse, reason: id);
+            expect(out[id]!.cancelledAt, cancelled, reason: id);
+          }
+          expect(out['n']!.pins, isTrue);
+          expect(out['n']!.done, isFalse);
+          expect(out['n']!.cancelledAt, isNull);
+        });
+      }
+
+      test('arrival order does not matter, the stored times do', () {
+        final out = WeatherAlerts.resolve(chat, [
+          copy('n', 'MECP/1/M01', 15),
+          copy('c', 'MECP/3/B03', 10),
+          copy('a', 'MECP/1/T01', 0),
+        ]);
+        expect(out['a']!.pins, isFalse);
+        expect(out['a']!.cancelledAt, isNotNull);
+        expect(out['n']!.pins, isTrue);
+      });
+
+      test('a second cancel ends the second alert', () {
+        final out = WeatherAlerts.resolve(chat, [
+          copy('a', 'MECP/1/T01', 0),
+          copy('c1', 'MECP/3/B03', 5),
+          copy('n', 'MECP/1/M01', 10),
+          copy('c2', 'MECP/3/D04', 15),
+        ]);
+        expect(out['n']!.pins, isFalse);
+        expect(out['n']!.cancelledAt, t0.add(const Duration(minutes: 15)));
+        expect(out['a']!.cancelledAt, t0.add(const Duration(minutes: 5)));
+      });
+    });
+  }
+
+  for (final chat in AlertChat.values) {
+    group('MECP dismissals, ${chat.name}', () {
+      final t0 = DateTime(2026, 12, 18, 9);
+
+      List<String> pinned(
+        List<(String, String, int)> messages,
+        Set<String> dismissed,
+      ) {
+        final copies = [
+          for (final (id, text, minutes) in messages)
+            AlertCopy(
+              messageId: id,
+              text: text,
+              timestamp: t0.add(Duration(minutes: minutes)),
+              senderName: chat == AlertChat.channel ? 'Ann' : null,
+              serverPost: chat == AlertChat.room,
+            ),
+        ];
+        final alerts = WeatherAlerts.resolve(chat, copies);
+        return [
+          for (final e in PinnedMessagesBar.compute(
+            candidates: [
+              for (final (i, c) in copies.indexed)
+                PinCandidate(
+                  id: c.messageId,
+                  text: c.text,
+                  timestamp: c.timestamp,
+                  index: i,
+                  serverAuthored: c.serverPost,
+                  alert: alerts[c.messageId],
+                ),
+            ],
+            dismissed: dismissed,
+            isRoom: chat == AlertChat.room,
+            now: t0.add(const Duration(hours: 1)),
+          ))
+            e.id,
+        ];
+      }
+
+      test('a new alert pins after the last one was dismissed', () {
+        const first = ('a', 'MECP/1/T01', 0);
+        expect(pinned([first], {}), ['a']);
+        expect(pinned([first], {'a'}), isEmpty);
+        expect(pinned([first, ('n', 'MECP/1/M01', 10)], {'a'}), ['n']);
+      });
+
+      test('dismissing the newest does not bring an older one back', () {
+        expect(
+          pinned([('a', 'MECP/1/T01', 0), ('n', 'MECP/1/M01', 10)], {'n'}),
+          isEmpty,
+        );
+      });
+
+      test('an alert after a cancel pins, dismissed before it or not', () {
+        const messages = [
+          ('a', 'MECP/1/T01', 0),
+          ('c', 'MECP/3/B03', 5),
+          ('n', 'MECP/1/M01', 10),
+        ];
+        expect(pinned(messages, {}), ['n']);
+        expect(pinned(messages, {'a'}), ['n']);
+      });
+
+      test('an URGENT pins after a MAYDAY was dismissed', () {
+        expect(
+          pinned([('a', 'MECP/0/M01', 0), ('n', 'MECP/1/T01', 10)], {'a'}),
+          ['n'],
+        );
+      });
+
+      // In a channel a lower level can't be verified, so it never pins.
+      if (chat != AlertChat.channel) {
+        test('a SAFETY pins after an URGENT was dismissed', () {
+          expect(
+            pinned([('a', 'MECP/1/T01', 0), ('n', 'MECP/2/W01', 10)], {'a'}),
+            ['n'],
+          );
+        });
+      }
+    });
+  }
 
   group('MECP card icons', () {
     IconData icon(String line) =>

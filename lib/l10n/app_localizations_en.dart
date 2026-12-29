@@ -3740,6 +3740,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Are you sure you want to reboot this repeater?';
 
   @override
+  String get repeater_radioChangeTitle => 'Change the radio settings?';
+
+  @override
+  String get repeater_radioChangeBody =>
+      'They take effect when the repeater restarts. After that, this radio reaches it only on the same settings.';
+
+  @override
   String get repeater_regenerateIdentityKey => 'Regenerate Identity Key';
 
   @override
@@ -6343,6 +6350,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String offlineMaps_deleteOtherBody(String size) {
+    return 'This frees $size. It isn\'t in the map catalogue, so it can\'t be downloaded again.';
+  }
+
+  @override
   String offlineMaps_deleted(String name) {
     return '$name deleted';
   }
@@ -7248,6 +7260,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String link_addContactBody(String name) {
+    return 'Add $name to your contacts?';
+  }
+
+  @override
   String link_alreadyJoined(String name) {
     return 'You are already in $name';
   }
@@ -7824,6 +7841,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roadLegend_stateRoute => 'State route';
+
+  @override
+  String get roadLegend_autobahn => 'Autobahn (Germany)';
+
+  @override
+  String get roadLegend_bundesstrasse => 'Bundesstraße (Germany)';
 
   @override
   String get roadLegend_railway => 'Railway';
@@ -8522,6 +8545,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get poiKind_themePark => 'Theme park';
+
+  @override
+  String get poiKind_placeOfWorship => 'Place of worship';
 
   @override
   String get poiKind_mine => 'Mine';
@@ -10945,6 +10971,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get appSettings_youTubeThumbnailsSubtitle =>
       'Show a picture for YouTube links in chats, fetched from YouTube';
+
+  @override
+  String get appSettings_autoPlayGifs => 'Auto-play GIFs';
+
+  @override
+  String get appSettings_autoPlayGifsSubtitle =>
+      'Off: a GIF shows its first picture until you tap it';
 
   @override
   String get alert_warning => 'Weather warning';

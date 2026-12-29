@@ -3763,6 +3763,13 @@ class AppLocalizationsSv extends AppLocalizations {
       'Är du säker på att du vill starta om denna repeater?';
 
   @override
+  String get repeater_radioChangeTitle => 'Ändra radioinställningarna?';
+
+  @override
+  String get repeater_radioChangeBody =>
+      'De gäller när repeatern startar om. Därefter når den här radion den bara med samma inställningar.';
+
+  @override
   String get repeater_regenerateIdentityKey => 'Generera Identitetsknyckel';
 
   @override
@@ -6387,6 +6394,11 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String offlineMaps_deleteOtherBody(String size) {
+    return 'Det frigör $size. Den finns inte i kartkatalogen, så den kan inte laddas ned igen.';
+  }
+
+  @override
   String offlineMaps_deleted(String name) {
     return '$name borttagen';
   }
@@ -7294,6 +7306,11 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String link_addContactBody(String name) {
+    return 'Lägg till $name bland dina kontakter?';
+  }
+
+  @override
   String link_alreadyJoined(String name) {
     return 'Du är redan med i $name';
   }
@@ -7874,6 +7891,12 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get roadLegend_stateRoute => 'Delstatsväg';
+
+  @override
+  String get roadLegend_autobahn => 'Autobahn (Germany)';
+
+  @override
+  String get roadLegend_bundesstrasse => 'Bundesstraße (Germany)';
 
   @override
   String get roadLegend_railway => 'Järnväg';
@@ -8573,6 +8596,9 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get poiKind_themePark => 'Nöjespark';
+
+  @override
+  String get poiKind_placeOfWorship => 'Place of worship';
 
   @override
   String get poiKind_mine => 'Gruva';
@@ -11000,6 +11026,13 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get appSettings_youTubeThumbnailsSubtitle =>
       'Visar en bild för YouTube-länkar i chattar, hämtad från YouTube';
+
+  @override
+  String get appSettings_autoPlayGifs => 'Auto-play GIFs';
+
+  @override
+  String get appSettings_autoPlayGifsSubtitle =>
+      'Off: a GIF shows its first picture until you tap it';
 
   @override
   String get alert_warning => 'Vädervarning';

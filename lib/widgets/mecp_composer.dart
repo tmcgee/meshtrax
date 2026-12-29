@@ -212,13 +212,19 @@ class _MecpComposerState extends State<_MecpComposer> {
                           setState(() => _severity = s.firstOrNull),
                     ),
                     const SizedBox(height: 16),
-                    GridView.count(
-                      crossAxisCount: 4,
+                    GridView(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
-                      mainAxisSpacing: 6,
-                      crossAxisSpacing: 6,
-                      childAspectRatio: 0.95,
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: MediaQuery.sizeOf(context).width >= 600
+                            ? 6
+                            : 4,
+                        mainAxisSpacing: 6,
+                        crossAxisSpacing: 6,
+                        // The icon and two lines of label, at any text size.
+                        mainAxisExtent:
+                            40 + 32 * MediaQuery.textScalerOf(context).scale(11) / 11,
+                      ),
                       children: [
                         for (final c in _categories) _categoryTile(context, c),
                       ],

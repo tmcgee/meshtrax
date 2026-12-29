@@ -279,4 +279,36 @@ void main() {
     expect(find.text('Insert a MAYDAY?'), findsNothing);
     expect(result(), 'MECP/0/R01 M01');
   });
+
+  testWidgets('category tiles keep their height, six across when wide', (
+    tester,
+  ) async {
+    await open(tester, _Radio());
+    final tiles = find.descendant(
+      of: find.byType(GridView),
+      matching: find.byType(InkWell),
+    );
+    int across() {
+      final top = tester.getTopLeft(tiles.first).dy;
+      return [
+        for (var i = 0; i < tiles.evaluate().length; i++)
+          if (tester.getTopLeft(tiles.at(i)).dy == top) i,
+      ].length;
+    }
+
+    expect(across(), 4);
+    expect(tester.getSize(tiles.first).height, 72);
+
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(1280, 800);
+    await tester.pumpAndSettle();
+    expect(across(), 6);
+    expect(tester.getSize(tiles.first).height, 72);
+
+    // Larger text makes them taller; an overflow would fail the test.
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpAndSettle();
+    expect(tester.getSize(tiles.first).height, 104);
+  });
 }

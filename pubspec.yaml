@@ -104,7 +104,9 @@ dependencies:
   # Offline routing, points of interest and positions for the map
   traxcoords:
     path: packages/traxcoords
-  # MECP emergency messages, read into SOS, alert and notice cards
+  # MECP emergency messages, read into SOS, alert and notice cards; and the
+  # MECP language packs
+  mecp: 0.0.1
   traxmecp:
     path: packages/traxmecp
   traxpoi:

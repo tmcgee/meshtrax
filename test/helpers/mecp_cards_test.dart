@@ -96,6 +96,10 @@ void main() {
       }
     });
 
+    test('a time reads with two-digit hours and minutes', () {
+      expect(notice('MECP/2/C01 @9:05').lines[1], 'at 09:05');
+    });
+
     test('the freetext conventions read in words', () {
       final n = notice('MECP/2/C01 R03 1h30min ~kd6abc #Base_Camp @es @1430 3pax');
       expect(

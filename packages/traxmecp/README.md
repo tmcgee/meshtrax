@@ -1,18 +1,11 @@
 # traxmecp
 
-Reads and writes MECP (Mesh Emergency Communication Protocol) v1.6.1
-messages, such as `MECP/0/M01 P04 39.1234,-104.5678 2pax`.
+The language packs of MECP (Mesh Emergency Communication Protocol) v1.6.1:
+what its codes, severities and categories read as. Reading and checking MECP
+messages is the [mecp](https://pub.dev/packages/mecp) package's job.
 
-- `lib/src/mecp.dart`: the decoder, encoder and validator. A port of MECP's
-  reference `scripts/check-freetext.mjs`, from Blake Latchford's
-  [MECP-polyglot](https://github.com/Blake-Latchford/MECP-polyglot) (MIT,
-  see LICENSE).
 - `lib/src/mecp_codebook_en.dart`: the English codebook, from MECP's
   `languages/en.json` (CC BY 4.0, see LICENSE-LANGUAGES).
 - `lib/src/mecp_codebooks.dart`: `Codebook`, English and 13 more of MECP's language
   packs (CC BY 4.0, see LICENSE-LANGUAGES). Generated; to refresh it from
   an MECP checkout: `python3 tool/gen_codebooks.py <MECP>/languages v1.6.1`.
-- `test/mecp-v1.6.1/`: the v1.6.1 conformance vectors (CC0, see
-  test/mecp-v1.6.1/LICENSE-PROTOCOL).
-
-Spec: https://github.com/mecp-org/MECP/blob/main/SPEC.md

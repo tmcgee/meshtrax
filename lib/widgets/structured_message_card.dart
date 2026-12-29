@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:traxmecp/traxmecp.dart' as mecp;
+import 'package:mecp/mecp.dart' as mecp;
 import 'package:provider/provider.dart';
 
 import '../connector/meshcore_connector.dart';
@@ -194,7 +194,7 @@ class SosCardState {
 /// Reply on an MECP card: the chat opens the MECP composer for [line] and
 /// puts what it gives in the message box.
 class MecpReplyNotification extends Notification {
-  final mecp.Decoded line;
+  final mecp.Message line;
 
   const MecpReplyNotification(this.line);
 }

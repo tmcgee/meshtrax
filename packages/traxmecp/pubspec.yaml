@@ -1,9 +1,8 @@
 name: traxmecp
 description: >
-  MECP (Mesh Emergency Communication Protocol) v1.6.1 decoder and encoder,
-  with MECP's language packs. Pure Dart. Vendored from
-  https://github.com/Blake-Latchford/MECP-polyglot (MIT).
-version: 0.2.0
+  The language packs of MECP (Mesh Emergency Communication Protocol) v1.6.1,
+  from https://github.com/mecp-org/MECP (CC BY 4.0). Pure Dart.
+version: 0.3.0
 publish_to: none
 
 environment:

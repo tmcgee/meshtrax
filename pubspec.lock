@@ -906,6 +906,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.11.0"
+  mecp:
+    dependency: "direct main"
+    description:
+      name: mecp
+      sha256: "0e890ebfc0a492cf6c54b84dfe21b1e551d97f01915a6c814f1980b1ac038e8e"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.0.1"
   meta:
     dependency: transitive
     description:
@@ -1551,7 +1559,7 @@ packages:
       path: "packages/traxmecp"
       relative: true
     source: path
-    version: "0.2.0"
+    version: "0.3.0"
   traxpix:
     dependency: "direct main"
     description:

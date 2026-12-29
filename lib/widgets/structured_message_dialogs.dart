@@ -1,11 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:traxmecp/traxmecp.dart' as mecp;
+import 'package:mecp/mecp.dart' as mecp;
 import 'package:provider/provider.dart';
 
 import '../connector/meshcore_connector.dart';
@@ -166,7 +167,7 @@ class StructuredMessageDialogs {
     BuildContext context,
     MeshCoreConnector connector, {
     required int maxBytes,
-    mecp.Decoded? replyTo,
+    mecp.Message? replyTo,
   }) {
     return showModalBottomSheet<String>(
       context: context,

@@ -161,6 +161,19 @@ void main() {
     expect(result(), 'MECP/3/S01 at the firehouse');
   });
 
+  testWidgets('text with a line break is held back', (tester) async {
+    await open(tester, _Radio());
+    await tap(tester, find.text('ROUTINE'));
+    await tap(tester, find.text('Supplies'));
+    await tap(tester, find.textContaining(RegExp(r'^S01 ')));
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Extra text (optional)'),
+      'at the\nfirehouse',
+    );
+    await tester.pumpAndSettle();
+    expect(insert(tester).onPressed, isNull);
+  });
+
   testWidgets('codes keep the order they were picked in, across categories', (
     tester,
   ) async {

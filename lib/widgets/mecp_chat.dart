@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:mecp/mecp.dart' as mecp;
 import 'package:provider/provider.dart';
-import 'package:traxmecp/traxmecp.dart' as mecp;
 
 import '../connector/meshcore_connector.dart';
 import '../l10n/l10n.dart';
@@ -56,7 +56,7 @@ Future<void> _compose(
   BuildContext context, {
   required int maxBytes,
   required ValueChanged<String> insert,
-  mecp.Decoded? replyTo,
+  mecp.Message? replyTo,
 }) async {
   final line = await StructuredMessageDialogs.mecpMessage(
     context,

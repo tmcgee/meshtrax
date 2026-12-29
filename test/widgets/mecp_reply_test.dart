@@ -37,7 +37,7 @@ void main() {
           home: Scaffold(
             body: NotificationListener<MecpReplyNotification>(
               onNotification: (n) {
-                replies.add(n.line.raw);
+                replies.add(n.line.encode());
                 return true;
               },
               child: SingleChildScrollView(

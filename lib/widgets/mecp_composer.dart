@@ -12,7 +12,7 @@ class _MecpComposer extends StatefulWidget {
 
   /// The line replied to: the sheet starts at its severity with R01 and its
   /// codes, as an ACK repeats them.
-  final mecp.Decoded? replyTo;
+  final mecp.Message? replyTo;
 
   const _MecpComposer({
     required this.connector,
@@ -55,7 +55,7 @@ class _MecpComposerState extends State<_MecpComposer> {
       if (!_codes.contains(c) && c != 'B02' && c != 'B03') _codes.add(c);
     }
     // Over the limit, the last repeated codes go first.
-    while (_codes.length > 1 && (_encoded()?.byteLength ?? 0) > _limit) {
+    while (_codes.length > 1 && _bytes(_line()) > _limit) {
       _codes.removeLast();
     }
   }
@@ -68,7 +68,7 @@ class _MecpComposerState extends State<_MecpComposer> {
 
   bool get _attach => _attachSet ?? (_severity != null && _severity! <= 1);
 
-  int get _limit => math.min(mecp.maxMessageBytes, widget.maxBytes);
+  int get _limit => math.min(mecp.Message.maxBytes, widget.maxBytes);
 
   static List<String> _codesIn(String category) =>
       MecpCards.book.codeMeanings.keys.where((c) => c.startsWith(category)).toList();
@@ -77,22 +77,23 @@ class _MecpComposerState extends State<_MecpComposer> {
 
   /// The line as it stands; null until a severity and a code are chosen.
   /// A position goes with P05 (At GPS coordinates), as in the spec's example.
-  mecp.Encoded? _encoded() {
+  String? _line() {
     final severity = _severity;
     if (severity == null || _codes.isEmpty) return null;
     final position = _position;
     final located = _attach && position != null;
-    final text = [
+    return [
+      '${MecpCards.prefix}$severity/${_codes.join(' ')}',
+      if (located && !_codes.contains('P05')) 'P05',
       if (located)
         '${_coordinate(position.latitude)},${_coordinate(position.longitude)}',
       if (_pax > 0) '${_pax}pax',
       _text.text.trim(),
     ].where((s) => s.isNotEmpty).join(' ');
-    return mecp.encode(severity, [
-      ..._codes,
-      if (located && !_codes.contains('P05')) 'P05',
-    ], text.isEmpty ? null : text);
   }
+
+  static int _bytes(String? line) =>
+      line == null ? 0 : utf8.encode(line).length;
 
   /// Inserts [line]; a MAYDAY, unless a reply, once confirmed.
   Future<void> _insert(String line) async {
@@ -144,17 +145,13 @@ class _MecpComposerState extends State<_MecpComposer> {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final encoded = _encoded();
-    final bytes = encoded?.byteLength ?? 0;
+    final line = _line();
+    final bytes = _bytes(line);
     final over = bytes > _limit;
-    final badText =
-        encoded != null &&
-        encoded.warnings.contains(mecp.Warnings.invalidFreetext);
+    final badText = line != null && mecp.Message.tryParse(line) == null;
     final needsPosition = _attach && _position == null;
-    final ready = encoded != null && !over && !badText && !needsPosition;
-    final preview = encoded == null
-        ? null
-        : StructuredMessage.parse(encoded.message);
+    final ready = line != null && !over && !badText && !needsPosition;
+    final preview = line == null ? null : StructuredMessage.parse(line);
 
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
@@ -324,7 +321,7 @@ class _MecpComposerState extends State<_MecpComposer> {
                       ),
                       onChanged: (_) => setState(() {}),
                     ),
-                    if (encoded != null) ...[
+                    if (line != null) ...[
                       const SizedBox(height: 16),
                       Text(l10n.mecp_preview, style: textTheme.titleSmall),
                       const SizedBox(height: 6),
@@ -358,9 +355,7 @@ class _MecpComposerState extends State<_MecpComposer> {
                   ),
                   const SizedBox(width: 8),
                   FilledButton(
-                    onPressed: ready
-                        ? () => _insert(encoded.message)
-                        : null,
+                    onPressed: ready ? () => _insert(line) : null,
                     child: Text(l10n.dialog_insert),
                   ),
                 ],

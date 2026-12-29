@@ -1,8 +1,8 @@
 import 'dart:ui' show Locale;
 
 import 'package:latlong2/latlong.dart';
-import 'package:traxmecp/traxmecp.dart' show Codebook;
-import 'package:traxmecp/traxmecp.dart' as mecp;
+import 'package:mecp/mecp.dart' as mecp;
+import 'package:traxmecp/traxmecp.dart';
 
 import '../l10n/app_localizations.dart';
 import 'message_facts.dart';
@@ -82,23 +82,24 @@ abstract final class MecpCards {
   /// The `id=` all MECP alerts and notices share.
   static const alertId = 'MECP';
 
+  /// What every MECP line starts with.
+  static const prefix = 'MECP/';
+
   /// How long an MECP alert or notice pins.
   static const life = Duration(hours: 24);
 
   /// [body] decoded, or null when it is no valid MECP line or MECP cards are
   /// off.
-  static mecp.Decoded? decode(String body) {
+  static mecp.Message? decode(String body) {
     if (!enabled) return null;
     final line = body.trim();
-    if (!line.startsWith(mecp.prefix)) return null;
-    final decoded = mecp.decode(line);
-    return decoded.valid && decoded.severity != null ? decoded : null;
+    return line.startsWith(prefix) ? mecp.Message.tryParse(line) : null;
   }
 
   /// Whether [text] is an MECP line, cards on or off, used to keep it out of
   /// SMAZ compression so other apps can read it.
   static bool isLine(String text) =>
-      StructuredMessage.stripMarkup(text).startsWith(mecp.prefix);
+      StructuredMessage.stripMarkup(text).startsWith(prefix);
 
   /// Whether [text] cancels its sender's MECP cards: D04, or B03 outside a
   /// drill.
@@ -122,25 +123,24 @@ abstract final class MecpCards {
 
   /// The line an MECP card offers a reply to, or null: never to a reply or
   /// a cancel.
-  static mecp.Decoded? replyTarget(MecpInfo info) {
+  static mecp.Message? replyTarget(MecpInfo info) {
     final d = decode(info.raw);
     if (d == null || _cancels(d.codes) || isReply(d.codes)) return null;
     return d;
   }
 
   /// The line's freetext conventions in words, in the app's language, or null when it has none but a position (which the card maps).
-  static String? conventions(mecp.Decoded d) {
-    final e = d.extracted;
-    final pax = e.pax;
-    final eta = e.duration;
+  static String? conventions(mecp.Message d) {
+    final pax = d.pax;
+    final eta = d.duration;
     final words = [
       if (pax != null) _words.mecp_peopleCount(pax),
-      if (eta != null) _words.mecp_eta(_duration(eta)),
-      if (e.timestamp case final t?) _words.mecp_at(t),
-      if (e.callsign case final c?) _words.mecp_callsign(c),
-      if (e.reference case final r?) '#$r',
-      if (e.language case final l?) _words.mecp_language(l),
-      if (e.appDesignator case final a?) _words.mecp_app(a),
+      if (eta != null) _words.mecp_eta(_duration(eta.inMinutes)),
+      if (d.timestamp case final t?) _words.mecp_at(_clock(t)),
+      if (d.callsign case final c?) _words.mecp_callsign(c),
+      if (d.reference case final r?) '#$r',
+      if (d.language case final l?) _words.mecp_language(l),
+      if (d.appDesignator case final a?) _words.mecp_app(a),
     ];
     return words.isEmpty ? null : words.join(' · ');
   }
@@ -148,6 +148,9 @@ abstract final class MecpCards {
   /// "Alert" or "Notice" in the app's language, as the card reads it.
   static String typeWord({required bool alert}) =>
       alert ? _words.alert_general : _words.structured_notice;
+
+  static String _clock(mecp.HourMinute t) =>
+      '${'${t.hour}'.padLeft(2, '0')}:${'${t.minute}'.padLeft(2, '0')}';
 
   /// [minutes] as days, hours or hours and minutes.
   static String _duration(int minutes) {
@@ -166,11 +169,11 @@ abstract final class MecpCards {
     final d = decode(body);
     if (d == null) return null;
     final raw = body.trim();
-    final severity = d.severity!;
+    final severity = d.severity;
     final codes = d.codes;
     final word = book.severityWords[severity] ?? 'MECP';
     final headline = '$word: ${codes.map(meaning).join(', ')}';
-    final gps = d.extracted.gps;
+    final gps = d.gps;
     final position = gps == null ? null : LatLng(gps.lat, gps.lon);
     final extras = conventions(d);
     final lines = [headline, ?extras, raw];

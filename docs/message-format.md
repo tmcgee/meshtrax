@@ -637,8 +637,8 @@ channel can send one. A reply or a cancel has no Acknowledge.
 | Any D code (a drill or test) | A test card, never an SOS; D01 and D02 notify, D03 and D05 don't |
 | D04 (sent in error) or B03 (I am OK) | Cancels the sender's SOS and MECP alert or notice; B03 notifies, D04 doesn't. B03 with another D code is a drill, and cancels nothing |
 
-A card puts the line's freetext conventions in words, in Spanish when the app
-is and in English otherwise: people, ETA, time, callsign, `#reference`,
+A card puts the line's freetext conventions in words, in the app's
+language: people, ETA, time, callsign, `#reference`,
 language and app, for example `3 people · ETA 45 min · at 14:30`. A position is mapped
 instead.
 

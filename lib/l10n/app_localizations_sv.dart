@@ -6941,7 +6941,7 @@ class AppLocalizationsSv extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people',
+      other: '$count personer',
       one: '1 person',
     );
     return '$_temp0';
@@ -6949,22 +6949,22 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String mecp_eta(String time) {
-    return 'ETA $time';
+    return 'ankomst om $time';
   }
 
   @override
   String mecp_at(String time) {
-    return 'at $time';
+    return 'kl. $time';
   }
 
   @override
   String mecp_callsign(String callsign) {
-    return 'callsign $callsign';
+    return 'anropssignal $callsign';
   }
 
   @override
   String mecp_language(String language) {
-    return 'language $language';
+    return 'språk $language';
   }
 
   @override

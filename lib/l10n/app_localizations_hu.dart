@@ -6998,35 +6998,34 @@ class AppLocalizationsHu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people',
-      one: '1 person',
+      other: '$count fő',
     );
     return '$_temp0';
   }
 
   @override
   String mecp_eta(String time) {
-    return 'ETA $time';
+    return 'érkezés $time múlva';
   }
 
   @override
   String mecp_at(String time) {
-    return 'at $time';
+    return 'időpont: $time';
   }
 
   @override
   String mecp_callsign(String callsign) {
-    return 'callsign $callsign';
+    return 'hívójel: $callsign';
   }
 
   @override
   String mecp_language(String language) {
-    return 'language $language';
+    return 'nyelv: $language';
   }
 
   @override
   String mecp_app(String app) {
-    return 'app $app';
+    return 'alkalmazás: $app';
   }
 
   @override

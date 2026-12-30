@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meshtrax/helpers/structured_message.dart';
 import 'package:meshtrax/helpers/weather_alerts.dart';
+import 'package:meshtrax/l10n/app_localizations.dart';
 import 'package:meshtrax/widgets/pinned_messages_bar.dart';
 import 'package:meshtrax/widgets/structured_message_card.dart';
 import 'package:material_ui/material_ui.dart';
@@ -422,6 +423,21 @@ void main() {
       );
       expect(notice('MECP/1/M01 1pax').lines[1], '1 persona');
       expect(notice('MECP/2/U04 rem @es').lines[1], 'idioma es · aplicación rem');
+    });
+
+    test('every app language has its own words, with its plurals', () {
+      for (final locale in AppLocalizations.supportedLocales) {
+        if (locale.languageCode == 'en') continue;
+        MecpCards.setLanguage(locale.languageCode);
+        final words = notice('MECP/2/R03 45min @1430 ~kd6abc 3pax').lines[1];
+        expect(words, isNot(matches('people|ETA|at 14:30|callsign')),
+            reason: '$locale');
+        expect(words, allOf(contains('45 min'), contains('14:30'), contains('KD6ABC')));
+      }
+      MecpCards.setLanguage('ru');
+      expect(notice('MECP/1/M01 3pax').lines[1], '3 человека');
+      expect(notice('MECP/1/M01 5pax').lines[1], '5 человек');
+      expect(notice('MECP/1/M01 21pax').lines[1], '21 человек');
     });
 
     test('Spanish names the type in Spanish in the bar and notifications', () {

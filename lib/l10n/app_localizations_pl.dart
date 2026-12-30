@@ -7043,35 +7043,37 @@ class AppLocalizationsPl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people',
-      one: '1 person',
+      other: '$count osoby',
+      many: '$count osób',
+      few: '$count osoby',
+      one: '1 osoba',
     );
     return '$_temp0';
   }
 
   @override
   String mecp_eta(String time) {
-    return 'ETA $time';
+    return 'przybycie za $time';
   }
 
   @override
   String mecp_at(String time) {
-    return 'at $time';
+    return 'o $time';
   }
 
   @override
   String mecp_callsign(String callsign) {
-    return 'callsign $callsign';
+    return 'znak wywoławczy $callsign';
   }
 
   @override
   String mecp_language(String language) {
-    return 'language $language';
+    return 'język $language';
   }
 
   @override
   String mecp_app(String app) {
-    return 'app $app';
+    return 'aplikacja $app';
   }
 
   @override

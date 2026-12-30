@@ -6964,30 +6964,30 @@ class AppLocalizationsNl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count people',
-      one: '1 person',
+      other: '$count personen',
+      one: '1 persoon',
     );
     return '$_temp0';
   }
 
   @override
   String mecp_eta(String time) {
-    return 'ETA $time';
+    return 'aankomst over $time';
   }
 
   @override
   String mecp_at(String time) {
-    return 'at $time';
+    return 'om $time';
   }
 
   @override
   String mecp_callsign(String callsign) {
-    return 'callsign $callsign';
+    return 'roepletters $callsign';
   }
 
   @override
   String mecp_language(String language) {
-    return 'language $language';
+    return 'taal $language';
   }
 
   @override

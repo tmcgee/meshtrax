@@ -203,8 +203,25 @@ class _PhotoSendScreenState extends State<PhotoSendScreen> {
       return;
     }
     if (file == null) return;
-    final codec = await ui.instantiateImageCodec(await file.readAsBytes());
-    final frame = await codec.getNextFrame();
+    final ui.FrameInfo frame;
+    try {
+      final codec = await ui.instantiateImageCodec(await file.readAsBytes());
+      try {
+        frame = await codec.getNextFrame();
+      } finally {
+        codec.dispose();
+      }
+    } on Object catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.photo_pickFailed('$e'))),
+      );
+      return;
+    }
+    if (!mounted) {
+      frame.image.dispose();
+      return;
+    }
     setState(() {
       _source?.dispose();
       _source = frame.image;
@@ -610,7 +627,8 @@ class _PhotoSendScreenState extends State<PhotoSendScreen> {
               _secs(l10n, onAir),
               messages,
             ),
-            if (open) l10n.photo_confirmOpenChannel(widget.channel.displayName),
+            if (open)
+              l10n.photo_confirmOpenChannel(widget.channel.displayNameIn(l10n)),
             _goesZeroHop(connector)
                 ? l10n.photo_confirmZeroHop
                 : l10n.photo_confirmFlood,
@@ -640,7 +658,9 @@ class _PhotoSendScreenState extends State<PhotoSendScreen> {
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (dialogContext, setDialogState) => AlertDialog(
-          title: Text(l10n.photo_openChannelTitle(widget.channel.displayName)),
+          title: Text(
+            l10n.photo_openChannelTitle(widget.channel.displayNameIn(l10n)),
+          ),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -723,7 +743,11 @@ class _PhotoSendScreenState extends State<PhotoSendScreen> {
     return Scaffold(
       appBar: AppBar(
         title: ExperimentalTitle(
-          Text(context.l10n.photo_sendTitle(widget.channel.displayName)),
+          Text(
+            context.l10n.photo_sendTitle(
+              widget.channel.displayNameIn(context.l10n),
+            ),
+          ),
         ),
         centerTitle: true,
       ),

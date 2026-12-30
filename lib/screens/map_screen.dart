@@ -29,6 +29,7 @@ import 'package:traxwater/traxwater.dart'
 import 'package:traxshare/traxshare.dart' show TrailPoint, simplify;
 
 import '../connector/meshcore_connector.dart';
+import '../l10n/app_localizations.dart';
 import '../l10n/l10n.dart';
 import '../connector/meshcore_protocol.dart';
 import '../models/app_settings.dart';
@@ -925,8 +926,8 @@ class _MapScreenState extends State<MapScreen> {
         final filteredByTime = settings.mapTimeFilterHours == 0
             ? contacts
             : contacts.where((c) {
-                final hoursSinceLastSeen = now.difference(c.lastSeen).inHours;
-                return hoursSinceLastSeen <= settings.mapTimeFilterHours;
+                final minutes = now.difference(c.lastSeen).inMinutes;
+                return minutes <= settings.mapTimeFilterHours * 60;
               }).toList();
 
         // Filter by key prefix
@@ -2375,11 +2376,12 @@ class _MapScreenState extends State<MapScreen> {
     MeshCoreConnector connector,
     List<_SharedMarker> markers,
   ) async {
-    final selfName = connector.selfName ?? 'Me';
+    final selfName = connector.selfName ?? context.l10n.chat_me;
     var scanned = 0;
 
     final contacts = connector.contacts;
     final candidates = await connector.loadPossiblePinMessages(contacts);
+    if (!mounted) return scanned;
     for (final contact in contacts) {
       final messages = candidates[contact.publicKeyHex] ?? const [];
       scanned += messages.length;
@@ -2436,12 +2438,15 @@ class _MapScreenState extends State<MapScreen> {
     unawaited(_refreshMessaged(connector));
     try {
       final sw = Stopwatch()..start();
+      final l10n = context.l10n;
       final markers = <_SharedMarker>[];
       var scanned = await _collectContactMarkers(connector, markers);
+      if (!mounted) return;
       final channels = connector.channels.where((c) => !c.isEmpty).toList();
       final candidates = await connector.loadPossiblePinChannelMessages(
         channels,
       );
+      if (!mounted) return;
       for (final channel in channels) {
         final isPublic = _isPublicChannel(channel);
         final messages = candidates[channel.idKey] ?? const [];
@@ -2470,7 +2475,7 @@ class _MapScreenState extends State<MapScreen> {
               flags: payload.flags,
               fromName: message.senderName,
               sourceLabel: channel.name.isEmpty
-                  ? 'Channel ${channel.index}'
+                  ? l10n.channels_channelIndex(channel.index)
                   : channel.name,
               isChannel: true,
               isPublicChannel: isPublic,
@@ -4880,13 +4885,17 @@ class _MapScreenState extends State<MapScreen> {
         builder: (sheetContext, setSheetState) {
           return Consumer<MeshCoreConnector>(
             builder: (consumerContext, liveConnector, child) {
-              final (chats, favorites) = _shareTargets(liveConnector, drafts);
+              final (chats, favorites) = _shareTargets(
+                liveConnector,
+                drafts,
+                context.l10n,
+              );
               bool shown(_ShareTarget target) {
                 if (query.isEmpty) return true;
                 final contact = target.contact;
                 return contact != null
                     ? matchesContactQuery(contact, query)
-                    : target.name.toLowerCase().contains(query);
+                    : target.name(context.l10n).toLowerCase().contains(query);
               }
 
               Widget header(String text) => Padding(
@@ -4899,7 +4908,7 @@ class _MapScreenState extends State<MapScreen> {
               Widget tile(_ShareTarget target) => ListTile(
                 leading: Icon(target.icon, color: target.color),
                 title: Text(
-                  target.name,
+                  target.name(context.l10n),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -4987,6 +4996,7 @@ class _MapScreenState extends State<MapScreen> {
   static (List<_ShareTarget>, List<_ShareTarget>) _shareTargets(
     MeshCoreConnector connector,
     Map<String, String> drafts,
+    AppLocalizations l10n,
   ) {
     bool takesText(Contact c) => c.type == advTypeChat || c.type == advTypeRoom;
     final now = DateTime.now().microsecondsSinceEpoch;
@@ -5018,7 +5028,10 @@ class _MapScreenState extends State<MapScreen> {
             takesText(contact) &&
             !listed.contains(contact.publicKeyHex))
           _ShareTarget.contact(contact),
-    ]..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+    ]..sort(
+        (a, b) =>
+            a.name(l10n).toLowerCase().compareTo(b.name(l10n).toLowerCase()),
+      );
     return ([for (final (_, target) in chats) target], favorites);
   }
 
@@ -5054,7 +5067,7 @@ class _MapScreenState extends State<MapScreen> {
       return;
     }
     if (channel.isPublicChannel &&
-        !await _confirmPublicShare(context, target.name)) {
+        !await _confirmPublicShare(context, target.name(context.l10n))) {
       return;
     }
     unawaited(connector.sendChannelMessage(channel, text));
@@ -5199,7 +5212,7 @@ class _MapScreenState extends State<MapScreen> {
                     enabled: settings.mapKeyPrefixEnabled,
                     decoration: InputDecoration(
                       labelText: context.l10n.map_publicKeyPrefix,
-                      hintText: 'e.g. ab12',
+                      hintText: context.l10n.map_publicKeyPrefixHint,
                       border: const OutlineInputBorder(),
                       isDense: true,
                     ),
@@ -5277,7 +5290,7 @@ class _MapScreenState extends State<MapScreen> {
     if (value >= 99.5) return 0; // All time
 
     if (value <= 40) {
-      return (value / 40) * 24; // 0-24 hours
+      return max(0.25, (value / 40) * 24); // 15 minutes - 24 hours
     } else if (value <= 60) {
       return 24 + ((value - 40) / 20) * (168 - 24); // 1-7 days
     } else if (value <= 80) {
@@ -5755,12 +5768,14 @@ class _ShareTarget {
   const _ShareTarget.contact(Contact this.contact) : channel = null;
   const _ShareTarget.channel(Channel this.channel) : contact = null;
 
-  String get name {
+  String name(AppLocalizations l10n) {
     final channel = this.channel;
     if (channel != null) {
-      return channel.name.isEmpty ? 'Channel ${channel.index}' : channel.name;
+      return channel.name.isEmpty
+          ? l10n.channels_channelIndex(channel.index)
+          : channel.name;
     }
-    return contact!.name.isEmpty ? 'Unknown' : contact!.name;
+    return contact!.name.isEmpty ? l10n.common_unknown : contact!.name;
   }
 
   IconData get icon {

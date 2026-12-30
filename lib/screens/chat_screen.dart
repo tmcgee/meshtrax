@@ -1005,7 +1005,7 @@ class _ChatScreenState extends State<ChatScreen> with RouteAware {
                 );
                 return IconButton(
                   icon: const Icon(Icons.admin_panel_settings),
-                  tooltip: 'Manage room',
+                  tooltip: context.l10n.contacts_manageRoom,
                   onPressed: () {
                     final room = _resolveContact(connector);
                     if (adminPassword != null) {
@@ -1423,7 +1423,8 @@ class _ChatScreenState extends State<ChatScreen> with RouteAware {
               final resolvedContact = _resolveContact(connector);
               final isRoom = resolvedContact.type == advTypeRoom;
               final senderName = isRoom
-                  ? (roomAuthor?.name ?? "Unknown [$fourByteHex]")
+                  ? (roomAuthor?.name ??
+                        context.l10n.chat_unknownAuthor(fourByteHex))
                   : contact.name;
               final isAnnouncement = _isServerPost(message, connector);
               final viaLabel = _viaPath(message, resolvedContact);
@@ -2434,7 +2435,9 @@ class _ChatScreenState extends State<ChatScreen> with RouteAware {
   }
 
   /// A post the room server authored (room.post): an announcement card,
-  /// and the only post that pins or updates an alert there.
+  /// and the only post that pins or updates an alert there. The radio names
+  /// a room post's author by the first 4 bytes of their key only, so this
+  /// matches those 4 bytes, not the whole key.
   bool _isServerPost(Message message, MeshCoreConnector connector) =>
       _isRoom &&
       !message.isOutgoing &&
@@ -2666,7 +2669,8 @@ class _ChatScreenState extends State<ChatScreen> with RouteAware {
     } else if (_resolveContact(connector).type == advTypeRoom) {
       final author =
           _resolveContactFrom4Bytes(connector, message.fourByteRoomContactKey);
-      senderName = author?.name ?? "Unknown [$fourByteHex]";
+      senderName =
+          author?.name ?? context.l10n.chat_unknownAuthor(fourByteHex);
     } else {
       senderName = _resolveContact(connector).name;
     }
@@ -2785,7 +2789,7 @@ class _ChatScreenState extends State<ChatScreen> with RouteAware {
       if (!message.isOutgoing) ...[
         MessageAction(
           Icons.flag_outlined,
-          'Report',
+          l10n.photo_report,
           () => ReportHelper.reportMessage(
             context,
             sender: contact.name,
@@ -2796,14 +2800,14 @@ class _ChatScreenState extends State<ChatScreen> with RouteAware {
         // Blocking a room post whose author is the room (or unknown)
         // would block the room itself and silence every member.
         if (!isRoomItself)
-          MessageAction(Icons.block, 'Block ${contact.name}', () async {
+          MessageAction(Icons.block, l10n.photo_block(contact.name), () async {
             await context
                 .read<AppSettingsService>()
                 .blockContact(contact.publicKeyHex);
             if (mounted) {
               showDismissibleSnackBar(
                 context,
-                content: Text('Blocked ${contact.name}'),
+                content: Text(l10n.photo_blockedSender(contact.name)),
               );
             }
           }, risky: Colors.orange),
@@ -3375,7 +3379,7 @@ class _MessageBubble extends StatelessWidget {
                                 ? const EdgeInsets.symmetric(horizontal: 8)
                                 : EdgeInsets.zero,
                             child: Text(
-                              'via ${PathHelper.wrapBetweenHops(viaLabel!)}'
+                              '${context.l10n.chat_via(PathHelper.wrapBetweenHops(viaLabel!))}'
                               '\u00A0(${PathHelper.hopsIn(viaLabel!)})',
                               style: TextStyle(
                                 fontSize: 11,

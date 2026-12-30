@@ -73,6 +73,28 @@ String itemLabel(AppLocalizations l10n, DownloadItem item) => switch (item) {
   _ => item.name,
 };
 
+/// Why a download failed, in the app's language when the downloader names
+/// the reason.
+String? downloadError(AppLocalizations l10n, String? error) => switch (error) {
+  BackgroundPackDownloader.startError => l10n.offlineMaps_startFailed,
+  BackgroundPackDownloader.restartError => l10n.offlineMaps_restartFailed,
+  BackgroundPackDownloader.missingError => l10n.offlineMaps_fileMissing,
+  BackgroundPackDownloader.checkError => l10n.offlineMaps_couldNotCheck,
+  BackgroundPackDownloader.connectionError => l10n.offlineMaps_noConnection,
+  BackgroundPackDownloader.fileSystemError =>
+    l10n.offlineMaps_storageOrNetworkError,
+  BackgroundPackDownloader.urlError => l10n.offlineMaps_badAddress,
+  BackgroundPackDownloader.resumeError => l10n.offlineMaps_resumeFailed,
+  BackgroundPackDownloader.unknownError => l10n.offlineMaps_unknownError,
+  PackManager.installError => l10n.offlineMaps_installFailed,
+  PackManager.checksumError => l10n.offlineMaps_checkFailed,
+  DrivePackDownloader.removedError => l10n.offlineMaps_copyDriveRemoved,
+  DrivePackDownloader.notOnDriveError => l10n.offlineMaps_notOnDrive,
+  DrivePackDownloader.copyError => l10n.offlineMaps_copyFailed,
+  MapPacksService.fileInstallError => l10n.offlineMaps_fileInstallFailed,
+  _ => error,
+};
+
 /// The mockup's download-size bands: tints of the primary colour, and
 /// orange from 1 GB, where a region is worth splitting.
 Color sizeBandColor(ColorScheme scheme, int bytes) => bytes >= 1e9
@@ -180,28 +202,49 @@ Future<void> confirmDeleteRegion(
   );
   if (ok != true) return;
   if (!context.mounted) return;
-  final routing = context.read<RoutingService?>();
-  final poi = context.read<PoiService?>();
-  final water = context.read<WaterRoutingService?>();
-  // Each goes, whatever happens to the one before it.
-  for (final remove in <Future<void>? Function()>[
-    () => maps.deleteRegion(path),
-    () => routing?.remove(path),
-    () => poi?.remove(path),
-    () => water?.remove(path),
-  ]) {
-    try {
-      await remove();
-    } on Object catch (e) {
-      appLogger.warn('Deleting $path: $e', tag: 'Maps');
-    }
-  }
+  await deleteRegionEverywhere(
+    maps,
+    path,
+    routing: context.read<RoutingService?>(),
+    water: context.read<WaterRoutingService?>(),
+    poi: context.read<PoiService?>(),
+  );
   if (context.mounted) {
     showDismissibleSnackBar(
       context,
       content: Text(l10n.offlineMaps_deleted(name)),
     );
   }
+}
+
+/// Deletes the region at [path]: its packs, routing, water routing and
+/// places. Each goes, whatever happens to the one before it.
+Future<void> deleteRegionEverywhere(
+  MapPacksService maps,
+  String path, {
+  RoutingService? routing,
+  WaterRoutingService? water,
+  PoiService? poi,
+}) async {
+  Future<void> step(Future<void>? Function() run) async {
+    try {
+      await run();
+    } on Object catch (e) {
+      appLogger.warn('Deleting $path: $e', tag: 'Maps');
+    }
+  }
+
+  // Routing and water routing are told first. Deleting the packs cancels
+  // the region's downloads, which can move an update on to a newer build;
+  // by then they must know the region is going, or that build brings it
+  // back.
+  final removals = [
+    step(() => routing?.remove(path)),
+    step(() => water?.remove(path)),
+  ];
+  await step(() => maps.deleteRegion(path));
+  await step(() => poi?.remove(path));
+  await Future.wait(removals);
 }
 
 /// A pack, or a region's routing or places file: tick box (or its state),
@@ -274,7 +317,9 @@ class PackRow extends StatelessWidget {
         formatBytes(download?.bytesDone ?? 0),
         formatBytes(bytes),
       ),
-      PackStatus.failed => l10n.offlineMaps_failed(download?.error ?? ''),
+      PackStatus.failed => l10n.offlineMaps_failed(
+        downloadError(l10n, download?.error) ?? '',
+      ),
       PackStatus.installed =>
         installedAt == null
             ? detail

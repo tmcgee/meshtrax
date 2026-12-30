@@ -113,6 +113,10 @@ class MeshTraxUsbFunctions(
                     "connect" -> handleUsbConnect(call, result)
                     "write" -> handleUsbWrite(call, result)
                     "disconnect" -> {
+                        // An ask still up opens nothing when answered.
+                        pendingConnectResult?.error("usb_connect_cancelled", null, null)
+                        pendingConnectResult = null
+                        pendingConnectPortName = null
                         scheduleCloseUsbConnection {
                             result.success(null)
                         }
@@ -160,7 +164,8 @@ class MeshTraxUsbFunctions(
 
     private fun listUsbPorts(): List<String> {
         return usbManager.deviceList.values.map { device ->
-            val productName = device.productName ?: "USB Serial Device"
+            // An empty name is filled in by the app, in its own language.
+            val productName = device.productName.orEmpty()
             val vendorProduct =
                 String.format(
                     Locale.US,

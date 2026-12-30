@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:background_downloader/background_downloader.dart';
+import 'package:meta/meta.dart';
 import 'package:path/path.dart' as p;
 
 import 'download_item.dart';
@@ -35,6 +36,74 @@ class BackgroundPackDownloader implements PackDownloader {
   static const _group = 'packs';
   static const _suffix = '.download';
 
+  /// Why a download failed when the platform would not take it.
+  static const startError = 'Could not start the download';
+
+  /// Why a download the app was killed in the middle of failed to go on.
+  static const restartError = 'Could not restart the download';
+
+  /// Why a finished download could not be installed: its file is gone.
+  static const missingError = 'Downloaded file is missing';
+
+  /// Why a finished download of one of the app's own files ([DownloadFile])
+  /// could not be checked.
+  static const checkError = 'Could not check the downloaded file';
+
+  /// Why the plugin failed a download: it lost or could not reach the
+  /// server, or the server stopped answering.
+  static const connectionError = 'No connection to the server';
+
+  /// Why the plugin failed a download: it could not read or write. On
+  /// Android and the desktops many network errors end up here too.
+  static const fileSystemError = 'Storage or network error';
+
+  /// Why the plugin failed a download: its address is not a valid one.
+  static const urlError = 'Invalid download address';
+
+  /// Why the plugin failed a download: it could not go on from where it
+  /// stopped (the partial file is gone, or the file on the server changed).
+  static const resumeError = 'Could not continue the download where it stopped';
+
+  /// Why the plugin failed a download when it names no kind of failure.
+  static const unknownError = 'Unknown error';
+
+  /// Why the plugin ended a download in [status]: a code for
+  /// [PackDownload.error], and what the plugin said for [PackDownload.detail].
+  /// An HTTP failure keeps only its code: what the plugin says for it is the
+  /// server's whole error page. A file the server doesn't have ends as
+  /// [TaskStatus.notFound] with no exception (the plugin makes one only for
+  /// [TaskStatus.failed]), so it gets the code a failed 404 would have: the
+  /// routing services read it as gone from the server.
+  @visibleForTesting
+  static ({String? error, String? detail}) failureOf(
+    TaskStatus status,
+    TaskException? e,
+  ) => status == TaskStatus.notFound
+      ? (error: 'HTTP 404', detail: null)
+      : switch (e) {
+          null => (error: null, detail: null),
+          TaskHttpException(:final httpResponseCode) => (
+            error: 'HTTP $httpResponseCode',
+            detail: null,
+          ),
+          TaskConnectionException() => (error: connectionError, detail: '$e'),
+          TaskFileSystemException() => (error: fileSystemError, detail: '$e'),
+          TaskUrlException() => (error: urlError, detail: '$e'),
+          TaskResumeException() => (error: resumeError, detail: '$e'),
+          _ => (error: unknownError, detail: '$e'),
+        };
+
+  /// Why a finished download of [item] could not be installed or handed
+  /// over, for [PackDownload.error]: a [PackException]'s code, else one for
+  /// what [item] is. [e] itself goes to [PackDownload.detail].
+  @visibleForTesting
+  static String installFailureOf(Object e, DownloadItem item) =>
+      e is PackException
+      ? e.message
+      : item is PackIndexEntry
+      ? PackManager.installError
+      : checkError;
+
   /// Whether a download in [scope] is queued, running, paused or finished
   /// but not yet installed: each writes to the folder it was queued with,
   /// so the app's folders must not move under it. Failed and cancelled ones
@@ -66,14 +135,15 @@ class BackgroundPackDownloader implements PackDownloader {
 
   /// [scope] isolates traxmap's tasks from the app's own background_downloader
   /// use. Notifications start with English titles; see
-  /// [configureNotifications].
+  /// [configureNotifications]. A test gives its own [plugin].
   BackgroundPackDownloader(
     this.manager, {
     String scope = 'traxmap',
     Directory? files,
+    @visibleForTesting FileDownloader? plugin,
   }) : files =
            files ?? Directory(p.join(manager.root.parent.path, 'downloads')),
-       _downloader = FileDownloader.scoped(scope) {
+       _downloader = plugin ?? FileDownloader.scoped(scope) {
     configureNotifications();
   }
 
@@ -126,17 +196,14 @@ class BackgroundPackDownloader implements PackDownloader {
         unawaited(_install(record.task, item));
       } else {
         final progress = record.progress;
+        final (:error, :detail) = failureOf(record.status, record.exception);
         _emit(
           PackDownload(
             item,
             _stateOf(record.status),
             progress: progress >= 0 && progress <= 1 ? progress : null,
-            // An HTTP failure's description is the server's whole error page.
-            error: switch (record.exception) {
-              TaskHttpException(:final httpResponseCode) =>
-                'HTTP $httpResponseCode',
-              final e => e?.description,
-            },
+            error: error,
+            detail: detail,
           ),
         );
       }
@@ -148,11 +215,7 @@ class BackgroundPackDownloader implements PackDownloader {
       final item = _itemOf(task);
       if (item != null) {
         _emit(
-          PackDownload(
-            item,
-            PackDownloadState.failed,
-            error: 'Could not restart the download',
-          ),
+          PackDownload(item, PackDownloadState.failed, error: restartError),
         );
       }
     }
@@ -198,13 +261,7 @@ class BackgroundPackDownloader implements PackDownloader {
     );
     _emit(PackDownload(item, PackDownloadState.queued, progress: 0));
     if (!await _downloader.enqueue(task)) {
-      _emit(
-        PackDownload(
-          item,
-          PackDownloadState.failed,
-          error: 'Could not start the download',
-        ),
-      );
+      _emit(PackDownload(item, PackDownloadState.failed, error: startError));
     }
   }
 
@@ -250,6 +307,8 @@ class BackgroundPackDownloader implements PackDownloader {
       // Nothing is running: drop the plugin's record, or the failure comes
       // back at every launch.
       await _downloader.database.deleteRecordWithId(id);
+      // Started again meanwhile: that download keeps its own state.
+      if (!identical(_latest[id], latest)) return;
       _emit(PackDownload(latest!.item, PackDownloadState.canceled));
       return;
     }
@@ -295,16 +354,14 @@ class BackgroundPackDownloader implements PackDownloader {
         if (status == TaskStatus.complete) {
           unawaited(_install(update.task, item));
         } else {
+          final (:error, :detail) = failureOf(status, exception);
           _emit(
             PackDownload(
               item,
               _stateOf(status),
               progress: _latest[item.id]?.progress,
-              error: switch (exception) {
-                TaskHttpException(:final httpResponseCode) =>
-                  'HTTP $httpResponseCode',
-                final e => e?.description,
-              },
+              error: error,
+              detail: detail,
             ),
           );
         }
@@ -331,7 +388,7 @@ class BackgroundPackDownloader implements PackDownloader {
           await _downloader.database.deleteRecordWithId(task.taskId);
           return;
         }
-        throw const PackException('Downloaded file is missing');
+        throw const PackException(missingError);
       }
       if (item is PackIndexEntry) {
         await manager.install(
@@ -345,7 +402,7 @@ class BackgroundPackDownloader implements PackDownloader {
       } else {
         // The app installs it, and says so through [finish].
         if (!await PackManager.matchesSha256(file, item.sha256)) {
-          throw PackException('Checksum mismatch for "${item.id}"');
+          throw const PackException(PackManager.checksumError);
         }
         _emit(
           PackDownload(
@@ -362,7 +419,8 @@ class BackgroundPackDownloader implements PackDownloader {
         PackDownload(
           item,
           PackDownloadState.failed,
-          error: e is PackException ? e.message : '$e',
+          error: installFailureOf(e, item),
+          detail: '$e',
         ),
       );
     } finally {

@@ -27,13 +27,17 @@ For Android, Linux and Windows, pick the file for your device from the assets be
 - It installs beside regular MeshTrax as **MeshTrax MECP**, with its own settings and messages.
 - If the assets include `meshtrax-mecp-ios-unsigned-TAG.ipa`, it is only for iDroid, which runs iPhone apps on Android. It won't install on a real iPhone.
 
-### Desktop: shared messages
+### Linux and Windows: if you also use regular MeshTrax
 
-On Linux and Windows, MeshTrax MECP has its own settings, but it keeps messages, photos and maps in the same Documents folder as regular MeshTrax. If you also use regular MeshTrax on the same computer:
+MeshTrax MECP keeps its messages, photos and settings in its own folder. MeshTrax 1.16.0 and older, and our `mecp-v9` and older, kept messages and photos in your Documents folder instead. The first new version you open **moves** them from there into its own folder. If that is MeshTrax MECP, regular MeshTrax no longer shows them.
 
-- **Never run both at the same time.**
-- Back up `meshtrax.sqlite` in your Documents folder before you start.
-- Expect each app to show the other's messages. Better still, test on a computer or user account without regular MeshTrax.
+If you use regular MeshTrax on the same computer, do this before you open MeshTrax MECP:
+
+1. Close MeshTrax and any older MeshTrax MECP, then copy `meshtrax.sqlite` and the `photos` folder from Documents to a safe place. If they aren't there, there is nothing to move.
+2. Update regular MeshTrax to 1.16.1 or newer.
+3. Open it once and check that your messages are there, then close it.
+
+MeshTrax MECP then starts with no messages of its own. If you only used `mecp-v9` or older, skip these steps: your messages move to the new version by themselves.
 
 ## Turn it on
 
@@ -45,7 +49,7 @@ A real MECP MAYDAY or URGENT on a public channel sets off alarms in other people
 
 - Test on a **private channel** shared only with other testers.
 - Or add a drill code: **D01** (This is a drill) or **D02** (This is a test). Drills never show as an SOS.
-- If you send something by mistake, send **D04** (Ignore previous, sent in error). It cancels your earlier MECP card.
+- If you send something by mistake, send **D04** (Ignore previous, sent in error). In a direct message it ends your earlier alert, and in a channel it closes your earlier SOS. See Known limits for what it can't end.
 
 ## What to try
 
@@ -76,9 +80,11 @@ MECP times have no date or time zone, so `@1000` means 10:00 on the sender's clo
 
 ## Known limits
 
-- This test focuses on English and Spanish. MECP wording in other languages is included but hasn't been reviewed.
+- All of MeshTrax's 18 languages are included. The MECP wording this build adds was translated by AI and hasn't been checked by native speakers. Please report anything that reads wrong.
 - Code meanings, severities and categories follow the app's language in German, Spanish, French, Italian, Japanese, Dutch, Polish, Portuguese, Russian, Slovak, Swedish, Ukrainian and Chinese, from MECP's own language packs. Bulgarian, Hungarian, Korean and Slovenian have no MECP pack yet and read in English.
-- The words for people, ETA, time, callsign, language and app on cards are in Spanish and English; other languages read them in English for now.
+- The words for people, ETA, time, callsign, language and app on cards follow the app's language, in all 18.
+- **D04** and **B03** (I am OK) don't end everything. In a direct message or a room, an SOS stays pinned until each person dismisses it. In a channel, an alert stays pinned and is marked as doubted, because anyone can use any name there.
+- MECP messages have no expiration. MeshTrax unpins MECP alerts and SAFETY notices after 24 hours; an SOS stays until it's dismissed or cancelled. If something ends at a certain time, say so in the text, such as `until 18:00`. Leave out the `@`, or it's read as the message's time.
 - Messages are sent once, like any MeshTrax message. There are no automatic retries or repeating beacons.
 
 ## Report problems

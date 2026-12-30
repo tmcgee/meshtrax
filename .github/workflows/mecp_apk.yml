@@ -87,8 +87,8 @@ jobs:
           path: out/*.apk
 
   # Desktop builds keep the binary name meshtrax so the bundle checks still
-  # apply. The renames give MeshTrax MECP its own window title and settings;
-  # messages and files stay in the shared Documents folder (see the notes).
+  # apply. The renames give MeshTrax MECP its own window title, settings and
+  # data folder. Its first start can move data out of Documents (see the notes).
   linux:
     strategy:
       fail-fast: false

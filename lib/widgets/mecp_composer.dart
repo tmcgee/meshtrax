@@ -85,7 +85,7 @@ class _MecpComposerState extends State<_MecpComposer> {
 
   /// The line as it stands; null until a severity and a code are chosen.
   /// A position goes with P05 (At GPS coordinates), as in the spec's example.
-  String? _line() {
+  String? _line({bool withText = true}) {
     final severity = _severity;
     if (severity == null || _codes.isEmpty) return null;
     final position = _position;
@@ -96,7 +96,7 @@ class _MecpComposerState extends State<_MecpComposer> {
       if (located)
         '${_coordinate(position.latitude)},${_coordinate(position.longitude)}',
       if (_pax > 0) '${_pax}pax',
-      _text.text.trim(),
+      if (withText) _text.text.trim(),
     ].where((s) => s.isNotEmpty).join(' ');
   }
 
@@ -164,7 +164,11 @@ class _MecpComposerState extends State<_MecpComposer> {
     final line = _line();
     final bytes = _bytes(line);
     final over = bytes > _limit;
-    final badText = line != null && mecp.Message.tryParse(line) == null;
+    // Text starting like a code (D01, I75) would be read as one.
+    final badText =
+        line != null &&
+        mecp.Message.tryParse(line)?.codes.length !=
+            mecp.Message.tryParse(_line(withText: false)!)?.codes.length;
     final needsPosition = _attach && _position == null;
     final ready = line != null && !over && !badText && !needsPosition;
     final preview = line == null ? null : StructuredMessage.parse(line);

@@ -175,6 +175,55 @@ void main() {
     expect(insert(tester).onPressed, isNull);
   });
 
+  testWidgets('text that would be read as a code is held back', (
+    tester,
+  ) async {
+    final result = await open(tester, _Radio());
+    final text = find.widgetWithText(TextField, 'Extra text (optional)');
+    final error = find.text("This text can't go in an MECP message.");
+    Future<void> enter(String value) async {
+      await tester.enterText(text, value);
+      await tester.pumpAndSettle();
+    }
+
+    await tap(tester, find.text('ROUTINE'));
+    await tap(tester, find.text('Medical'));
+    await tap(tester, find.textContaining(RegExp(r'^M01 ')));
+    for (final bad in ['D01', 'D01 at the school', 'I75 blocked', 'M01']) {
+      await enter(bad);
+      expect(insert(tester).onPressed, isNull, reason: bad);
+      expect(error, findsOneWidget, reason: bad);
+    }
+    for (final good in ['I-75 blocked', 'I75blocked', 'blocked I75']) {
+      await enter(good);
+      expect(insert(tester).onPressed, isNotNull, reason: good);
+      expect(error, findsNothing, reason: good);
+    }
+
+    // After a head count it is plain text.
+    await enter('I75 blocked');
+    await tap(tester, find.byTooltip('+1'));
+    expect(error, findsNothing);
+    await tap(tester, find.widgetWithText(FilledButton, 'Insert'));
+    expect(result(), 'MECP/3/M01 1pax I75 blocked');
+  });
+
+  testWidgets('after a position, text like a code is plain text', (
+    tester,
+  ) async {
+    final result = await open(tester, _Radio(lat: 38.29, lon: -122.45));
+    await tap(tester, find.text('URGENT'));
+    await tap(tester, find.text('Medical'));
+    await tap(tester, find.textContaining(RegExp(r'^M01 ')));
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Extra text (optional)'),
+      'I75 blocked',
+    );
+    await tester.pumpAndSettle();
+    await tap(tester, find.widgetWithText(FilledButton, 'Insert'));
+    expect(result(), 'MECP/1/M01 P05 38.29000,-122.45000 I75 blocked');
+  });
+
   testWidgets('codes keep the order they were picked in, across categories', (
     tester,
   ) async {
